@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>row photo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; background: #f6f6f6; }
+    .gallery {
+      width: min(900px, 100%);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+      object-fit: contain;
+      padding: 8px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="gallery" aria-label="صورة في كل صف">
+    <img src="1.png" alt="الصورة 1">
+    <img src="2-1.png" alt="الصورة 2">
+    <img src="2-2.png" alt="الصورة 3">
+    <img src="3.png" alt="الصورة 4">
+    <img src="4-1.png" alt="الصورة 5">
+    <img src="4-2.png" alt="الصورة 6">
+    <img src="5.png" alt="الصورة 7">
+    <img src="6.png" alt="الصورة 8">
+    <img src="7.png" alt="الصورة 9">
+    <img src="8-1.png" alt="الصورة 10">
+    <img src="8-2.png" alt="الصورة 11">
+  </main>
+</body>
+</html>
