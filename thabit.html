@@ -36,6 +36,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z
 .tab{border:1px solid transparent;cursor:pointer;font-family:'Amiri',serif;font-weight:700;font-size:1.1rem;color:var(--green-d);background:transparent;padding:.45rem 1.3rem;border-radius:999px;white-space:nowrap;transition:.25s}
 .tab:hover{border-color:var(--gold)}
 .tab.active{background:var(--green);color:var(--gold-p);border-color:var(--gold-l);box-shadow:var(--shadow)}
+.home{text-decoration:none;font-size:1.2rem;border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem;background:var(--card)}
+.home:hover{border-color:var(--gold)}
 
 
 /* ===== الأزرار ===== */
@@ -171,6 +173,7 @@ footer b{color:var(--green-d)}
 <header class="topbar">
   <div class="wrap">
     <div class="brand"><span class="logo">🕌</span> طريقةُ الحفظِ الثابت</div>
+    <a class="home" href="index.html" title="الصفحة الرئيسية">🏠</a>
     <nav class="tabs">
       <button type="button" class="tab active" data-tab="workshop">ورشةُ الحفظ</button>
       <button type="button" class="tab" data-tab="tasmi">تسميعُ الجديد</button>

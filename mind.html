@@ -163,11 +163,14 @@
     margin-top:10px;
   }
   #customFeeling{display:none;}
+  .home-link{color:var(--primary-dark);font-weight:bold;text-decoration:none;font-size:18px;}
+  .home-link:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
 <div class="container">
 
+  <a class="home-link" href="index.html">🏠 الرئيسية</a>
   <h1>برمجة العقل اللاوعي</h1>
   <p class="subtitle">النسخة النهائية</p>
 
@@ -292,7 +295,9 @@ const FORBIDDEN_PATTERNS = [
   {re:/إن\s*شاء\s*الله/i, label:'إن شاء الله'},
   {re:/ان\s*شاء\s*الله/i, label:'ان شاء الله'},
   {re:/سوف\s*/i, label:'سوف'},
-  {re:/\bسأ[\u0600-\u06FF]+/i, label:'سأ...(صيغة المستقبل)'},
+  //  لا يعمل مع الحروف العربية في JavaScript، لذا نحدد بداية الكلمة يدويًّا (مع و/ف اختياريًّا)
+  // ونستثني صيغ الفعل الماضي «سأل» حتى لا تُعدّ «سألت الله» صيغة مستقبل
+  {re:/(^|[^؀-ۿ])[وف]?سأ(?!ل(?:ت|تم|تك|تني|ني|ك|كم|ه|ها|هم|نا|وا|وني)?(?![؀-ۿ]))[؀-ۿ]+/, label:'سأ...(صيغة المستقبل)'},
   {re:/ربما/i, label:'ربما'},
   {re:/لاحقاً|لاحقا/i, label:'لاحقاً'},
   {re:/سيتم|سيكون|سأقوم/i, label:'سيتم / سيكون / سأقوم'}

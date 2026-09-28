@@ -64,6 +64,9 @@
       margin: 30px auto 80px;
     }
 
+    .home-link { display: inline-block; margin-bottom: 10px; color: var(--primary-dark); font-weight: 700; text-decoration: none; }
+    .home-link:hover { text-decoration: underline; }
+
     .app-header {
       display: grid;
       grid-template-columns: 1fr auto auto;
@@ -194,10 +197,11 @@
     .rule-question { margin: 0; color: var(--primary-dark); font-size: 1.05rem; }
     .rule-answer { margin: 5px 0 0; color: var(--muted); }
 
-    .tracker-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 0 2px 18px; color: #fff; }
+    .tracker-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 0 2px 18px; color: var(--primary-dark); }
     .tracker-header h2 { margin: 0; font-size: 1.55rem; }
+    .tracker-header .icon-button { color: #fff; background: var(--primary); border-color: transparent; }
+    .tracker-header .icon-button:hover { background: var(--primary-dark); }
     .session-badge { padding: 5px 14px; border-radius: 999px; background: rgba(15, 123, 74, 0.18); color: var(--primary-dark); font-weight: 700; }
-    .tracker-header .session-badge { color: #fff; background: rgba(255, 255, 255, 0.18); }
 
     .progress-value { margin: 0; color: var(--primary); font-size: 4.55rem; font-weight: 700; line-height: 1; }
     .progress-value small { color: var(--muted); font-size: 1.55rem; font-weight: 400; }
@@ -348,6 +352,7 @@
 </head>
 <body>
   <main class="app" id="app">
+    <a class="home-link" href="index.html">🏠 الرئيسية</a>
     <header class="app-header">
       <h1>📖 <span>التكرار</span></h1>
       <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" title="كتم المؤثرات الصوتية">🔊 الصوت</button>
@@ -493,7 +498,7 @@
         half: { min: 30, max: 60, typeLabel: 'نصف وجه', rangeLabel: 'من ٣٠ إلى ٦٠ ثانية (نصف دقيقة إلى دقيقة)' }
       },
       rules: [
-        ['كم الوقت المسموح في قراءة الوجه الواحد؟', 'لا يُسمح بقراءة الوجه بأقل من دقيقة صافية، ولا يزيد عن دقيقة ونصف. وفي نصف الوجه: أقل من نصف دقيقة، ولا يزيد عن دقيقة.'],
+        ['كم الوقت المسموح في قراءة الوجه الواحد؟', 'لا يُسمح بقراءة الوجه بأقل من دقيقة صافية، ولا يزيد عن دقيقة ونصف. وفي نصف الوجه: لا يقل عن نصف دقيقة، ولا يزيد عن دقيقة.'],
         ['هل التكرار متتالٍ أم متفرق؟', 'الأصل جلسة واحدة، ويُسمح بجلستين فقط. وفي الجلستين: يجب أن يكون عدد تكرار الجلسة الواحدة ١٥ فأكثر. تنبيه: قبل بداية الجلسة الثانية يسجل الطالب صوتيًا ثلاث مرات غيبًا، ثم يستمع لها مع فتح المصحف؛ ليتأكد من صحة حفظه وأنه ما زال سليمًا.'],
         ['كيف يُسجل الحفظ قبل التكرار؟', 'تسجيل صوتي: تكرار الوجه ثلاث مرات غيبًا في مقطع واحد، ثم الاستماع مع المصحف.'],
         ['هل أفتح المصحف أثناء التكرار؟', 'بعد التسجيل، لا يحق فتح المصحف، بل التكرار حفظًا. وفي حال الخطأ وفتح المصحف، تُلغى هذه التكرارة وتُكرر بدلها.'],
@@ -504,6 +509,9 @@
     };
 
     const el = (id) => document.getElementById(id);
+    function readSoundSetting() {
+      try { return localStorage.getItem(CONFIG.soundKey) !== 'off'; } catch (_) { return true; }
+    }
     const state = {
       data: loadData(),
       currentPageId: null,
@@ -512,7 +520,7 @@
       timerInterval: null,
       timerRunning: false,
       audioContext: null,
-      soundEnabled: localStorage.getItem(CONFIG.soundKey) !== 'off',
+      soundEnabled: readSoundSetting(),
       confirmAction: null,
       lastFocus: null
     };
@@ -800,7 +808,7 @@
 
     function toggleSound() {
       state.soundEnabled = !state.soundEnabled;
-      localStorage.setItem(CONFIG.soundKey, state.soundEnabled ? 'on' : 'off');
+      try { localStorage.setItem(CONFIG.soundKey, state.soundEnabled ? 'on' : 'off'); } catch (_) {}
       updateSoundButton();
       if (state.soundEnabled) playSound('success');
       announce(state.soundEnabled ? 'تم تشغيل المؤثرات الصوتية.' : 'تم كتم المؤثرات الصوتية.');

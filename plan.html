@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منهاج حفظ</title>
+<title>منهاج الحفظ — وجهان يوميًّا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -182,6 +182,35 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 #currentDaySetting{width:130px;text-align:center;font-weight:800}
 footer{text-align:center;color:var(--muted);font-size:.95rem;padding:24px 16px;font-family:'Tajawal',sans-serif}
 footer .heart{color:var(--gold)}
+/* ============ STEPS ============ */
+.steps-ayah{text-align:center;color:var(--emerald);font-size:1.4rem;font-weight:700;margin-bottom:6px}
+.steps-list{padding-top:6px}
+.step{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 22px 16px;margin:26px 0 18px;box-shadow:var(--shadow)}
+.step .num,.note-card .num{position:absolute;top:-17px;inset-inline-start:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:'Amiri',serif;font-size:1.2rem;font-weight:700;border:3px solid #fff;box-shadow:0 5px 14px rgba(201,162,39,.35);background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.step .tag{display:inline-block;font-size:.9rem;font-weight:800;border-radius:999px;padding:.05rem .9rem;margin-bottom:.4rem}
+.tag.t1{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.tag.t2{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+.tag.t3{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.tag.t4{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.step p,.note-card p{font-family:'Amiri',serif;font-size:1.3rem;line-height:2.1}
+.hl{color:#b91c1c;font-weight:700}
+.gn{color:var(--emerald);font-weight:700}
+.bk{font-weight:700}
+.note-card{position:relative;background:#fef2f2;border:2px solid #fca5a5;border-radius:16px;padding:26px 22px 16px;margin:26px 0 18px}
+.note-card .num{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.note-card p{color:#b91c1c;font-weight:700}
+.banner{text-align:center;background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;border-radius:16px;padding:16px 20px;font-size:1.15rem;font-weight:800;margin:22px 0;box-shadow:var(--shadow-lg)}
+.banner .hl{color:#fde68a}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.15rem .9rem;font-size:.92rem;font-weight:800}
+.chip.ams{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.chip.rabt{background:#ccfbf1;color:#0f766e;border:1px solid #99f6e4}
+.chip.hifz{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+.chip.mur{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.start-note{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;text-align:center;background:#ecfdf5;border:1.5px dashed var(--emerald);color:var(--emerald-dark);border-radius:16px;padding:12px 16px;margin-bottom:16px;font-weight:800}
+.home-link{display:inline-flex;align-items:center;border:1px solid var(--border);background:#fff;border-radius:999px;padding:.3rem .7rem;text-decoration:none;font-size:.9rem}
+.home-link:hover{background:var(--gold);border-color:var(--gold)}
+@media print{.navbar,.savebar,.stats-grid,.progress-card,#btnGoCurrent,#btnCSV{display:none!important}body{background:#fff;padding:0}body::before{display:none}.table-wrap{max-height:none;overflow:visible}.card,.step{box-shadow:none}}
 @media(max-width:640px){html{font-size:16px}.card{padding:18px}}
 </style>
 </head>
@@ -189,9 +218,13 @@ footer .heart{color:var(--gold)}
 
 <header class="hero">
   <div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>منهاجُ الحفظ</h1>
   <div class="rule"></div>
-  <p>وجهان يوميًّا </p>
+  <p>وجهان جديدان يوميًّا — ٣٠٠ يوم للحفظ ثم ٢٠ يومًا للتثبيت والمراجعة</p>
   <div class="hero-pills">
+    <span class="hero-pill">🌙 ختمة كاملة في ١٠ أشهر</span>
+    <span class="hero-pill">📖 وجهان جديدان يوميًّا</span>
+    <span class="hero-pill">🔗 حفظٌ وربطٌ ومراجعة</span>
   </div>
 </header>
 
@@ -200,6 +233,7 @@ footer .heart{color:var(--gold)}
     <a class="brand" href="#"><span class="star">۞</span> <span>منهاجُ الحفظ</span></a>
     <div class="tabs">
       <button class="tab-btn active" data-tab="plan">📖 خطة اليوم</button>
+      <button class="tab-btn" data-tab="steps">📜 الخطوات</button>
       <button class="tab-btn" data-tab="log">🗓️ الخطة الكاملة</button>
       <button class="tab-btn" data-tab="progress">✅ سجل الإنجاز</button>
       <button class="tab-btn" data-tab="settings">⚙️ الإعدادات</button>
@@ -207,6 +241,8 @@ footer .heart{color:var(--gold)}
     <div class="nav-ctrl">
       <button id="fsPlus" title="تكبير الخط">أ＋</button>
       <button id="fsMinus" title="تصغير الخط">أ−</button>
+      <button id="printBtn" title="طباعة">🖨️</button>
+      <a class="home-link" href="index.html" title="الصفحة الرئيسية">🏠</a>
     </div>
   </div>
 </nav>
@@ -259,6 +295,124 @@ footer .heart{color:var(--gold)}
     </div>
   </div>
 
+  <!-- ========== الخطوات ========== -->
+  <div class="section" id="steps">
+    <div class="card">
+      <h2 class="ar">الخطوات للإتقان</h2>
+      <p class="steps-ayah ar">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</p>
+      <p class="small">طريقة حفظ الوجهين كل يوم (الخطوات ١–٧)، ثم أمثلة الأيام الأولى وكيف يدخل «الربط» و«المراجعة» في الخطة.</p>
+    </div>
+    <div class="steps-list">
+  <article class="step"><span class="num">١</span><span class="tag t1">🎧 السماع</span>
+    <p>تَسْمَعُ الْوَجْهَ الَّذِي تُرِيدُ حِفْظَهُ مِنْ قَارِئٍ حَتَّى تَتَأَكَّدَ أَنَّكَ لَا تَلْحَنُ وَلَا تُخْطِئُ لَوْ قَرَأْتَهُ نَظَرًا، وَلَا يُسْمَحُ بِأَنْ يَنْقُصَ سَمَاعُ الْوَجْهِ عَنْ <span class="hl">٣ مَرَّاتٍ</span> لِلْوَجْهِ الْوَاحِدِ، وَتَخْتَارُ وَاحِدًا مِنْ هَؤُلَاءِ الْقُرَّاءِ: <span class="bk">محمد أيوب، علي الحذيفي، إبراهيم الأخضر</span> المسجل في مجمع الملك فهد لطباعة المصحف الشريف.</p>
+  </article>
+
+  <article class="step"><span class="num">٢</span><span class="tag t2">📖 التفسير</span>
+    <p>وَيَجِبُ بَعْدَ أَنْ تَسْمَعَ الْوَجْهَ أَنْ تَقْرَأَ تَفْسِيرَ الْوَجْهِ الَّذِي تُرِيدُ حِفْظَهُ، وَتَخْتَارُ وَاحِدًا مِنْ تَفْسِيرَيْنِ: <span class="gn">التفسير الميسَّر</span> أو <span class="gn">المختصر في التفسير</span>.</p>
+  </article>
+
+  <article class="step"><span class="num">٣</span><span class="tag t2">🧠 الإتقان</span>
+    <p>وَبَعْدَ أَنْ تَقْرَأَ التَّفْسِيرَ تَبْدَأُ بِقِرَاءَةِ الْوَجْهِ حَتَّى تُتْقِنَهُ جِدًّا، سَوَاءٌ تَحْفَظُ كُلَّ آيَةٍ لِوَحْدِهَا، أَوْ تَحْفَظُ نِصْفَ وَجْهٍ ثُمَّ النِّصْفَ الْآخَرَ، أَوْ تُكَرِّرُ الْوَجْهَ كَامِلًا حَتَّى تُتْقِنَهُ، كُلُّ شَخْصٍ وَطَرِيقَتُهُ.</p>
+  </article>
+
+  <aside class="note-card"><span class="num">!</span>
+    <p>وَعَلَيْكَ أَنْ تَنْتَبِهَ هُنَا لِأَمْرٍ مُهِمٍّ جِدًّا: وَأَنْتَ تَحْفَظُ الْوَجْهَ الْحَالِيَ لَا تَقِفُ عَلَى نِهَايَتِهِ، بَلْ لَا بُدَّ أَنْ تَأْخُذَ السَّطْرَ الْأَوَّلَ مِنَ الْوَجْهِ التَّالِي وَتُكَرِّرَهُ مَعَهُ؛ حَتَّى تَرْتَبِطَ الْأَوْجُهُ بَعْضُهَا بِبَعْضٍ.</p>
+  </aside>
+
+  <article class="step"><span class="num">٤</span><span class="tag t3">🎙️ التسجيل</span>
+    <p>وَبَعْدَ إِتْقَانِهِ حِفْظًا، تُغْلِقُ الْمُصْحَفَ وَتُبْعِدُهُ عَنْكَ ثُمَّ تَفْتَحُ الْمُسَجِّلَ وَتُسَجِّلُ صَوْتَكَ فَتَقْرَأُ الْوَجْهَ <span class="hl">٣ مَرَّاتٍ مُتَتَالِيَةً حِفْظًا</span> دُونَ أَنْ تَفْتَحَ الْمُصْحَفَ.</p>
+  </article>
+
+  <article class="step"><span class="num">٥</span><span class="tag t3">✅ التحقق</span>
+    <p>بَعْدَ أَنْ تُسَجِّلَ تَفْتَحُ الْمُصْحَفَ وَتُشَغِّلُ التَّسْجِيلَ وَتُسَمِّعُ لِنَفْسِكَ جَمِيعَ <span class="hl">الثَّلَاثِ مَرَّاتٍ</span>، فَإِنْ لَمْ تُخْطِئْ مُطْلَقًا فَانْتَقِلْ لِلْخُطْوَةِ التَّالِيَةِ، وَإِنْ أَخْطَأْتَ وَلَوْ فِي وَاحِدَةٍ فَصَحِّحْ وَأَعِدْ تَسْجِيلَ الثَّلَاثِ مَرَّاتٍ وَأَنْتَ مُغْلِقُ الْمُصْحَفِ، وَلَا تَتَجَاوَزْ هَذِهِ الْمَرْحَلَةَ حَتَّى تَتَأَكَّدَ أَنَّكَ قَرَأْتَ الْوَجْهَ مُسَجَّلًا <span class="hl">٣ مَرَّاتٍ دُونَ خَطَأٍ</span>.</p>
+  </article>
+
+  <article class="step"><span class="num">٦</span><span class="tag t4">🔁 التكرار</span>
+    <p>بَعْدَ ذَلِكَ تَبْدَأُ فِي تَكْرَارِ الْوَجْهِ <span class="hl">٤٠ مَرَّةً</span> حِفْظًا دُونَ أَنْ تَفْتَحَ الْمُصْحَفَ، ثُمَّ انْتَقِلْ لِلْوَجْهِ الثَّانِي وَافْعَلْ بِهِ كَمَا فَعَلْتَ بِالْأَوَّلِ تَمَامًا.</p>
+  </article>
+
+  <article class="step"><span class="num">٧</span><span class="tag t4">🎯 التركيز</span>
+    <p>كُلُّ وَجْهٍ يُكَرَّرُ بِمَفْرَدِهِ <span class="hl">٤٠ مَرَّةً</span>، وَلَا يُسْمَحُ بِتَكْرَارِ الْوَجْهَيْنِ مُجْتَمِعَيْنِ فِي تِكْرَارٍ وَاحِدَةٍ، وَذَلِكَ أَحْسَنُ فِي التَّرْكِيزِ.</p>
+  </article>
+  <article class="step"><span class="num">٨</span><span class="tag t1">📅 اليوم ٢</span>
+    <p>تُكَرِّرُ الْوَجْهَيْنِ اللَّذَيْنِ حَفِظْتَهُمَا أَمْسِ <span class="hl">٥ مَرَّاتٍ</span> <span class="hl">«تكرار الأمس»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الثَّالِثَ وَالرَّابِعَ بِنَفْسِ طَرِيقَةِ الْيَوْمِ الْأَوَّلِ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (١–٢)</span><span class="chip hifz">✨ حفظ (٣–٤)</span></div>
+  </article>
+
+  <article class="step"><span class="num">٩</span><span class="tag t2">📅 اليوم ٣</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، ثُمَّ اقْرَأِ الْوَجْهَيْنِ الْأَوَّلَ وَالثَّانِيَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> وَالْأَفْضَلُ فِي صَلَاةٍ، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْخَامِسَ وَالسَّادِسَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٣–٤)</span><span class="chip rabt">🔗 الربط ×١ (١–٢)</span><span class="chip hifz">✨ حفظ (٥–٦)</span></div>
+  </article>
+
+  <article class="step"><span class="num">١٠</span><span class="tag t2">📅 اليوم ٤</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى الرَّابِعِ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ السَّابِعَ وَالثَّامِنَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٥–٦)</span><span class="chip rabt">🔗 الربط ×١ (١–٤)</span><span class="chip hifz">✨ حفظ (٧–٨)</span></div>
+  </article>
+
+  <article class="step"><span class="num">١١</span><span class="tag t2">📅 اليوم ٥</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى السَّادِسِ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ التَّاسِعَ وَالْعَاشِرَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٧–٨)</span><span class="chip rabt">🔗 الربط ×١ (١–٦)</span><span class="chip hifz">✨ حفظ (٩–١٠)</span></div>
+  </article>
+
+  <article class="step"><span class="num">١٢</span><span class="tag t2">📅 اليوم ٦</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى الثَّامِنِ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْحَادِيَ عَشَرَ وَالثَّانِيَ عَشَرَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٩–١٠)</span><span class="chip rabt">🔗 الربط ×١ (١–٨)</span><span class="chip hifz">✨ حفظ (١١–١٢)</span></div>
+  </article>
+
+  <div class="banner">وهكذا تستمر يوميًّا في <span class="hl">«الحفظ»</span> و<span class="hl">«تكرار الأمس»</span> و<span class="hl">«الربط»</span> حتى تصل إلى اليوم الثلاثين.</div>
+
+  <article class="step"><span class="num">١٣</span><span class="tag t3">📅 اليوم ٣٠</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى السَّادِسِ وَالْخَمْسِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ التَّاسِعَ وَالْخَمْسِينَ وَالسِّتِّينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٥٧–٥٨)</span><span class="chip rabt">🔗 الربط ×١ (١–٥٦)</span><span class="chip hifz">✨ حفظ (٥٩–٦٠)</span></div>
+  </article>
+
+  <article class="step"><span class="num">١٤</span><span class="tag t3">📅 اليوم ٣١</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى الثَّامِنِ وَالْخَمْسِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْحَادِيَ وَالسِّتِّينَ وَالثَّانِيَ وَالسِّتِّينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٥٩–٦٠)</span><span class="chip rabt">🔗 الربط ×١ (١–٥٨)</span><span class="chip hifz">✨ حفظ (٦١–٦٢)</span></div>
+  </article>
+  <article class="step"><span class="num">١٥</span><span class="tag t3">📅 اليوم ٣٢</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى السِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الثَّالِثَ وَالسِّتِّينَ وَالرَّابِعَ وَالسِّتِّينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦١–٦٢)</span><span class="chip rabt">🔗 الربط ×١ (١–٦٠)</span><span class="chip hifz">✨ حفظ (٦٣–٦٤)</span></div>
+  </article>
+
+  <article class="step"><span class="num">١٦</span><span class="tag t4">📅 اليوم ٣٣</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، ثُمَّ اسْقِطْ مِنْ «الربط» الْأَوْجُهَ مِنَ الْأَوَّلِ وَحَتَّى الثَّانِي عَشَرَ لِتَدْخُلَ فِي قِسْمِ <span class="hl">«المراجعة»</span> وَلَا بُدَّ أَنْ يَخْتِمَهُ كُلَّ سِتَّةِ أَيَّامٍ، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الثَّانِي وَالسِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْخَامِسَ وَالسِّتِّينَ وَالسَّادِسَ وَالسِّتِّينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦٣–٦٤)</span><span class="chip mur">🗂️ المراجعة جولة ١ (١–١٢) </span><span class="chip rabt">🔗 الربط ×١ (١٣–٦٢)</span><span class="chip hifz">✨ حفظ (٦٥–٦٦)</span></div>
+  </article>
+
+  <article class="step"><span class="num">١٧</span><span class="tag t2">📅 اليوم ٣٤</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الرَّابِعِ وَالسِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — اثْنَانِ وَخَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ السَّابِعَ وَالسِّتِّينَ وَالثَّامِنَ وَالسِّتِّينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦٥–٦٦)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٦٤)</span><span class="chip hifz">✨ حفظ (٦٧–٦٨)</span></div>
+  </article>
+
+  <article class="step"><span class="num">١٨</span><span class="tag t2">📅 اليوم ٣٥</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى السَّادِسِ وَالسِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — أَرْبَعَةٌ وَخَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ التَّاسِعَ وَالسِّتِّينَ وَالسَّبْعِينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦٧–٦٨)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٦٦)</span><span class="chip hifz">✨ حفظ (٦٩–٧٠)</span></div>
+  </article>
+
+  <article class="step"><span class="num">١٩</span><span class="tag t2">📅 اليوم ٣٦</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الثَّامِنِ وَالسِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — سِتَّةٌ وَخَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْحَادِيَ وَالسَّبْعِينَ وَالثَّانِيَ وَالسَّبْعِينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦٩–٧٠)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٦٨)</span><span class="chip hifz">✨ حفظ (٧١–٧٢)</span></div>
+  </article>
+
+  <article class="step"><span class="num">٢٠</span><span class="tag t2">📅 اليوم ٣٧</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى السَّبْعِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — ثَمَانِيَةٌ وَخَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الثَّالِثَ وَالسَّبْعِينَ وَالرَّابِعَ وَالسَّبْعِينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٧١–٧٢)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٧٠)</span><span class="chip hifz">✨ حفظ (٧٣–٧٤)</span></div>
+  </article>
+  <article class="step"><span class="num">٢١</span><span class="tag t2">📅 اليوم ٣٨</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الثَّانِي وَالسَّبْعِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — سِتُّونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْخَامِسَ وَالسَّبْعِينَ وَالسَّادِسَ وَالسَّبْعِينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٧٣–٧٤)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٧٢)</span><span class="chip hifz">✨ حفظ (٧٥–٧٦)</span></div>
+  </article>
+
+  <article class="step"><span class="num">٢٢</span><span class="tag t4">📅 اليوم ٣٩</span>
+    <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، ثُمَّ اسْقِطْ مِنْ «الربط» الْأَوْجُهَ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الرَّابِعِ وَالْعِشْرِينَ لِتَدْخُلَ فِي <span class="hl">«المراجعة»</span> وَيُخْتَمَ كُلَّ سِتَّةِ أَيَّامٍ، وَاقْرَأْ مِنَ الْخَامِسِ وَالْعِشْرِينَ وَحَتَّى الرَّابِعِ وَالسَّبْعِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — خَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ السَّابِعَ وَالسَّبْعِينَ وَالثَّامِنَ وَالسَّبْعِينَ.</p>
+    <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٧٥–٧٦)</span><span class="chip mur">🗂️ المراجعة جولة ٢ (١–٢٤) </span><span class="chip rabt">🔗 الربط ×١ (٢٥–٧٤)</span><span class="chip hifz">✨ حفظ (٧٧–٧٨)</span></div>
+  </article>
+
+  <div class="banner">وهكذا تستمر حتى يصل الربطُ ستين وجهًا، فإذا وصلها: اسقِط اثني عشر وجهًا الأقدمَ إلى <span class="hl">«المراجعة»</span> — تُختم كلَّ ستة أيام — ثم ابدأ الربطَ من الوجه السابع والثلاثين فما بعده، بحيث لا يقل الربط عن <span class="hl">٥٠ وجهًا</span> ولا يزيد على <span class="hl">٦٠ وجهًا</span>.</div>
+    </div>
+  </div>
+
   <!-- ========== الخطة الكاملة ========== -->
   <div class="section" id="log">
     <div class="card">
@@ -290,8 +444,8 @@ footer .heart{color:var(--gold)}
       <div class="table-wrap">
         <table style="min-width:760px">
           <thead><tr>
-            <th class="c-date">اليوم</th><th class="c-surah">السورة</th><th class="c-tafsir">التفسير</th>
-            <th class="c-listen">السماع</th><th class="c-record">التسجيل</th><th class="c-repeat">التكرار</th>
+            <th class="c-date">اليوم</th><th class="c-surah">السورة</th><th class="c-listen">السماع</th>
+            <th class="c-tafsir">التفسير</th><th class="c-record">التسجيل</th><th class="c-repeat">التكرار</th>
             <th class="c-repeaty">الأمس</th><th class="c-link">الربط</th><th class="c-review">المراجعة</th>
             <th class="c-date">تاريخ الإنجاز</th>
           </tr></thead>
@@ -337,7 +491,8 @@ function surahsFor(from,to){
   const names=[];
   for(let i=0;i<SURAHS.length;i++){
     const start=SURAHS[i][0];
-    const end=(i+1<SURAHS.length)?SURAHS[i+1][0]-1:604;
+    /* إذا بدأت السورة التالية في نفس الوجه فلا تُسقَط هذه السورة (مثل العصر والهمزة في الوجه ٦٠١) */
+    const end=(i+1<SURAHS.length)?Math.max(start,SURAHS[i+1][0]-1):604;
     if(start<=to&&end>=from)names.push(SURAHS[i][1]);
   }
   return names.join('، ');
@@ -384,9 +539,27 @@ const PLAN=buildPlan();
 /* ===== الحالة والتخزين ===== */
 const STORAGE_KEY='wajhan-plan-data-v3';
 let fileHandle=null;
-let state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')||{currentDay:1,checks:{}};
+let state=null;
+try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){state=null;}
+if(!state||typeof state!=='object')state={currentDay:1,checks:{}};
 if(!state.checks)state.checks={};
 if(!state.currentDay)state.currentDay=1;
+/* نقل التقدّم المحفوظ في صفحة hifz.html القديمة (المفتاح qdone) مرة واحدة بعد دمج الصفحتين */
+try{
+  const old=JSON.parse(localStorage.getItem('qdone')||'null');
+  if(old&&typeof old==='object'&&!state.migratedQdone){
+    const map={ams:['yesterday'],rabt:['link'],mur:['review'],hifz:['listen','tafsir','record','repeat']};
+    Object.keys(old).forEach(day=>{
+      if(!(+day>=1&&+day<=320))return;
+      Object.keys(old[day]||{}).forEach(k=>{
+        if(!old[day][k]||!map[k])return;
+        map[k].forEach(t=>{const key='d'+day+'-'+t;if(!(state.checks[key]&&state.checks[key].done))state.checks[key]={done:true,date:null};});
+      });
+    });
+    state.migratedQdone=true;
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+  }
+}catch(e){}
 
 async function chooseFile(){
   try{
@@ -433,7 +606,7 @@ function loadFromDiskFallback(){
   input.click();
 }
 function save(persistFile=true){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){console.error(e);}
   if(persistFile&&fileHandle)saveToFile();
 }
 
@@ -471,7 +644,7 @@ function chk(key,text){
 }
 function applicableKeys(d){
   const keys=[],e=PLAN[d-1],pre='d'+d+'-';
-  if(e.wajhFrom)keys.push(pre+'tafsir',pre+'listen',pre+'record',pre+'repeat');
+  if(e.wajhFrom)keys.push(pre+'listen',pre+'tafsir',pre+'record',pre+'repeat');
   if(e.repeatYesterday)keys.push(pre+'yesterday');
   if(e.linkFrom)keys.push(pre+'link');
   if(e.reviewFrom)keys.push(pre+'review');
@@ -485,7 +658,7 @@ function renderStats(){
   const pct=Math.round(d/PLAN.length*100);
   $('overallPct').textContent=toAr(pct)+'٪';
   $('overallBar').style.width=pct+'%';
-  const facesDone=(d<=300)?(d<=297?2*d:(d===298?594:(d===299?600:604))):604;
+  const facesDone=e.wajhTo||604;
   $('statsGrid').innerHTML=
    '<div class="stat"><div class="ic">🗓️</div><div class="num">'+toAr(d)+' <span style="font-size:1rem;color:var(--muted)">/ '+toAr(PLAN.length)+'</span></div><div class="lbl">اليوم الحالي</div></div>'
   +'<div class="stat amb"><div class="ic">📖</div><div class="num">'+toAr(facesDone)+'</div><div class="lbl">وجهًا محفوظًا</div></div>'
@@ -529,6 +702,7 @@ function renderPlan(){
     h+='<div class="t-card mur-card"><div class="t-head"><span class="t-ic">🗂️</span><span class="t-title">المراجعة</span></div><div class="t-body">'+toAr(e.reviewFrom)+' – '+toAr(e.reviewTo)+'</div><span class="t-count tc-amber">الجولة '+toAr(e.roundNum)+'</span><div class="t-sub">شريحة يومية — تُختم كل ٦ أيام</div></div>';
   }
   h+='</div>';
+  if(d===1)h='<div class="start-note">🌱 يوم البداية: احفظ الوجهين ١ و ٢ بطريقة الخطوات ١–٧.<button class="secondary" onclick="goTab(\'steps\')">📜 اقرأ الخطوات</button></div>'+h;
 
   if(e.wajhFrom){
     h+='<div class="consts"><span>🎧 سماع ×'+toAr(e.listen)+'</span><span>📖 تفسير ×'+toAr(e.tafsir)+'</span><span>🎙️ تسجيل ×'+toAr(e.record)+'</span><span>🔁 تكرار ×'+toAr(e.repeat)+'</span></div>';
@@ -540,8 +714,8 @@ function renderPlan(){
   /* Checklist */
   let c='';const pre='d'+d+'-';
   if(e.wajhFrom){
-    c+=chk(pre+'tafsir','📖 قراءة التفسير للوجهين '+toAr(e.wajhFrom)+'–'+toAr(e.wajhTo)+' (مرة واحدة)');
     c+=chk(pre+'listen','🎧 السماع ('+toAr(e.listen)+' مرات)');
+    c+=chk(pre+'tafsir','📖 قراءة التفسير للوجهين '+toAr(e.wajhFrom)+'–'+toAr(e.wajhTo)+' (مرة واحدة)');
     c+=chk(pre+'record','🎙️ التسجيل ('+toAr(e.record)+' مرات)');
     c+=chk(pre+'repeat','🔁 التكرار ('+toAr(e.repeat)+' مرة)');
   }
@@ -592,8 +766,8 @@ function renderProgress(){
   empty.style.display='none';
   const T='<span class="tick">✓</span>';
   body.innerHTML=rows.map(r=>'<tr style="cursor:default"><td class="dnum">'+toAr(r.dn)+'</td><td>'+r.surah+'</td>'
-    +'<td>'+(r.tasks.tafsir?T:'')+'</td>'
     +'<td>'+(r.tasks.listen?T:'')+'</td>'
+    +'<td>'+(r.tasks.tafsir?T:'')+'</td>'
     +'<td>'+(r.tasks.record?T:'')+'</td>'
     +'<td>'+(r.tasks.repeat?T:'')+'</td>'
     +'<td>'+(r.tasks.yesterday?T:'')+'</td>'
@@ -603,7 +777,7 @@ function renderProgress(){
 }
 
 function exportProgressCSV(){
-  const L={tafsir:'التفسير',listen:'السماع',record:'التسجيل',repeat:'التكرار',yesterday:'تكرار الأمس',link:'الربط',review:'المراجعة'};
+  const L={listen:'السماع',tafsir:'التفسير',record:'التسجيل',repeat:'التكرار',yesterday:'تكرار الأمس',link:'الربط',review:'المراجعة'};
   let csv='\uFEFFاليوم,السورة,المهمة,تاريخ الإنجاز\n';
   Object.keys(state.checks).forEach(key=>{
     const c=state.checks[key];
@@ -638,11 +812,12 @@ $('btnBackup').onclick=downloadBackup;
 $('btnLoad').onclick=loadFromDiskFallback;$('btnLoad2').onclick=loadFromDiskFallback;
 
 /* حجم الخط */
-let fs=parseFloat(localStorage.getItem('wajhan-fs')||'18');
+let fs=18;try{fs=parseFloat(localStorage.getItem('wajhan-fs')||'18')||18;}catch(e){}
 const applyFs=()=>{document.documentElement.style.fontSize=fs+'px';try{localStorage.setItem('wajhan-fs',fs)}catch(e){}};
 applyFs();
 $('fsPlus').onclick=()=>{fs=Math.min(24,fs+1);applyFs()};
 $('fsMinus').onclick=()=>{fs=Math.max(15,fs-1);applyFs()};
+$('printBtn').onclick=()=>window.print();
 
 /* بدء */
 buildLog();
