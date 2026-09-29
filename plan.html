@@ -805,7 +805,12 @@ $('logBody').addEventListener('click',e=>{
 });
 $('btnCSV').onclick=exportProgressCSV;
 $('btnSaveDay').onclick=()=>{setDay($('currentDaySetting').value);alert('تم حفظ اليوم الحالي');};
-$('btnReset').onclick=()=>{if(!confirm('سيتم مسح جميع بياناتك نهائيًّا. هل أنت متأكد؟'))return;localStorage.removeItem(STORAGE_KEY);location.reload();};
+$('btnReset').onclick=()=>{
+  if(!confirm('سيتم مسح جميع بياناتك وسجل الإنجاز من هذا المتصفح نهائيًّا (ملفات النسخ الاحتياطية المحفوظة على جهازك لا تُحذف). هل أنت متأكد؟'))return;
+  /* نحذف أيضًا بيانات hifz.html القديمة (qdone)؛ وإلا أعاد النقل التلقائي إنجازاتها إلى السجل بعد إعادة التحميل */
+  try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem('qdone');}catch(e){}
+  location.reload();
+};
 $('btnFile').onclick=chooseFile;
 $('btnSaveFile').onclick=saveToFile;$('btnSaveFile2').onclick=saveToFile;
 $('btnBackup').onclick=downloadBackup;
