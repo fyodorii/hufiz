@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#065f46">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#eef0ec">
 <meta name="description" content="برمجة النية للعقل اللاوعي: الشروط الخمسة لصياغة رسالة النية، وأداة تحوّل هدفك إلى رسالة.">
 <title>النية · حفظ القرآن الكريم</title>
 <!-- تطبيق على الشاشة الرئيسية (آيفون وأندرويد) -->
@@ -23,12 +23,12 @@
    1) نظام التصميم
    ===================================================================== */
 :root{
-  --bg:#f5f2ea;--card:#fff;--card-2:#fbfaf6;--ink:#1e2a25;--muted:#68756e;
-  --emerald:#047857;--emerald-dark:#065f46;--emerald-deep:#043f2e;--teal:#0d9488;--mint:#ecfdf5;--mint-b:#a7f3d0;
-  --gold:#c9a227;--gold2:#e5c95c;--gold-soft:#f3e8cf;--gold-ink:#92700c;
-  --danger:#dc2626;--danger-soft:#fef2f2;--maroon:#7a2e1d;
-  --border:#e6e0d0;--border-2:#f0ece1;
-  --shadow:0 2px 10px rgba(30,41,37,.07);--shadow-lg:0 12px 32px rgba(6,78,59,.14);
+  --bg:#f2f1ec;--card:#fff;--card-2:#fafaf7;--ink:#27332f;--muted:#6b7873;
+  --emerald:#3f7a6a;--emerald-dark:#2f5f53;--emerald-deep:#1f4239;--teal:#4f8f88;--mint:#e9f1ed;--mint-b:#c4dad1;
+  --gold:#b8975a;--gold2:#d6bd86;--gold-soft:#f1e9d8;--gold-ink:#85693a;
+  --danger:#b4554b;--danger-soft:#f9efed;--maroon:#7a4a3f;
+  --border:#e3e0d6;--border-2:#eeebe3;
+  --shadow:0 2px 10px rgba(39,51,47,.07);--shadow-lg:0 12px 32px rgba(47,95,83,.14);
   --r:20px;--r-sm:12px;
   --f-ui:'Tajawal','Segoe UI',Tahoma,sans-serif;--f-ar:'Amiri',serif;--f-q:'Amiri Quran','Amiri',serif;
 }
@@ -36,13 +36,13 @@
 html{font-size:18px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--f-ui);background:var(--bg);color:var(--ink);line-height:1.8;min-height:100vh;min-width:320px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23047857' stroke-opacity='.08'%3E%3Cpath d='M48 12l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3C/g%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%233f7a6a' stroke-opacity='.08'%3E%3Cpath d='M48 12l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3C/g%3E%3C/svg%3E")}
 ::selection{background:var(--gold);color:#fff}
 a{color:var(--emerald-dark)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
-:focus-visible{outline:3px solid rgba(201,162,39,.6);outline-offset:2px}
+:focus-visible{outline:3px solid rgba(184,151,90,.6);outline-offset:2px}
 .ar{font-family:var(--f-ar)}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
@@ -57,20 +57,20 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 
 /* ---------- الهيرو ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:58px 20px 92px;
-  background:radial-gradient(900px 380px at 50% -10%,rgba(45,212,191,.35),transparent 60%),radial-gradient(600px 300px at 90% 110%,rgba(201,162,39,.25),transparent 60%),linear-gradient(165deg,var(--emerald-deep) 0%,var(--emerald-dark) 50%,#05705a 100%)}
+  background:radial-gradient(900px 380px at 50% -10%,rgba(120,180,170,.35),transparent 60%),radial-gradient(600px 300px at 90% 110%,rgba(184,151,90,.25),transparent 60%),linear-gradient(165deg,var(--emerald-deep) 0%,var(--emerald-dark) 50%,#3a7062 100%)}
 .hero::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Cpath d='M40 6l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E")}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:64px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V40C240 40 420 0 720 0s480 40 720 40v24z' fill='%23f5f2ea'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:64px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V40C240 40 420 0 720 0s480 40 720 40v24z' fill='%23f2f1ec'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .hero .halo{position:absolute;top:50%;left:50%;width:520px;height:520px;transform:translate(-50%,-56%);pointer-events:none;opacity:.12}
 .hero .halo svg{width:100%;height:100%;animation:spin 120s linear infinite}
 .hero>*:not(.halo){position:relative}
-.hero .ayah{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-ar);font-size:1.3rem;color:#fde68a;padding:4px 22px;border-radius:999px;background:rgba(0,0,0,.14);border:1px solid rgba(229,201,92,.35)}
+.hero .ayah{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-ar);font-size:1.3rem;color:#e8d6a4;padding:4px 22px;border-radius:999px;background:rgba(0,0,0,.14);border:1px solid rgba(214,189,134,.35)}
 .hero .ayah::before,.hero .ayah::after{content:"۞";font-size:.95rem;color:var(--gold2);opacity:.85}
 .hero h1{font-family:var(--f-ar);font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.4;margin-top:14px;text-shadow:0 4px 24px rgba(0,0,0,.25)}
-.hero h1 em{font-style:normal;background:linear-gradient(180deg,#fff3c4,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#f6ecd2,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 12px;color:var(--gold2);font-size:.8rem}
 .hero .rule::before,.hero .rule::after{content:"";width:80px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold2))}
 .hero .rule::after{transform:scaleX(-1)}
-.hero p{color:#d1fae5;font-weight:500;font-size:1.1rem;max-width:620px;margin-inline:auto}
+.hero p{color:#dcebe4;font-weight:500;font-size:1.1rem;max-width:620px;margin-inline:auto}
 .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .hero-cta .btn{min-height:48px;padding:10px 24px;border-radius:14px}
 .hero-cta .btn.glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(6px)}
@@ -95,7 +95,7 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .card.tight{padding:16px 20px}
 
 /* ---------- الأزرار ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 20px;border-radius:12px;border:1.5px solid transparent;font-weight:800;font-size:.97rem;line-height:1.3;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;text-decoration:none;background:#eef3f0;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 20px;border-radius:12px;border:1.5px solid transparent;font-weight:800;font-size:.97rem;line-height:1.3;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;text-decoration:none;background:#edf2ef;color:var(--ink)}
 .btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--shadow-lg)}
 .btn.primary{background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff}
 .btn.outline{background:#fff;border-color:var(--border);color:var(--emerald-dark)}
@@ -115,7 +115,7 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 /* آيفون يكبّر الصفحة عند الكتابة في حقل خطه أصغر من 16px */
 .field input,.field select,.field textarea,.input{font-size:max(16px,1rem)}
 /* داخل التطبيق المثبّت: لا حاجة لزر الطباعة */
-.input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(4,120,87,.12)}
+.input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(63,122,106,.12)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:620px){.form-grid{grid-template-columns:1fr}}
 
@@ -129,13 +129,13 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .bar>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--emerald),var(--teal));transition:width .4s ease}
 .bar.gold>i{background:linear-gradient(90deg,var(--emerald),var(--gold))}
 .callout{border-radius:var(--r-sm);padding:14px 18px;margin:16px 0;border-inline-start:5px solid}
-.callout.gold{background:#fffbeb;border-color:var(--gold);color:#5e4b13}
+.callout.gold{background:#f8f3e8;border-color:var(--gold);color:#5e4b13}
 .callout.green{background:var(--mint);border-color:var(--emerald);color:var(--emerald-dark)}
-.callout.red{background:var(--danger-soft);border-color:var(--danger);color:#991b1b}
+.callout.red{background:var(--danger-soft);border-color:var(--danger);color:#8f4a42}
 .banner{text-align:center;background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;border-radius:16px;padding:16px 20px;font-size:1.08rem;font-weight:800;margin:22px 0;box-shadow:var(--shadow-lg)}
-.banner .hl{color:#fde68a}
-.deep-box{text-align:center;background:radial-gradient(700px 240px at 50% -40%,#177a5e,var(--emerald-deep));color:var(--gold-soft);border-radius:var(--r);padding:30px 26px;border:3px double var(--gold2);box-shadow:var(--shadow-lg);font-family:var(--f-ar);font-size:1.35rem;line-height:2.1}
-.deep-box small{display:block;font-family:var(--f-ui);font-size:.95rem;color:#d1fae5;margin-top:6px}
+.banner .hl{color:#e8d6a4}
+.deep-box{text-align:center;background:radial-gradient(700px 240px at 50% -40%,#3d7566,var(--emerald-deep));color:var(--gold-soft);border-radius:var(--r);padding:30px 26px;border:3px double var(--gold2);box-shadow:var(--shadow-lg);font-family:var(--f-ar);font-size:1.35rem;line-height:2.1}
+.deep-box small{display:block;font-family:var(--f-ui);font-size:.95rem;color:#dcebe4;margin-top:6px}
 .data-table{width:100%;border-collapse:collapse;font-size:.97rem}
 .data-table th,.data-table td{padding:11px 12px;border-bottom:1px solid var(--border-2);text-align:right}
 .data-table thead th{background:var(--emerald-dark);color:#fff;font-weight:800}
@@ -162,7 +162,7 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .fx-pulse{animation:fxPulse .5s ease-out}
 .fx-shake{animation:fxShake .42s ease-in-out}
 .fx-pop{animation:fxPop .25s}
-@keyframes fxPulse{50%{transform:scale(1.03);box-shadow:0 0 0 7px rgba(4,120,87,.16)}}
+@keyframes fxPulse{50%{transform:scale(1.03);box-shadow:0 0 0 7px rgba(63,122,106,.16)}}
 @keyframes fxShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @keyframes fxPop{50%{transform:scale(1.08)}}
 
@@ -179,11 +179,12 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .num-steps li{counter-increment:s;position:relative;padding:12px 56px 12px 14px;background:var(--card-2);border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
 .num-steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;font-weight:800;font-size:.9rem}
 .example{background:var(--mint);border-inline-start:4px solid var(--emerald);padding:8px 14px;border-radius:10px;margin-top:8px;color:var(--emerald-dark);font-family:var(--f-ar);font-size:1.12rem}
-.forbidden{display:inline-block;background:#fee2e2;color:#991b1b;padding:1px 10px;border-radius:6px;margin:3px;text-decoration:line-through;font-weight:800}
+.forbidden{display:inline-block;background:#f6e4e1;color:#8f4a42;padding:1px 10px;border-radius:6px;margin:3px;text-decoration:line-through;font-weight:800}
 .tpl{font-family:var(--f-ar);font-size:1.25rem;line-height:2.3;background:var(--card-2);border:1px dashed var(--gold);border-radius:14px;padding:16px 20px}
-.result-box{background:#fff8e7;border:2px dashed var(--gold);border-radius:16px;padding:22px;font-family:var(--f-ar);font-size:1.45rem;line-height:2.2;color:var(--emerald-dark);font-weight:700;text-align:center;margin-top:18px}
+.result-box{background:#f8f2e6;border:2px dashed var(--gold);border-radius:16px;padding:22px;font-family:var(--f-ar);font-size:1.45rem;line-height:2.2;color:var(--emerald-dark);font-weight:700;text-align:center;margin-top:18px}
 
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -225,16 +226,16 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
             <optgroup label="السكينة والراحة"><option>السكينة والطمأنينة</option><option>الراحة النفسية</option><option>الرضا الداخلي</option><option>السلام الداخلي</option></optgroup>
             <optgroup label="الفرح والإنجاز"><option>الفرح والانضباط</option><option>الفخر بالنفس</option><option>الشعور بالإنجاز</option><option>السرور والتفاؤل</option></optgroup>
             <optgroup label="القرب من الله"><option>القرب من الله</option><option>الشكر والامتنان</option><option>الطاعة والرضا</option></optgroup>
-            <optgroup label="أخرى"><option value="__custom__">✏️ اكتب إحساسك الخاص</option></optgroup>
+            <optgroup label="أخرى"><option value="__custom__">اكتب إحساسك الخاص…</option></optgroup>
           </select>
         </div>
       </div>
       <div class="field hidden" id="m-customWrap"><label for="m-custom">إحساسك الخاص</label><input id="m-custom" type="text" placeholder="اكتب الإحساس الذي تريده هنا..."></div>
       <div class="field"><label for="m-reason">سبب الشعور (اختياري)</label><textarea id="m-reason" placeholder="مثال: لأن الله معي ويعينني"></textarea></div>
-      <button class="btn primary block" id="m-generate">✨ حوّلها إلى رسالة</button>
+      <button class="btn primary block" id="m-generate"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حوّلها إلى رسالة</button>
       <div class="callout red hidden" id="m-alert"></div>
       <div class="result-box hidden" id="m-result"></div>
-      <button class="btn gold block hidden" id="m-copy" style="margin-top:10px">📋 نسخ الرسالة</button>
+      <button class="btn gold block hidden" id="m-copy" style="margin-top:10px"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>نسخ الرسالة</button>
     </div>
     <div class="card">
       <h3 class="sec-title">خطة التكرار اليومية</h3>
@@ -357,7 +358,7 @@ const UI = (() => {
     $('dlg-cancel').textContent = cancelLabel; $('dlg-cancel').classList.remove('hidden');
     open(dlg, '#dlg-ok');
   }
-  function alert(message, title = '📢 تنبيه') {
+  function alert(message, title = 'تنبيه') {
     onOk = null;
     $('dlg-title').textContent = title; $('dlg-msg').textContent = message;
     $('dlg-ok').textContent = 'حسنًا'; $('dlg-ok').className = 'btn primary';
@@ -393,7 +394,7 @@ const UI = (() => {
     if (reduceMotion()) return;
     const r = origin?.getBoundingClientRect() || { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const colors = ['#047857', '#c9a227', '#d14a4a', '#4078a5', '#e88c36'];
+    const colors = ['#3f7a6a', '#b8975a', '#d14a4a', '#4078a5', '#e88c36'];
     for (let i = 0; i < 24; i++) {
       const p = document.createElement('span');
       const a = (Math.PI * 2 * i) / 24 + (Math.random() - .5) * .3, d = 75 + Math.random() * 100;
@@ -454,7 +455,7 @@ const Mind = (() => {
     $('m-generate').onclick = generate;
     $('m-copy').onclick = () => {
       const text = $('m-result').textContent;
-      const ok = () => UI.toast('تم نسخ الرسالة ✓');
+      const ok = () => UI.toast('تم نسخ الرسالة');
       /* navigator.clipboard غير متاح عند فتح الملف مباشرة (file://) أو عبر http */
       const legacy = () => {
         const ta = document.createElement('textarea');

@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#065f46">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#eef0ec">
 <meta name="description" content="منصة متكاملة لحفظ القرآن الكريم: منهاج الوجهين اليومي، برنامج التكرار، وبرمجة النية.">
 <title>حفظ القرآن الكريم</title>
 <!-- تطبيق على الشاشة الرئيسية (آيفون وأندرويد) -->
@@ -23,12 +23,12 @@
    1) نظام التصميم
    ===================================================================== */
 :root{
-  --bg:#f5f2ea;--card:#fff;--card-2:#fbfaf6;--ink:#1e2a25;--muted:#68756e;
-  --emerald:#047857;--emerald-dark:#065f46;--emerald-deep:#043f2e;--teal:#0d9488;--mint:#ecfdf5;--mint-b:#a7f3d0;
-  --gold:#c9a227;--gold2:#e5c95c;--gold-soft:#f3e8cf;--gold-ink:#92700c;
-  --danger:#dc2626;--danger-soft:#fef2f2;--maroon:#7a2e1d;
-  --border:#e6e0d0;--border-2:#f0ece1;
-  --shadow:0 2px 10px rgba(30,41,37,.07);--shadow-lg:0 12px 32px rgba(6,78,59,.14);
+  --bg:#f2f1ec;--card:#fff;--card-2:#fafaf7;--ink:#27332f;--muted:#6b7873;
+  --emerald:#3f7a6a;--emerald-dark:#2f5f53;--emerald-deep:#1f4239;--teal:#4f8f88;--mint:#e9f1ed;--mint-b:#c4dad1;
+  --gold:#b8975a;--gold2:#d6bd86;--gold-soft:#f1e9d8;--gold-ink:#85693a;
+  --danger:#b4554b;--danger-soft:#f9efed;--maroon:#7a4a3f;
+  --border:#e3e0d6;--border-2:#eeebe3;
+  --shadow:0 2px 10px rgba(39,51,47,.07);--shadow-lg:0 12px 32px rgba(47,95,83,.14);
   --r:20px;--r-sm:12px;
   --f-ui:'Tajawal','Segoe UI',Tahoma,sans-serif;--f-ar:'Amiri',serif;--f-q:'Amiri Quran','Amiri',serif;
 }
@@ -36,13 +36,13 @@
 html{font-size:18px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--f-ui);background:var(--bg);color:var(--ink);line-height:1.8;min-height:100vh;min-width:320px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23047857' stroke-opacity='.08'%3E%3Cpath d='M48 12l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3C/g%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%233f7a6a' stroke-opacity='.08'%3E%3Cpath d='M48 12l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3C/g%3E%3C/svg%3E")}
 ::selection{background:var(--gold);color:#fff}
 a{color:var(--emerald-dark)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
-:focus-visible{outline:3px solid rgba(201,162,39,.6);outline-offset:2px}
+:focus-visible{outline:3px solid rgba(184,151,90,.6);outline-offset:2px}
 .ar{font-family:var(--f-ar)}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
@@ -58,20 +58,20 @@ html.latn .flow li::before{content:counter(f)}
 
 /* ---------- الهيرو ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:58px 20px 92px;
-  background:radial-gradient(900px 380px at 50% -10%,rgba(45,212,191,.35),transparent 60%),radial-gradient(600px 300px at 90% 110%,rgba(201,162,39,.25),transparent 60%),linear-gradient(165deg,var(--emerald-deep) 0%,var(--emerald-dark) 50%,#05705a 100%)}
+  background:radial-gradient(900px 380px at 50% -10%,rgba(120,180,170,.35),transparent 60%),radial-gradient(600px 300px at 90% 110%,rgba(184,151,90,.25),transparent 60%),linear-gradient(165deg,var(--emerald-deep) 0%,var(--emerald-dark) 50%,#3a7062 100%)}
 .hero::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Cpath d='M40 6l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E")}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:64px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V40C240 40 420 0 720 0s480 40 720 40v24z' fill='%23f5f2ea'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:64px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V40C240 40 420 0 720 0s480 40 720 40v24z' fill='%23f2f1ec'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .hero .halo{position:absolute;top:50%;left:50%;width:520px;height:520px;transform:translate(-50%,-56%);pointer-events:none;opacity:.12}
 .hero .halo svg{width:100%;height:100%;animation:spin 120s linear infinite}
 .hero>*:not(.halo){position:relative}
-.hero .ayah{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-ar);font-size:1.3rem;color:#fde68a;padding:4px 22px;border-radius:999px;background:rgba(0,0,0,.14);border:1px solid rgba(229,201,92,.35)}
+.hero .ayah{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-ar);font-size:1.3rem;color:#e8d6a4;padding:4px 22px;border-radius:999px;background:rgba(0,0,0,.14);border:1px solid rgba(214,189,134,.35)}
 .hero .ayah::before,.hero .ayah::after{content:"۞";font-size:.95rem;color:var(--gold2);opacity:.85}
 .hero h1{font-family:var(--f-ar);font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.4;margin-top:14px;text-shadow:0 4px 24px rgba(0,0,0,.25)}
-.hero h1 em{font-style:normal;background:linear-gradient(180deg,#fff3c4,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#f6ecd2,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 12px;color:var(--gold2);font-size:.8rem}
 .hero .rule::before,.hero .rule::after{content:"";width:80px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold2))}
 .hero .rule::after{transform:scaleX(-1)}
-.hero p{color:#d1fae5;font-weight:500;font-size:1.1rem;max-width:620px;margin-inline:auto}
+.hero p{color:#dcebe4;font-weight:500;font-size:1.1rem;max-width:620px;margin-inline:auto}
 .hero-pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.2rem}
 .hero-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.3rem 1rem;font-size:.9rem;font-weight:700;backdrop-filter:blur(6px)}
 .hero.sm{padding:40px 20px 76px}
@@ -93,7 +93,7 @@ html.latn .flow li::before{content:counter(f)}
 .card.tight{padding:16px 20px}
 
 /* ---------- الأزرار ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 20px;border-radius:12px;border:1.5px solid transparent;font-weight:800;font-size:.97rem;line-height:1.3;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;text-decoration:none;background:#eef3f0;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 20px;border-radius:12px;border:1.5px solid transparent;font-weight:800;font-size:.97rem;line-height:1.3;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;text-decoration:none;background:#edf2ef;color:var(--ink)}
 .btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--shadow-lg)}
 .btn.primary{background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff}
 .btn.outline{background:#fff;border-color:var(--border);color:var(--emerald-dark)}
@@ -113,7 +113,7 @@ html.latn .flow li::before{content:counter(f)}
 /* آيفون يكبّر الصفحة عند الكتابة في حقل خطه أصغر من 16px */
 .field input,.field select,.field textarea,.input{font-size:max(16px,1rem)}
 /* داخل التطبيق المثبّت: لا حاجة لزر الطباعة */
-.input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(4,120,87,.12)}
+.input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(63,122,106,.12)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:620px){.form-grid{grid-template-columns:1fr}}
 
@@ -127,13 +127,13 @@ html.latn .flow li::before{content:counter(f)}
 .bar>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--emerald),var(--teal));transition:width .4s ease}
 .bar.gold>i{background:linear-gradient(90deg,var(--emerald),var(--gold))}
 .callout{border-radius:var(--r-sm);padding:14px 18px;margin:16px 0;border-inline-start:5px solid}
-.callout.gold{background:#fffbeb;border-color:var(--gold);color:#5e4b13}
+.callout.gold{background:#f8f3e8;border-color:var(--gold);color:#5e4b13}
 .callout.green{background:var(--mint);border-color:var(--emerald);color:var(--emerald-dark)}
-.callout.red{background:var(--danger-soft);border-color:var(--danger);color:#991b1b}
+.callout.red{background:var(--danger-soft);border-color:var(--danger);color:#8f4a42}
 .banner{text-align:center;background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;border-radius:16px;padding:16px 20px;font-size:1.08rem;font-weight:800;margin:22px 0;box-shadow:var(--shadow-lg)}
-.banner .hl{color:#fde68a}
-.deep-box{text-align:center;background:radial-gradient(700px 240px at 50% -40%,#177a5e,var(--emerald-deep));color:var(--gold-soft);border-radius:var(--r);padding:30px 26px;border:3px double var(--gold2);box-shadow:var(--shadow-lg);font-family:var(--f-ar);font-size:1.35rem;line-height:2.1}
-.deep-box small{display:block;font-family:var(--f-ui);font-size:.95rem;color:#d1fae5;margin-top:6px}
+.banner .hl{color:#e8d6a4}
+.deep-box{text-align:center;background:radial-gradient(700px 240px at 50% -40%,#3d7566,var(--emerald-deep));color:var(--gold-soft);border-radius:var(--r);padding:30px 26px;border:3px double var(--gold2);box-shadow:var(--shadow-lg);font-family:var(--f-ar);font-size:1.35rem;line-height:2.1}
+.deep-box small{display:block;font-family:var(--f-ui);font-size:.95rem;color:#dcebe4;margin-top:6px}
 .data-table{width:100%;border-collapse:collapse;font-size:.97rem}
 .data-table th,.data-table td{padding:11px 12px;border-bottom:1px solid var(--border-2);text-align:right}
 .data-table thead th{background:var(--emerald-dark);color:#fff;font-weight:800}
@@ -160,7 +160,7 @@ html.latn .flow li::before{content:counter(f)}
 .fx-pulse{animation:fxPulse .5s ease-out}
 .fx-shake{animation:fxShake .42s ease-in-out}
 .fx-pop{animation:fxPop .25s}
-@keyframes fxPulse{50%{transform:scale(1.03);box-shadow:0 0 0 7px rgba(4,120,87,.16)}}
+@keyframes fxPulse{50%{transform:scale(1.03);box-shadow:0 0 0 7px rgba(63,122,106,.16)}}
 @keyframes fxShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @keyframes fxPop{50%{transform:scale(1.08)}}
 
@@ -176,12 +176,12 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .h-sec .lead{color:var(--muted);margin:-8px 0 18px;font-size:.98rem}
 
 /* ورد اليوم */
-.today{position:relative;z-index:2;margin-top:-80px;background:var(--card);border:1px solid var(--border);border-radius:26px;box-shadow:0 18px 48px rgba(6,78,59,.16);overflow:hidden}
-.today-top{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 26px;background:linear-gradient(135deg,#f0fdf8,#fff 55%,#fffaf0)}
-.today-day{width:104px;height:104px;border-radius:24px;display:grid;place-content:center;text-align:center;color:#fff;background:linear-gradient(150deg,var(--emerald-deep),var(--emerald) 60%,var(--teal));box-shadow:0 10px 24px rgba(4,120,87,.3)}
-.today-day small{font-size:.75rem;font-weight:800;color:#a7f3d0}
+.today{position:relative;z-index:2;margin-top:-80px;background:var(--card);border:1px solid var(--border);border-radius:26px;box-shadow:0 18px 48px rgba(47,95,83,.16);overflow:hidden}
+.today-top{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 26px;background:linear-gradient(135deg,#eef4f1,#fff 55%,#faf6ee)}
+.today-day{width:104px;height:104px;border-radius:24px;display:grid;place-content:center;text-align:center;color:#fff;background:linear-gradient(150deg,var(--emerald-deep),var(--emerald) 60%,var(--teal));box-shadow:0 10px 24px rgba(63,122,106,.3)}
+.today-day small{font-size:.75rem;font-weight:800;color:#c4dad1}
 .today-day b{font-family:var(--f-ar);font-size:2.3rem;line-height:1.15}
-.today-day i{font-style:normal;font-size:.72rem;color:#d1fae5;font-weight:700}
+.today-day i{font-style:normal;font-size:.72rem;color:#dcebe4;font-weight:700}
 .today-info{min-width:0}
 .today-info .kicker{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .today-info h2{font-family:var(--f-ar);font-size:clamp(1.4rem,3.4vw,2rem);color:var(--emerald-dark);line-height:1.35}
@@ -209,7 +209,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .today-foot .khatma .row{justify-content:space-between;font-size:.88rem;font-weight:800;color:var(--emerald-dark);margin-bottom:6px}
 .today-foot .khatma .row span:last-child{color:var(--gold-ink)}
 .today-foot .acts{display:flex;gap:8px;flex-wrap:wrap}
-.today-done{margin:0 26px 18px;text-align:center;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fcd34d;color:#92400e;border-radius:14px;padding:10px 14px;font-weight:800}
+.today-done{margin:0 26px 18px;text-align:center;background:linear-gradient(135deg,#f8f3e8,#f3ead6);border:1px solid #dcc48e;color:#7d5a2f;border-radius:14px;padding:10px 14px;font-weight:800}
 .today-done .ico,.btn .ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em}
 @media(max-width:700px){
   .today-top{grid-template-columns:auto 1fr;padding:20px 18px;gap:16px}
@@ -236,14 +236,14 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .flow li::before{content:counter(f,arabic-indic);position:absolute;top:-11px;right:50%;transform:translateX(50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;font-size:.75rem;font-weight:900}
 .flow .fi{width:46px;height:46px;margin:4px auto 6px;border-radius:14px;display:grid;place-items:center;background:var(--mint);border:1px solid var(--mint-b);color:var(--emerald)}
 .flow .fi .ico{width:24px;height:24px}
-.flow li.old .fi{background:var(--gold-soft);border-color:#e7d391;color:var(--gold-ink)}
+.flow li.old .fi{background:var(--gold-soft);border-color:#ddcb9c;color:var(--gold-ink)}
 .flow b{display:block;font-family:var(--f-ar);font-size:1.12rem;color:var(--emerald-dark);line-height:1.5}
 .flow .x{display:inline-block;margin:2px 0 4px;padding:0 10px;border-radius:999px;font-weight:900;font-size:.85rem;background:var(--mint);color:var(--emerald)}
 .flow li.old .x{background:var(--gold-soft);color:var(--gold-ink)}
 .flow p{font-size:.8rem;color:var(--muted);line-height:1.55}
 .flow-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.85rem;color:var(--muted);font-weight:700}
 .flow-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-inline-end:6px;background:var(--mint-b)}
-.flow-legend i.o{background:#e7d391}
+.flow-legend i.o{background:#ddcb9c}
 @media(max-width:1000px){.flow{grid-template-columns:repeat(4,1fr);row-gap:18px}}
 @media(max-width:560px){.flow{grid-template-columns:1fr 1fr}}
 
@@ -256,7 +256,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .phase p{font-size:.85rem;color:var(--muted)}
 .phase .ph-bar{height:6px;border-radius:6px;background:#eee9db;margin-top:10px;overflow:hidden}
 .phase .ph-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--teal));border-radius:inherit}
-.phase.now{background:linear-gradient(180deg,#f0fdf8,#fff)}
+.phase.now{background:linear-gradient(180deg,#eef4f1,#fff)}
 .phase.now::after{content:"أنت هنا";position:absolute;top:12px;inset-inline-end:12px;font-size:.7rem;font-weight:900;color:#fff;background:var(--emerald);border-radius:999px;padding:1px 9px}
 .phase.past .ph-bar i{background:var(--gold)}
 @media(max-width:860px){.phases{grid-template-columns:1fr}.phase{border-inline-start:0;border-top:1px solid var(--border-2)}}
@@ -265,7 +265,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tile{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.2s}
 .tile:hover{border-color:var(--emerald);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
-.tile .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--emerald-deep),var(--emerald) 60%,var(--teal));color:#fff;box-shadow:0 6px 14px rgba(4,120,87,.22)}
+.tile .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--emerald-deep),var(--emerald) 60%,var(--teal));color:#fff;box-shadow:0 6px 14px rgba(63,122,106,.22)}
 .tile .ic .ico{width:26px;height:26px}
 .tile:hover .ic{color:var(--gold2)}
 .tile h3{font-family:var(--f-ar);font-size:1.25rem;color:var(--emerald-dark);line-height:1.4}
@@ -278,7 +278,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 /* وصايا */
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .rule-card{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px}
-.rule-card .ri{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid #e7d391;color:var(--gold-ink)}
+.rule-card .ri{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid #ddcb9c;color:var(--gold-ink)}
 .rule-card .ri .ico{width:21px;height:21px}
 .rule-card b{display:block;color:var(--emerald-dark);font-size:.97rem}
 .rule-card p{font-size:.86rem;color:var(--muted)}
@@ -293,13 +293,13 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 .stat::before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,var(--emerald),var(--teal))}
 .stat.gold::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.stat.amb::before{background:linear-gradient(90deg,#b45309,#f59e0b)}
-.stat.red::before{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+.stat.amb::before{background:linear-gradient(90deg,#9a6a35,#c9a066)}
+.stat.red::before{background:linear-gradient(90deg,#a8584f,#c9776d)}
 .stat .ic{width:42px;height:42px;margin:0 auto 2px;border-radius:13px;display:grid;place-items:center;background:var(--mint);color:var(--emerald)}
 .stat .ic .ico{width:22px;height:22px}
-.stat.gold .ic{background:var(--gold-soft);color:var(--gold-ink)}.stat.amb .ic{background:#fef3c7;color:#b45309}.stat.red .ic{background:#fee2e2;color:#b91c1c}
+.stat.gold .ic{background:var(--gold-soft);color:var(--gold-ink)}.stat.amb .ic{background:#f3ead6;color:#9a6a35}.stat.red .ic{background:#f6e4e1;color:#a8584f}
 .stat .num{font-family:var(--f-ar);font-size:1.9rem;font-weight:700;color:var(--emerald-dark);line-height:1.4}
-.stat.gold .num{color:var(--gold)}.stat.amb .num{color:#b45309}.stat.red .num{color:#b91c1c}
+.stat.gold .num{color:var(--gold)}.stat.amb .num{color:#9a6a35}.stat.red .num{color:#a8584f}
 .stat .lbl{font-size:.88rem;color:var(--muted);font-weight:700}
 .progress-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .progress-head .t{font-weight:800;color:var(--emerald-dark)}
@@ -309,8 +309,8 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .panel{display:none}
 .panel.active{display:block;animation:fade .3s ease}
 
-.day-hero{background:linear-gradient(135deg,var(--mint) 0%,#f0fdfa 50%,#fffbeb 100%);border:1.5px solid var(--mint-b);border-radius:24px;padding:22px;margin-bottom:20px;position:relative;overflow:hidden}
-.day-hero::before{content:"۞";position:absolute;top:-30px;inset-inline-start:-20px;font-family:var(--f-ar);font-size:14rem;color:rgba(201,162,39,.07);line-height:1;pointer-events:none}
+.day-hero{background:linear-gradient(135deg,var(--mint) 0%,#eef4f1 50%,#f8f3e8 100%);border:1.5px solid var(--mint-b);border-radius:24px;padding:22px;margin-bottom:20px;position:relative;overflow:hidden}
+.day-hero::before{content:"۞";position:absolute;top:-30px;inset-inline-start:-20px;font-family:var(--f-ar);font-size:14rem;color:rgba(184,151,90,.07);line-height:1;pointer-events:none}
 .day-hero-inner{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
 @media(max-width:720px){.day-hero-inner{grid-template-columns:1fr;text-align:center}}
 .day-big{display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -323,9 +323,9 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 @media(max-width:720px){.day-pills{justify-content:center}}
 .pill .ico{width:1.05em;height:1.05em}
 .pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:800;border-radius:999px;padding:.25rem .9rem}
-.pill.hifz{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
-.pill.fix{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
-.pill.round{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.pill.hifz{background:#dcebe4;color:#2f5f53;border:1px solid #9cc5b5}
+.pill.fix{background:#e3eaf0;color:#4a6380;border:1px solid #b5c7d8}
+.pill.round{background:#f3ead6;color:#7d5a2f;border:1px solid #dcc48e}
 .day-nav{display:flex;flex-direction:column;gap:8px}
 @media(max-width:720px){.day-nav{flex-direction:row;justify-content:center}}
 
@@ -336,20 +336,20 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .t-card .t-ic{font-size:1.5rem}
 .t-card .t-title{font-weight:800;color:var(--emerald-dark)}
 .t-card .t-count{position:absolute;top:12px;inset-inline-end:12px;font-size:.76rem;font-weight:800;border-radius:999px;padding:.12rem .6rem}
-.tc-red{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
-.tc-green{background:#d1fae5;color:#065f46;border:1px solid #86efac}
-.tc-blue{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
-.tc-amber{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.tc-red{background:#f6e4e1;color:#a8584f;border:1px solid #e3b7b0}
+.tc-green{background:#dcebe4;color:#2f5f53;border:1px solid #86efac}
+.tc-blue{background:#e3eaf0;color:#4a6380;border:1px solid #b5c7d8}
+.tc-amber{background:#f3ead6;color:#7d5a2f;border:1px solid #dcc48e}
 .t-card .t-body{font-family:var(--f-ar);font-size:1.3rem;font-weight:700;line-height:1.6}
 .t-card .t-sub{font-size:.85rem;color:var(--muted);font-weight:700;margin-top:2px}
-.t-card.surah{background:linear-gradient(135deg,#fffbeb,#fdf6e3);border-color:#e7d391}.t-card.surah .t-body{color:var(--gold-ink)}
-.t-card.hifz{background:linear-gradient(135deg,var(--mint),#f0fdf9);border-color:var(--mint-b)}.t-card.hifz .t-body{color:var(--emerald-dark)}
-.t-card.link{background:linear-gradient(135deg,#f0fdfa,#ecfeff);border-color:#99f6e4}.t-card.link .t-body{color:#0f766e}
-.t-card.mur{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d}.t-card.mur .t-body{color:#92400e}
-.t-card.ams{background:linear-gradient(135deg,#fef2f2,#fff1f2);border-color:#fca5a5}.t-card.ams .t-body{color:#b91c1c}
+.t-card.surah{background:linear-gradient(135deg,#f8f3e8,#fdf6e3);border-color:#ddcb9c}.t-card.surah .t-body{color:var(--gold-ink)}
+.t-card.hifz{background:linear-gradient(135deg,var(--mint),#eef4f1);border-color:var(--mint-b)}.t-card.hifz .t-body{color:var(--emerald-dark)}
+.t-card.link{background:linear-gradient(135deg,#eef4f1,#ecfeff);border-color:#c2ddd7}.t-card.link .t-body{color:#3e7b74}
+.t-card.mur{background:linear-gradient(135deg,#f8f3e8,#f3ead6);border-color:#dcc48e}.t-card.mur .t-body{color:#7d5a2f}
+.t-card.ams{background:linear-gradient(135deg,#f9efed,#fff1f2);border-color:#e3b7b0}.t-card.ams .t-body{color:#a8584f}
 .consts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:12px;background:#f9fafb;border-radius:12px;border:1px dashed var(--border)}
 .consts span{background:#fff;border:1px solid var(--border);border-radius:999px;padding:.15rem .9rem;font-size:.9rem;font-weight:800;color:var(--emerald-dark)}
-.no-hifz{text-align:center;background:linear-gradient(90deg,var(--mint),#fffbeb);border:1.5px dashed var(--gold);color:var(--emerald-dark);border-radius:16px;padding:16px;font-weight:800}
+.no-hifz{text-align:center;background:linear-gradient(90deg,var(--mint),#f8f3e8);border:1.5px dashed var(--gold);color:var(--emerald-dark);border-radius:16px;padding:16px;font-weight:800}
 .start-note{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;text-align:center;background:var(--mint);border:1.5px dashed var(--emerald);color:var(--emerald-dark);border-radius:16px;padding:12px 16px;margin-bottom:16px;font-weight:800}
 
 .checks{display:flex;flex-direction:column;gap:10px;margin-top:18px}
@@ -368,32 +368,32 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .plan-table thead th{position:sticky;top:0;z-index:2;color:#fff;font-weight:800;font-size:.83rem;padding:12px 9px}
 .plan-table tbody tr{cursor:pointer;transition:background .12s}
 .plan-table tbody tr:nth-child(odd){background:var(--card-2)}
-.plan-table tbody tr:hover{background:#f0fdf9}
-.plan-table tr.current{background:#fef3c7!important;font-weight:800}
-.c-date{background:#64748b}.c-repeaty{background:#166534}.c-surah{background:#b45309}.c-wajh{background:#4d7c0f}.c-listen{background:#15803d}.c-tafsir{background:#ea580c}.c-record{background:#0284c7}.c-repeat{background:#0369a1}.c-link{background:#3b82f6}.c-review{background:#ca8a04}.c-round{background:#64748b}
+.plan-table tbody tr:hover{background:#eef4f1}
+.plan-table tr.current{background:#f3ead6!important;font-weight:800}
+.c-date{background:#64748b}.c-repeaty{background:#166534}.c-surah{background:#9a6a35}.c-wajh{background:#4d7c0f}.c-listen{background:#15803d}.c-tafsir{background:#ea580c}.c-record{background:#0284c7}.c-repeat{background:#0369a1}.c-link{background:#3b82f6}.c-review{background:#ca8a04}.c-round{background:#64748b}
 td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08rem}
-.tick{display:inline-block;background:#d1fae5;color:#047857;border-radius:8px;padding:2px 12px;font-weight:900;font-size:.88rem}
+.tick{display:inline-block;background:#dcebe4;color:#3f7a6a;border-radius:8px;padding:2px 12px;font-weight:900;font-size:.88rem}
 .empty{text-align:center;color:var(--muted);padding:34px 0;font-size:1.05rem}
 
 .steps-ayah{text-align:center;color:var(--emerald);font-family:var(--f-ar);font-size:1.35rem;font-weight:700}
 .step,.note-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 22px 16px;margin:26px 0 18px;box-shadow:var(--shadow)}
-.step .num,.note-card .num{position:absolute;top:-17px;inset-inline-start:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-ar);font-size:1.15rem;font-weight:700;border:3px solid #fff;box-shadow:0 5px 14px rgba(201,162,39,.35);background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.step .num,.note-card .num{position:absolute;top:-17px;inset-inline-start:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-ar);font-size:1.15rem;font-weight:700;border:3px solid #fff;box-shadow:0 5px 14px rgba(184,151,90,.35);background:linear-gradient(135deg,var(--gold2),var(--gold))}
 .step .tag{display:inline-block;font-size:.88rem;font-weight:800;border-radius:999px;padding:.05rem .9rem;margin-bottom:.3rem}
-.tag.t1{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
-.tag.t2{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
-.tag.t3{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
-.tag.t4{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.tag.t1{background:#e3eaf0;color:#4a6380;border:1px solid #b5c7d8}
+.tag.t2{background:#dcebe4;color:#2f5f53;border:1px solid #9cc5b5}
+.tag.t3{background:#f6e4e1;color:#a8584f;border:1px solid #e3b7b0}
+.tag.t4{background:#f3ead6;color:#7d5a2f;border:1px solid #dcc48e}
 .step p,.note-card p{font-family:var(--f-ar);font-size:1.28rem;line-height:2.1}
-.note-card{background:var(--danger-soft);border:2px solid #fca5a5}
-.note-card .num{background:linear-gradient(135deg,#ef4444,#b91c1c)}
-.note-card p{color:#b91c1c;font-weight:700}
-.hl{color:#b91c1c;font-weight:700}.gn{color:var(--emerald);font-weight:700}.bk{font-weight:700}
+.note-card{background:var(--danger-soft);border:2px solid #e3b7b0}
+.note-card .num{background:linear-gradient(135deg,#c9776d,#a8584f)}
+.note-card p{color:#a8584f;font-weight:700}
+.hl{color:#a8584f;font-weight:700}.gn{color:var(--emerald);font-weight:700}.bk{font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
 .chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.12rem .9rem;font-size:.88rem;font-weight:800}
-.chip.ams{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
-.chip.rabt{background:#ccfbf1;color:#0f766e;border:1px solid #99f6e4}
-.chip.hifz{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
-.chip.mur{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.chip.ams{background:#f6e4e1;color:#a8584f;border:1px solid #e3b7b0}
+.chip.rabt{background:#ccfbf1;color:#3e7b74;border:1px solid #c2ddd7}
+.chip.hifz{background:#dcebe4;color:#2f5f53;border:1px solid #9cc5b5}
+.chip.mur{background:#f3ead6;color:#7d5a2f;border:1px solid #dcc48e}
 
 /* =====================================================================
    4) برنامج التكرار
@@ -457,13 +457,13 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 .src-nav a b{background:var(--mint);color:var(--emerald);border-radius:999px;padding:0 9px;font-size:.78rem}
 .src-sec{scroll-margin-top:90px;margin-bottom:34px}
 .src-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.src-head .si{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(145deg,var(--emerald-deep),var(--teal));box-shadow:0 8px 18px rgba(4,120,87,.25)}
+.src-head .si{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(145deg,var(--emerald-deep),var(--teal));box-shadow:0 8px 18px rgba(63,122,106,.25)}
 .src-head h3{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);line-height:1.3}
 .src-head p{color:var(--muted);font-size:.9rem}
-.src-head .count{margin-inline-start:auto;flex:none;background:var(--gold-soft);color:var(--gold-ink);border:1px solid #e7d391;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.82rem}
+.src-head .count{margin-inline-start:auto;flex:none;background:var(--gold-soft);color:var(--gold-ink);border:1px solid #ddcb9c;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.82rem}
 .gallery{display:flex;flex-direction:column;gap:18px}
 .shot{position:relative;display:block;padding:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;width:100%;cursor:zoom-in}
-.shot img{display:block;width:100%;height:auto;min-height:120px;background:#f3f1ea}
+.shot img{display:block;width:100%;height:auto;min-height:120px;background:#efeee8}
 .shot:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--emerald)}
 .shot .no{position:absolute;top:10px;inset-inline-start:10px;min-width:32px;height:32px;padding:0 8px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.95);color:var(--emerald-dark);font-weight:900;font-size:.85rem;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .shot .cap{position:absolute;inset-inline:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(4,63,46,.88));color:#fff;font-weight:800;font-size:.88rem;text-align:start;display:flex;justify-content:space-between;align-items:center}
@@ -474,7 +474,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 .lightbox.open{display:flex;animation:fade .2s}
 .lb-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff}
 .lb-bar .lb-cap{flex:1;font-weight:800}
-.lb-bar .lb-cap small{color:#a7f3d0;font-weight:600;margin-inline-start:8px}
+.lb-bar .lb-cap small{color:#c4dad1;font-weight:600;margin-inline-start:8px}
 .lb-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;display:grid;place-items:center;text-decoration:none;transition:.2s}
 .lb-btn:hover{background:#fff;color:var(--emerald-deep)}
 .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px 16px}
@@ -490,6 +490,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -505,7 +506,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
      ===================================================================== -->
 <section class="view" id="v-home" data-title="حفظ القرآن الكريم">
   <header class="hero home-hero">
-    <div class="halo" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="none" stroke="#fde68a" stroke-width="1"><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z"/><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="88"/></g></svg></div>
+    <div class="halo" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="none" stroke="#e8d6a4" stroke-width="1"><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z"/><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="88"/></g></svg></div>
     <div class="ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</div>
     <h1>حفظ <em>القرآن الكريم</em></h1>
     <div class="rule">◆</div>
@@ -532,7 +533,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
         <li class="old"><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></div><b>الربط</b><span class="x">×١</span><p>الأوجه الأخيرة (نحو ٣٠ يومًا) غيبًا</p></li>
         <li class="old"><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-review"/></svg></div><b>المراجعة</b><span class="x">٦ أيام</span><p>ختم المحفوظ القديم كل ستة أيام</p></li>
       </ol>
-      <div class="flow-legend"><span><i></i>الحفظ الجديد</span><span><i class="o"></i>تثبيت ما سبق</span><a href="#/plan/steps">📜 تفاصيل الخطوات ←</a></div>
+      <div class="flow-legend"><span><i></i>الحفظ الجديد</span><span><i class="o"></i>تثبيت ما سبق</span><a href="#/plan/steps"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>تفاصيل الخطوات ←</a></div>
     </section>
 
     <!-- مراحل الخطة -->
@@ -572,15 +573,15 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
      ===================================================================== -->
 <section class="view" id="v-plan" data-title="منهاج الحفظ — وجهان يوميًّا">
   <header class="hero sm">
-    <div class="halo" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="none" stroke="#fde68a" stroke-width="1"><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z"/><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="88"/></g></svg></div>
+    <div class="halo" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="none" stroke="#e8d6a4" stroke-width="1"><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z"/><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="88"/></g></svg></div>
     <div class="ayah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <h1>منهاجُ <em>الحفظ</em></h1>
     <div class="rule">◆</div>
     <p>وجهان جديدان يوميًّا — ٣٠٠ يوم للحفظ ثم ٢٠ يومًا للتثبيت والمراجعة</p>
     <div class="hero-pills">
-      <span class="hero-pill">🌙 ختمة كاملة في ١٠ أشهر</span>
-      <span class="hero-pill">📖 وجهان يوميًّا</span>
-      <span class="hero-pill">🔗 حفظٌ وربطٌ ومراجعة</span>
+      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg> ختمة كاملة في ١٠ أشهر</span>
+      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>وجهان يوميًّا</span>
+      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>حفظٌ وربطٌ ومراجعة</span>
     </div>
   </header>
   <div class="wrap">
@@ -590,10 +591,10 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       <div class="bar"><i id="p-bar"></i></div>
     </div>
     <nav class="subtabs" id="p-tabs">
-      <a href="#/plan/today" data-sub="today">📖 خطة اليوم</a>
-      <a href="#/plan/steps" data-sub="steps">📜 الخطوات</a>
-      <a href="#/plan/log" data-sub="log">🗓️ الخطة الكاملة</a>
-      <a href="#/plan/progress" data-sub="progress">✅ سجل الإنجاز</a>
+      <a href="#/plan/today" data-sub="today"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>خطة اليوم</a>
+      <a href="#/plan/steps" data-sub="steps"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>الخطوات</a>
+      <a href="#/plan/log" data-sub="log"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>الخطة الكاملة</a>
+      <a href="#/plan/progress" data-sub="progress"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-done"/></svg>سجل الإنجاز</a>
     </nav>
 
     <!-- خطة اليوم -->
@@ -612,8 +613,8 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
               <div class="day-pills" id="p-pills"></div>
             </div>
             <div class="day-nav">
-              <button class="btn outline" id="p-prev">‹ اليوم السابق</button>
-              <button class="btn outline" id="p-next">اليوم التالي ›</button>
+              <button class="btn outline" id="p-prev">› السابق</button>
+              <button class="btn outline" id="p-next">التالي ‹</button>
             </div>
           </div>
         </div>
@@ -630,90 +631,90 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
         <p class="steps-ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</p>
         <p class="small center">طريقة حفظ الوجهين كل يوم (الخطوات ١–٧)، ثم أمثلة الأيام الأولى وكيف يدخل «الربط» و«المراجعة» في الخطة.</p>
       </div>
-      <article class="step"><span class="num">١</span><span class="tag t1">🎧 السماع</span>
+      <article class="step"><span class="num">١</span><span class="tag t1"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-listen"/></svg>السماع</span>
         <p>تَسْمَعُ الْوَجْهَ الَّذِي تُرِيدُ حِفْظَهُ مِنْ قَارِئٍ حَتَّى تَتَأَكَّدَ أَنَّكَ لَا تَلْحَنُ وَلَا تُخْطِئُ لَوْ قَرَأْتَهُ نَظَرًا، وَلَا يُسْمَحُ بِأَنْ يَنْقُصَ سَمَاعُ الْوَجْهِ عَنْ <span class="hl">٣ مَرَّاتٍ</span> لِلْوَجْهِ الْوَاحِدِ، وَتَخْتَارُ وَاحِدًا مِنْ هَؤُلَاءِ الْقُرَّاءِ: <span class="bk">محمد أيوب، علي الحذيفي، إبراهيم الأخضر</span> المسجل في مجمع الملك فهد لطباعة المصحف الشريف.</p>
       </article>
-      <article class="step"><span class="num">٢</span><span class="tag t2">📖 التفسير</span>
+      <article class="step"><span class="num">٢</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>التفسير</span>
         <p>وَيَجِبُ بَعْدَ أَنْ تَسْمَعَ الْوَجْهَ أَنْ تَقْرَأَ تَفْسِيرَ الْوَجْهِ الَّذِي تُرِيدُ حِفْظَهُ، وَتَخْتَارُ وَاحِدًا مِنْ تَفْسِيرَيْنِ: <span class="gn">التفسير الميسَّر</span> أو <span class="gn">المختصر في التفسير</span>.</p>
       </article>
-      <article class="step"><span class="num">٣</span><span class="tag t2">🧠 الإتقان</span>
+      <article class="step"><span class="num">٣</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-master"/></svg>الإتقان</span>
         <p>وَبَعْدَ أَنْ تَقْرَأَ التَّفْسِيرَ تَبْدَأُ بِقِرَاءَةِ الْوَجْهِ حَتَّى تُتْقِنَهُ جِدًّا، سَوَاءٌ تَحْفَظُ كُلَّ آيَةٍ لِوَحْدِهَا، أَوْ تَحْفَظُ نِصْفَ وَجْهٍ ثُمَّ النِّصْفَ الْآخَرَ، أَوْ تُكَرِّرُ الْوَجْهَ كَامِلًا حَتَّى تُتْقِنَهُ، كُلُّ شَخْصٍ وَطَرِيقَتُهُ.</p>
       </article>
       <aside class="note-card"><span class="num">!</span>
         <p>وَعَلَيْكَ أَنْ تَنْتَبِهَ هُنَا لِأَمْرٍ مُهِمٍّ جِدًّا: وَأَنْتَ تَحْفَظُ الْوَجْهَ الْحَالِيَ لَا تَقِفُ عَلَى نِهَايَتِهِ، بَلْ لَا بُدَّ أَنْ تَأْخُذَ السَّطْرَ الْأَوَّلَ مِنَ الْوَجْهِ التَّالِي وَتُكَرِّرَهُ مَعَهُ؛ حَتَّى تَرْتَبِطَ الْأَوْجُهُ بَعْضُهَا بِبَعْضٍ.</p>
       </aside>
-      <article class="step"><span class="num">٤</span><span class="tag t3">🎙️ التسجيل</span>
+      <article class="step"><span class="num">٤</span><span class="tag t3"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-record"/></svg>التسجيل</span>
         <p>وَبَعْدَ إِتْقَانِهِ حِفْظًا، تُغْلِقُ الْمُصْحَفَ وَتُبْعِدُهُ عَنْكَ ثُمَّ تَفْتَحُ الْمُسَجِّلَ وَتُسَجِّلُ صَوْتَكَ فَتَقْرَأُ الْوَجْهَ <span class="hl">٣ مَرَّاتٍ مُتَتَالِيَةً حِفْظًا</span> دُونَ أَنْ تَفْتَحَ الْمُصْحَفَ.</p>
       </article>
-      <article class="step"><span class="num">٥</span><span class="tag t3">✅ التحقق</span>
+      <article class="step"><span class="num">٥</span><span class="tag t3"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-done"/></svg>التحقق</span>
         <p>بَعْدَ أَنْ تُسَجِّلَ تَفْتَحُ الْمُصْحَفَ وَتُشَغِّلُ التَّسْجِيلَ وَتُسَمِّعُ لِنَفْسِكَ جَمِيعَ <span class="hl">الثَّلَاثِ مَرَّاتٍ</span>، فَإِنْ لَمْ تُخْطِئْ مُطْلَقًا فَانْتَقِلْ لِلْخُطْوَةِ التَّالِيَةِ، وَإِنْ أَخْطَأْتَ وَلَوْ فِي وَاحِدَةٍ فَصَحِّحْ وَأَعِدْ تَسْجِيلَ الثَّلَاثِ مَرَّاتٍ وَأَنْتَ مُغْلِقُ الْمُصْحَفِ، وَلَا تَتَجَاوَزْ هَذِهِ الْمَرْحَلَةَ حَتَّى تَتَأَكَّدَ أَنَّكَ قَرَأْتَ الْوَجْهَ مُسَجَّلًا <span class="hl">٣ مَرَّاتٍ دُونَ خَطَأٍ</span>.</p>
       </article>
-      <article class="step"><span class="num">٦</span><span class="tag t4">🔁 التكرار</span>
+      <article class="step"><span class="num">٦</span><span class="tag t4"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>التكرار</span>
         <p>بَعْدَ ذَلِكَ تَبْدَأُ فِي تَكْرَارِ الْوَجْهِ <span class="hl">٤٠ مَرَّةً</span> حِفْظًا دُونَ أَنْ تَفْتَحَ الْمُصْحَفَ، ثُمَّ انْتَقِلْ لِلْوَجْهِ الثَّانِي وَافْعَلْ بِهِ كَمَا فَعَلْتَ بِالْأَوَّلِ تَمَامًا.</p>
       </article>
-      <article class="step"><span class="num">٧</span><span class="tag t4">🎯 التركيز</span>
+      <article class="step"><span class="num">٧</span><span class="tag t4"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target"/></svg>التركيز</span>
         <p>كُلُّ وَجْهٍ يُكَرَّرُ بِمَفْرَدِهِ <span class="hl">٤٠ مَرَّةً</span>، وَلَا يُسْمَحُ بِتَكْرَارِ الْوَجْهَيْنِ مُجْتَمِعَيْنِ فِي تِكْرَارٍ وَاحِدَةٍ، وَذَلِكَ أَحْسَنُ فِي التَّرْكِيزِ.</p>
       </article>
-      <article class="step"><span class="num">٨</span><span class="tag t1">📅 اليوم ٢</span>
+      <article class="step"><span class="num">٨</span><span class="tag t1"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٢</span>
         <p>تُكَرِّرُ الْوَجْهَيْنِ اللَّذَيْنِ حَفِظْتَهُمَا أَمْسِ <span class="hl">٥ مَرَّاتٍ</span> <span class="hl">«تكرار الأمس»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الثَّالِثَ وَالرَّابِعَ بِنَفْسِ طَرِيقَةِ الْيَوْمِ الْأَوَّلِ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (١–٢)</span><span class="chip hifz">✨ حفظ (٣–٤)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (١–٢)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٣–٤)</span></div>
       </article>
-      <article class="step"><span class="num">٩</span><span class="tag t2">📅 اليوم ٣</span>
+      <article class="step"><span class="num">٩</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، ثُمَّ اقْرَأِ الْوَجْهَيْنِ الْأَوَّلَ وَالثَّانِيَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> وَالْأَفْضَلُ فِي صَلَاةٍ، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْخَامِسَ وَالسَّادِسَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٣–٤)</span><span class="chip rabt">🔗 الربط ×١ (١–٢)</span><span class="chip hifz">✨ حفظ (٥–٦)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٣–٤)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١–٢)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٥–٦)</span></div>
       </article>
-      <article class="step"><span class="num">١٠</span><span class="tag t2">📅 اليوم ٤</span>
+      <article class="step"><span class="num">١٠</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٤</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى الرَّابِعِ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ السَّابِعَ وَالثَّامِنَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٥–٦)</span><span class="chip rabt">🔗 الربط ×١ (١–٤)</span><span class="chip hifz">✨ حفظ (٧–٨)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٥–٦)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١–٤)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٧–٨)</span></div>
       </article>
-      <article class="step"><span class="num">١١</span><span class="tag t2">📅 اليوم ٥</span>
+      <article class="step"><span class="num">١١</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٥</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى السَّادِسِ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ التَّاسِعَ وَالْعَاشِرَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٧–٨)</span><span class="chip rabt">🔗 الربط ×١ (١–٦)</span><span class="chip hifz">✨ حفظ (٩–١٠)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٧–٨)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١–٦)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٩–١٠)</span></div>
       </article>
-      <article class="step"><span class="num">١٢</span><span class="tag t2">📅 اليوم ٦</span>
+      <article class="step"><span class="num">١٢</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٦</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى الثَّامِنِ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْحَادِيَ عَشَرَ وَالثَّانِيَ عَشَرَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٩–١٠)</span><span class="chip rabt">🔗 الربط ×١ (١–٨)</span><span class="chip hifz">✨ حفظ (١١–١٢)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٩–١٠)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١–٨)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (١١–١٢)</span></div>
       </article>
       <div class="banner">وهكذا تستمر يوميًّا في <span class="hl">«الحفظ»</span> و<span class="hl">«تكرار الأمس»</span> و<span class="hl">«الربط»</span> حتى تصل إلى اليوم الثلاثين.</div>
-      <article class="step"><span class="num">١٣</span><span class="tag t3">📅 اليوم ٣٠</span>
+      <article class="step"><span class="num">١٣</span><span class="tag t3"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٠</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى السَّادِسِ وَالْخَمْسِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ التَّاسِعَ وَالْخَمْسِينَ وَالسِّتِّينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٥٧–٥٨)</span><span class="chip rabt">🔗 الربط ×١ (١–٥٦)</span><span class="chip hifz">✨ حفظ (٥٩–٦٠)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٥٧–٥٨)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١–٥٦)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٥٩–٦٠)</span></div>
       </article>
-      <article class="step"><span class="num">١٤</span><span class="tag t3">📅 اليوم ٣١</span>
+      <article class="step"><span class="num">١٤</span><span class="tag t3"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣١</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى الثَّامِنِ وَالْخَمْسِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْحَادِيَ وَالسِّتِّينَ وَالثَّانِيَ وَالسِّتِّينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٥٩–٦٠)</span><span class="chip rabt">🔗 الربط ×١ (١–٥٨)</span><span class="chip hifz">✨ حفظ (٦١–٦٢)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٥٩–٦٠)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١–٥٨)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٦١–٦٢)</span></div>
       </article>
-      <article class="step"><span class="num">١٥</span><span class="tag t3">📅 اليوم ٣٢</span>
+      <article class="step"><span class="num">١٥</span><span class="tag t3"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٢</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الْأَوَّلِ وَحَتَّى السِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الثَّالِثَ وَالسِّتِّينَ وَالرَّابِعَ وَالسِّتِّينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦١–٦٢)</span><span class="chip rabt">🔗 الربط ×١ (١–٦٠)</span><span class="chip hifz">✨ حفظ (٦٣–٦٤)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٦١–٦٢)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١–٦٠)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٦٣–٦٤)</span></div>
       </article>
-      <article class="step"><span class="num">١٦</span><span class="tag t4">📅 اليوم ٣٣</span>
+      <article class="step"><span class="num">١٦</span><span class="tag t4"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٣</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، ثُمَّ اسْقِطْ مِنْ «الربط» الْأَوْجُهَ مِنَ الْأَوَّلِ وَحَتَّى الثَّانِي عَشَرَ لِتَدْخُلَ فِي قِسْمِ <span class="hl">«المراجعة»</span> وَلَا بُدَّ أَنْ يَخْتِمَهُ كُلَّ سِتَّةِ أَيَّامٍ، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الثَّانِي وَالسِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span>، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْخَامِسَ وَالسِّتِّينَ وَالسَّادِسَ وَالسِّتِّينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦٣–٦٤)</span><span class="chip mur">🗂️ المراجعة جولة ١ (١–١٢)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٦٢)</span><span class="chip hifz">✨ حفظ (٦٥–٦٦)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٦٣–٦٤)</span><span class="chip mur"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-review"/></svg>المراجعة جولة ١ (١–١٢)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١٣–٦٢)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٦٥–٦٦)</span></div>
       </article>
-      <article class="step"><span class="num">١٧</span><span class="tag t2">📅 اليوم ٣٤</span>
+      <article class="step"><span class="num">١٧</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٤</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الرَّابِعِ وَالسِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — اثْنَانِ وَخَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ السَّابِعَ وَالسِّتِّينَ وَالثَّامِنَ وَالسِّتِّينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦٥–٦٦)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٦٤)</span><span class="chip hifz">✨ حفظ (٦٧–٦٨)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٦٥–٦٦)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١٣–٦٤)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٦٧–٦٨)</span></div>
       </article>
-      <article class="step"><span class="num">١٨</span><span class="tag t2">📅 اليوم ٣٥</span>
+      <article class="step"><span class="num">١٨</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٥</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى السَّادِسِ وَالسِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — أَرْبَعَةٌ وَخَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ التَّاسِعَ وَالسِّتِّينَ وَالسَّبْعِينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦٧–٦٨)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٦٦)</span><span class="chip hifz">✨ حفظ (٦٩–٧٠)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٦٧–٦٨)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١٣–٦٦)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٦٩–٧٠)</span></div>
       </article>
-      <article class="step"><span class="num">١٩</span><span class="tag t2">📅 اليوم ٣٦</span>
+      <article class="step"><span class="num">١٩</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٦</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الثَّامِنِ وَالسِّتِّينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — سِتَّةٌ وَخَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْحَادِيَ وَالسَّبْعِينَ وَالثَّانِيَ وَالسَّبْعِينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٦٩–٧٠)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٦٨)</span><span class="chip hifz">✨ حفظ (٧١–٧٢)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٦٩–٧٠)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١٣–٦٨)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٧١–٧٢)</span></div>
       </article>
-      <article class="step"><span class="num">٢٠</span><span class="tag t2">📅 اليوم ٣٧</span>
+      <article class="step"><span class="num">٢٠</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٧</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى السَّبْعِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — ثَمَانِيَةٌ وَخَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الثَّالِثَ وَالسَّبْعِينَ وَالرَّابِعَ وَالسَّبْعِينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٧١–٧٢)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٧٠)</span><span class="chip hifz">✨ حفظ (٧٣–٧٤)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٧١–٧٢)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١٣–٧٠)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٧٣–٧٤)</span></div>
       </article>
-      <article class="step"><span class="num">٢١</span><span class="tag t2">📅 اليوم ٣٨</span>
+      <article class="step"><span class="num">٢١</span><span class="tag t2"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٨</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، وَاقْرَأْ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الثَّانِي وَالسَّبْعِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — سِتُّونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ الْخَامِسَ وَالسَّبْعِينَ وَالسَّادِسَ وَالسَّبْعِينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٧٣–٧٤)</span><span class="chip rabt">🔗 الربط ×١ (١٣–٧٢)</span><span class="chip hifz">✨ حفظ (٧٥–٧٦)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٧٣–٧٤)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (١٣–٧٢)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٧٥–٧٦)</span></div>
       </article>
-      <article class="step"><span class="num">٢٢</span><span class="tag t4">📅 اليوم ٣٩</span>
+      <article class="step"><span class="num">٢٢</span><span class="tag t4"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>اليوم ٣٩</span>
         <p>تُكَرِّرُ وَجْهَيْ أَمْسِ <span class="hl">٥ مَرَّاتٍ</span>، ثُمَّ اسْقِطْ مِنْ «الربط» الْأَوْجُهَ مِنَ الثَّالِثَ عَشَرَ وَحَتَّى الرَّابِعِ وَالْعِشْرِينَ لِتَدْخُلَ فِي <span class="hl">«المراجعة»</span> وَيُخْتَمَ كُلَّ سِتَّةِ أَيَّامٍ، وَاقْرَأْ مِنَ الْخَامِسِ وَالْعِشْرِينَ وَحَتَّى الرَّابِعِ وَالسَّبْعِينَ <span class="hl">مَرَّةً وَاحِدَةً</span> <span class="hl">«الربط»</span> — خَمْسُونَ وَجْهًا، ثُمَّ احْفَظْ وَجْهَيِ الْيَوْمِ السَّابِعَ وَالسَّبْعِينَ وَالثَّامِنَ وَالسَّبْعِينَ.</p>
-        <div class="chips"><span class="chip ams">🔁 الأمس ×٥ (٧٥–٧٦)</span><span class="chip mur">🗂️ المراجعة جولة ٢ (١–٢٤)</span><span class="chip rabt">🔗 الربط ×١ (٢٥–٧٤)</span><span class="chip hifz">✨ حفظ (٧٧–٧٨)</span></div>
+        <div class="chips"><span class="chip ams"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>الأمس ×٥ (٧٥–٧٦)</span><span class="chip mur"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-review"/></svg>المراجعة جولة ٢ (١–٢٤)</span><span class="chip rabt"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط ×١ (٢٥–٧٤)</span><span class="chip hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>حفظ (٧٧–٧٨)</span></div>
       </article>
       <div class="banner">وهكذا تستمر حتى يصل الربطُ ستين وجهًا، فإذا وصلها: اسقِط اثني عشر وجهًا الأقدمَ إلى <span class="hl">«المراجعة»</span> — تُختم كلَّ ستة أيام — ثم ابدأ الربطَ من الوجه السابع والثلاثين فما بعده، بحيث لا يقل الربط عن <span class="hl">٥٠ وجهًا</span> ولا يزيد على <span class="hl">٦٠ وجهًا</span>.</div>
     </div>
@@ -722,7 +723,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
     <div class="panel" data-panel="log">
       <div class="card">
         <h2 class="sec-title">الخطة الكاملة — ٣٢٠ يومًا</h2>
-        <div class="row no-print" style="margin-bottom:14px"><button class="btn outline sm" id="p-goCurrent">🎯 الانتقال إلى يومي الحالي</button><span class="small">اضغط أي صف لفتح ذلك اليوم.</span></div>
+        <div class="row no-print" style="margin-bottom:14px"><button class="btn outline sm" id="p-goCurrent"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target"/></svg>الانتقال إلى يومي الحالي</button><span class="small">اضغط أي صف لفتح ذلك اليوم.</span></div>
         <div class="plan-table-wrap">
           <table class="plan-table">
             <thead><tr>
@@ -772,13 +773,13 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
     <div id="tk-list">
       <div class="tk-head">
         <div class="tk-stats">
-          <span>📚 <strong id="tk-total">٠</strong> وجه</span>
-          <span>✅ <strong id="tk-done">٠</strong> مُنجز</span>
+          <span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sources"/></svg><strong id="tk-total">٠</strong> وجه</span>
+          <span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-done"/></svg><strong id="tk-done">٠</strong> مُنجز</span>
         </div>
         <div class="row">
-          <button class="btn outline sm" id="tk-sound" type="button" aria-pressed="true">🔊 الصوت</button>
-          <button class="btn outline sm" id="tk-rulesToggle" type="button" aria-expanded="false">📋 القواعد</button>
-          <button class="btn primary" id="tk-add" type="button">➕ إضافة وجه</button>
+          <button class="btn outline sm" id="tk-sound" type="button" aria-pressed="true"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sound"/></svg>الصوت</button>
+          <button class="btn outline sm" id="tk-rulesToggle" type="button" aria-expanded="false"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>القواعد</button>
+          <button class="btn primary" id="tk-add" type="button"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>إضافة وجه</button>
         </div>
       </div>
       <div class="page-list" id="tk-pages"></div>
@@ -815,16 +816,16 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
         </div>
         <p class="small" id="tk-limit" style="margin-top:6px"></p>
         <div class="tk-actions">
-          <button class="btn primary grow" id="tk-record" type="button">📝 سجِّل تكرارًا</button>
+          <button class="btn primary grow" id="tk-record" type="button"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-note"/></svg>سجِّل تكرارًا</button>
           <button class="btn outline" id="tk-resetPage" type="button">↺ إعادة الكل</button>
         </div>
         <p class="kbd-hint"><kbd>مسافة</kbd> تشغيل/إيقاف المؤقت · <kbd>Enter</kbd> تسجيل تكرار · <kbd>Esc</kbd> رجوع</p>
-        <div class="callout gold"><strong>⚡ تذكير:</strong> <span id="tk-reminder"></span></div>
-        <div class="history-head"><span>📋 سجل التكرارات</span><strong id="tk-histCount">٠</strong></div>
+        <div class="callout gold"><strong><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>تذكير:</strong> <span id="tk-reminder"></span></div>
+        <div class="history-head"><span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>سجل التكرارات</span><strong id="tk-histCount">٠</strong></div>
         <div class="history-list" id="tk-history"></div>
         <div class="tk-actions">
-          <button class="btn danger-o" id="tk-delete" type="button">🗑 حذف الوجه</button>
-          <button class="btn gold grow" id="tk-finish" type="button">✅ إنهاء الوجه</button>
+          <button class="btn danger-o" id="tk-delete" type="button"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>حذف الوجه</button>
+          <button class="btn gold grow" id="tk-finish" type="button"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-done"/></svg>إنهاء الوجه</button>
         </div>
       </div>
     </div>
@@ -838,23 +839,23 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
   <div class="wrap">
     <div class="page-head"><h2>المصادر</h2><p>الصور الأصلية التي بُنيت عليها البرامج — اضغط أي صورة لتصفّحها بحجمها الكامل.</p></div>
     <nav class="src-nav" aria-label="أقسام المصادر">
-      <a href="#src-step">🖼️ خطوات الحفظ <b>٨</b></a>
-      <a href="#src-ifq">❓ أسئلة التكرار <b>١١</b></a>
-      <a href="#src-five">⚡ الحفظ السريع <b>١</b></a>
+      <a href="#src-step"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"/></svg>خطوات الحفظ <b>٨</b></a>
+      <a href="#src-ifq"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-question"/></svg>أسئلة التكرار <b>١١</b></a>
+      <a href="#src-five"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>الحفظ السريع <b>١</b></a>
     </nav>
 
     <section class="src-sec" id="src-step">
-      <div class="src-head"><span class="si">🖼️</span><div><h3>خطوات الحفظ</h3><p>مصدر «منهاج الحفظ»</p></div><span class="count">٨ صور</span></div>
+      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"/></svg></span><div><h3>خطوات الحفظ</h3><p>مصدر «منهاج الحفظ»</p></div><span class="count">٨ صور</span></div>
       <div class="gallery" data-gallery="step" data-title="خطوات الحفظ" data-files="1,2,3,4,5,6,7,8"></div>
     </section>
 
     <section class="src-sec" id="src-ifq">
-      <div class="src-head"><span class="si">❓</span><div><h3>أسئلة وأجوبة التكرار</h3><p>مصدر «برنامج التكرار»</p></div><span class="count">١١ صورة</span></div>
+      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-question"/></svg></span><div><h3>أسئلة وأجوبة التكرار</h3><p>مصدر «برنامج التكرار»</p></div><span class="count">١١ صورة</span></div>
       <div class="gallery" data-gallery="ifq" data-title="أسئلة التكرار" data-files="1,2-1,2-2,3,4-1,4-2,5,6,7,8-1,8-2"></div>
     </section>
 
     <section class="src-sec" id="src-five">
-      <div class="src-head"><span class="si">⚡</span><div><h3>الخطوات الخمس للحفظ السريع</h3><p>صورة مرجعية</p></div><span class="count">صورة واحدة</span></div>
+      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></span><div><h3>الخطوات الخمس للحفظ السريع</h3><p>صورة مرجعية</p></div><span class="count">صورة واحدة</span></div>
       <div class="gallery" data-gallery="." data-title="الحفظ السريع" data-files="1"></div>
     </section>
   </div>
@@ -862,7 +863,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 
 </main>
 
-<footer class="site">تُحفظ بيانات كل برنامج في متصفحك على هذا الجهاز — استخدم أزرار النسخ الاحتياطي في «منهاج الحفظ» و«برنامج التكرار» لنقلها إلى جهاز آخر.</footer>
+<footer class="site">تُحفظ بياناتك على هذا الجهاز. وللحفظ في Google أو في ملف: الإعدادات ← النسخ الاحتياطي.</footer>
 
 <!-- ===== نوافذ مشتركة ===== -->
 <div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-hidden="true">
@@ -879,7 +880,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 
 <div class="modal" id="tk-addModal" role="dialog" aria-modal="true" aria-labelledby="tk-addTitle" aria-hidden="true">
   <div class="modal-box">
-    <h3 id="tk-addTitle">➕ إضافة وجه جديد</h3>
+    <h3 id="tk-addTitle"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>إضافة وجه جديد</h3>
     <form id="tk-addForm" style="margin-top:10px">
       <div class="field"><label for="tk-pName">اسم الوجه</label><input id="tk-pName" type="text" maxlength="80" autocomplete="off" placeholder="مثال: البقرة ١–٥" required></div>
       <div class="form-grid">
@@ -899,7 +900,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
   <div class="lb-bar">
     <span class="lb-cap" id="lb-cap"></span>
     <a class="lb-btn" id="lb-open" href="#" target="_blank" rel="noopener" title="فتح في نافذة جديدة" aria-label="فتح في نافذة جديدة">↗</a>
-    <button class="lb-btn" type="button" id="lb-close" title="إغلاق" aria-label="إغلاق">✕</button>
+    <button class="lb-btn" type="button" id="lb-close" title="إغلاق" aria-label="إغلاق"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
   </div>
   <div class="lb-stage">
     <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="الصورة السابقة">›</button>
@@ -1008,7 +1009,7 @@ const UI = (() => {
     $('dlg-cancel').textContent = cancelLabel; $('dlg-cancel').classList.remove('hidden');
     open(dlg, '#dlg-ok');
   }
-  function alert(message, title = '📢 تنبيه') {
+  function alert(message, title = 'تنبيه') {
     onOk = null;
     $('dlg-title').textContent = title; $('dlg-msg').textContent = message;
     $('dlg-ok').textContent = 'حسنًا'; $('dlg-ok').className = 'btn primary';
@@ -1044,7 +1045,7 @@ const UI = (() => {
     if (reduceMotion()) return;
     const r = origin?.getBoundingClientRect() || { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const colors = ['#047857', '#c9a227', '#d14a4a', '#4078a5', '#e88c36'];
+    const colors = ['#3f7a6a', '#b8975a', '#d14a4a', '#4078a5', '#e88c36'];
     for (let i = 0; i < 24; i++) {
       const p = document.createElement('span');
       const a = (Math.PI * 2 * i) / 24 + (Math.random() - .5) * .3, d = 75 + Math.random() * 100;
@@ -1179,43 +1180,43 @@ const Plan = (() => {
     $('p-dayInput').value = d;
     $('p-title').innerHTML = e.wajhFrom
       ? `سورة <span class="surah">${e.surah}</span> <span style="color:var(--muted);font-size:1.05rem">— الوجه ${toAr(e.wajhFrom)} إلى ${toAr(e.wajhTo)}</span>`
-      : '<span class="surah">🎉 مرحلة التثبيت والمراجعة</span>';
+      : '<span class="surah"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>مرحلة التثبيت والمراجعة</span>';
     $('p-pills').innerHTML = `<span class="pill ${e.wajhFrom ? 'hifz' : 'fix'}">${e.wajhFrom ? Shell.icon('plan') + ' مرحلة الحفظ' : Shell.icon('done') + ' مرحلة التثبيت'}</span>`
       + (e.roundNum ? `<span class="pill round">${Shell.icon('round')} الجولة ${toAr(e.roundNum)}</span>` : '');
 
     let h = '<div class="tasks-grid">';
     if (e.wajhFrom) {
-      h += `<div class="t-card surah"><div class="t-head"><span class="t-ic">📖</span><span class="t-title">السورة</span></div><div class="t-body">${e.surah}</div><div class="t-sub">الوجه ${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div></div>`;
-      h += `<div class="t-card hifz"><div class="t-head"><span class="t-ic">✨</span><span class="t-title">الحفظ الجديد</span></div><div class="t-body">${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div><span class="t-count tc-green">جديد</span><div class="t-sub">سماع · تفسير · تسجيل · تكرار</div></div>`;
+      h += `<div class="t-card surah"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg></span><span class="t-title">السورة</span></div><div class="t-body">${e.surah}</div><div class="t-sub">الوجه ${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div></div>`;
+      h += `<div class="t-card hifz"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg></span><span class="t-title">الحفظ الجديد</span></div><div class="t-body">${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div><span class="t-count tc-green">جديد</span><div class="t-sub">سماع · تفسير · تسجيل · تكرار</div></div>`;
     }
     if (e.repeatYesterday) {
       const yd = PLAN[d - 2];
-      h += `<div class="t-card ams"><div class="t-head"><span class="t-ic">🔁</span><span class="t-title">تكرار الأمس</span></div><div class="t-body">الوجه ${toAr(yd.wajhFrom)} – ${toAr(yd.wajhTo)}</div><span class="t-count tc-red">×${toAr(e.repeatYesterday)}</span><div class="t-sub">تثبيتًا لمحفوظ أمس</div></div>`;
+      h += `<div class="t-card ams"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg></span><span class="t-title">تكرار الأمس</span></div><div class="t-body">الوجه ${toAr(yd.wajhFrom)} – ${toAr(yd.wajhTo)}</div><span class="t-count tc-red">×${toAr(e.repeatYesterday)}</span><div class="t-sub">تثبيتًا لمحفوظ أمس</div></div>`;
     }
-    if (e.linkFrom) h += `<div class="t-card link"><div class="t-head"><span class="t-ic">🔗</span><span class="t-title">الربط</span></div><div class="t-body">${toAr(e.linkFrom)} – ${toAr(e.linkTo)}</div><span class="t-count tc-blue">×١</span><div class="t-sub">${toAr(e.linkTo - e.linkFrom + 1)} وجهًا — الأفضل في صلاة</div></div>`;
-    if (e.reviewFrom) h += `<div class="t-card mur"><div class="t-head"><span class="t-ic">🗂️</span><span class="t-title">المراجعة</span></div><div class="t-body">${toAr(e.reviewFrom)} – ${toAr(e.reviewTo)}</div><span class="t-count tc-amber">الجولة ${toAr(e.roundNum)}</span><div class="t-sub">شريحة يومية — تُختم كل ٦ أيام</div></div>`;
+    if (e.linkFrom) h += `<div class="t-card link"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span><span class="t-title">الربط</span></div><div class="t-body">${toAr(e.linkFrom)} – ${toAr(e.linkTo)}</div><span class="t-count tc-blue">×١</span><div class="t-sub">${toAr(e.linkTo - e.linkFrom + 1)} وجهًا — الأفضل في صلاة</div></div>`;
+    if (e.reviewFrom) h += `<div class="t-card mur"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-review"/></svg></span><span class="t-title">المراجعة</span></div><div class="t-body">${toAr(e.reviewFrom)} – ${toAr(e.reviewTo)}</div><span class="t-count tc-amber">الجولة ${toAr(e.roundNum)}</span><div class="t-sub">شريحة يومية — تُختم كل ٦ أيام</div></div>`;
     h += '</div>';
-    if (d === 1) h = '<div class="start-note">🌱 يوم البداية: احفظ الوجهين ١ و ٢ بطريقة الخطوات ١–٧.<a class="btn outline sm" href="#/plan/steps">📜 اقرأ الخطوات</a></div>' + h;
+    if (d === 1) h = '<div class="start-note"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-seed"/></svg>يوم البداية: احفظ الوجهين ١ و ٢ بطريقة الخطوات ١–٧.<a class="btn outline sm" href="#/plan/steps"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>اقرأ الخطوات</a></div>' + h;
     h += e.wajhFrom
-      ? `<div class="consts"><span>🎧 سماع ×${toAr(e.listen)}</span><span>📖 تفسير ×${toAr(e.tafsir)}</span><span>🎙️ تسجيل ×${toAr(e.record)}</span><span>🔁 تكرار ×${toAr(e.repeat)}</span></div>`
-      : '<div class="no-hifz">🎉 لا حفظَ جديدًا — أنت في مرحلة التثبيت والربط والمراجعة.</div>';
+      ? `<div class="consts"><span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-listen"/></svg>سماع ×${toAr(e.listen)}</span><span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>تفسير ×${toAr(e.tafsir)}</span><span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-record"/></svg>تسجيل ×${toAr(e.record)}</span><span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>تكرار ×${toAr(e.repeat)}</span></div>`
+      : '<div class="no-hifz"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>لا حفظَ جديدًا — أنت في مرحلة التثبيت والربط والمراجعة.</div>';
     $('p-details').innerHTML = h;
 
     let c = '';
     if (e.wajhFrom) {
-      c += chk(pre + 'listen', `🎧 السماع (${toAr(e.listen)} مرات)`);
-      c += chk(pre + 'tafsir', `📖 قراءة التفسير للوجهين ${toAr(e.wajhFrom)}–${toAr(e.wajhTo)} (مرة واحدة)`);
-      c += chk(pre + 'record', `🎙️ التسجيل (${toAr(e.record)} مرات)`);
-      c += chk(pre + 'repeat', `🔁 التكرار (${toAr(e.repeat)} مرة)`);
+      c += chk(pre + 'listen', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-listen"/></svg>السماع (${toAr(e.listen)} مرات)`);
+      c += chk(pre + 'tafsir', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>قراءة التفسير للوجهين ${toAr(e.wajhFrom)}–${toAr(e.wajhTo)} (مرة واحدة)`);
+      c += chk(pre + 'record', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-record"/></svg>التسجيل (${toAr(e.record)} مرات)`);
+      c += chk(pre + 'repeat', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>التكرار (${toAr(e.repeat)} مرة)`);
     }
-    if (e.repeatYesterday) { const yd = PLAN[d - 2]; c += chk(pre + 'yesterday', `⏪ تكرار الأمس — الوجهان ${toAr(yd.wajhFrom)}–${toAr(yd.wajhTo)} (${toAr(e.repeatYesterday)} مرات)`); }
-    if (e.linkFrom) c += chk(pre + 'link', `🔗 الربط — من الوجه ${toAr(e.linkFrom)} إلى ${toAr(e.linkTo)} (${toAr(e.linkTo - e.linkFrom + 1)} وجهًا)`);
-    if (e.reviewFrom) c += chk(pre + 'review', `🗂️ المراجعة — الجولة ${toAr(e.roundNum)} — الأوجه ${toAr(e.reviewFrom)} إلى ${toAr(e.reviewTo)}`);
+    if (e.repeatYesterday) { const yd = PLAN[d - 2]; c += chk(pre + 'yesterday', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yesterday"/></svg>تكرار الأمس — الوجهان ${toAr(yd.wajhFrom)}–${toAr(yd.wajhTo)} (${toAr(e.repeatYesterday)} مرات)`); }
+    if (e.linkFrom) c += chk(pre + 'link', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط — من الوجه ${toAr(e.linkFrom)} إلى ${toAr(e.linkTo)} (${toAr(e.linkTo - e.linkFrom + 1)} وجهًا)`);
+    if (e.reviewFrom) c += chk(pre + 'review', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-review"/></svg>المراجعة — الجولة ${toAr(e.roundNum)} — الأوجه ${toAr(e.reviewFrom)} إلى ${toAr(e.reviewTo)}`);
     $('p-checks').innerHTML = c || '<div class="empty">لا مهام لهذا اليوم</div>';
 
     const keys = applicableKeys(d);
     const all = keys.length && keys.every(k => state.checks[k] && state.checks[k].done);
-    $('p-complete').innerHTML = all ? `<div class="day-complete">🏆 ما شاء الله! أتممتَ ورد اليوم ${toAr(d)} كاملًا — تقبّل الله منك.</div>` : '';
+    $('p-complete').innerHTML = all ? `<div class="day-complete"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg>ما شاء الله! أتممتَ ورد اليوم ${toAr(d)} كاملًا — تقبّل الله منك.</div>` : '';
   }
   function buildLog() {
     $('p-logBody').innerHTML = PLAN.map(d => `<tr id="p-row-${d.day}" data-d="${d.day}"><td class="dnum">${toAr(d.day)}</td><td>${fmtA(d.repeatYesterday)}</td><td>${d.surah}</td><td>${fmtA(d.wajhFrom)}</td><td>${fmtA(d.wajhTo)}</td><td>${fmtA(d.listen)}</td><td>${fmtA(d.tafsir)}</td><td>${fmtA(d.record)}</td><td>${fmtA(d.repeat)}</td><td>${fmtA(d.linkFrom)}</td><td>${fmtA(d.linkTo)}</td><td>${fmtA(d.reviewFrom)}</td><td>${fmtA(d.reviewTo)}</td><td>${fmtA(d.roundNum)}</td></tr>`).join('');
@@ -1373,18 +1374,18 @@ const Takrar = (() => {
   }
   function updateSoundBtn() {
     const b = $('tk-sound');
-    b.textContent = S.sound ? '🔊 الصوت' : '🔇 صامت';
+    b.innerHTML = S.sound ? Shell.icon('sound') + ' الصوت' : Shell.icon('mute') + ' صامت';
     b.setAttribute('aria-pressed', String(S.sound));
   }
 
   /* ---- العرض ---- */
-  function tag(text, cls) { const s = document.createElement('span'); s.className = 'tk-tag ' + cls; s.textContent = text; return s; }
+  function tag(text, cls, ic) { const s = document.createElement('span'); s.className = 'tk-tag ' + cls; s.textContent = text; if (ic) s.insertAdjacentHTML('afterbegin', Shell.icon(ic)); return s; }
   function renderList() {
     $('tk-total').textContent = nf(S.data.pages.length);
     $('tk-done').textContent = nf(S.data.pages.filter(p => p.status === 'completed').length);
     const box = $('tk-pages'); box.replaceChildren();
     if (!S.data.pages.length) {
-      box.innerHTML = '<div class="card empty-state"><span class="e-ic">📖</span><h3 class="ar" style="font-size:1.35rem">لا توجد أوجه بعد</h3><p class="muted">أضف وجهًا جديدًا لتبدأ برنامج التكرار.</p></div>';
+      box.innerHTML = '<div class="card empty-state"><span class="e-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg></span><h3 class="ar" style="font-size:1.35rem">لا توجد أوجه بعد</h3><p class="muted">أضف وجهًا جديدًا لتبدأ برنامج التكرار.</p></div>';
       return;
     }
     S.data.pages.forEach(p => {
@@ -1396,7 +1397,7 @@ const Takrar = (() => {
       const name = document.createElement('strong'); name.className = 'page-name'; name.textContent = p.name;
       const tags = document.createElement('span'); tags.className = 'tk-tags';
       tags.append(tag(p.path === 'new' ? 'حفظ جديد' : 'إتقان', p.path === 'new' ? 'tk-new' : 'tk-mastery'), tag(p.type === 'full' ? 'وجه كامل' : 'نصف وجه', p.type === 'full' ? 'tk-full' : 'tk-half'));
-      if (p.status === 'completed') tags.append(tag('✅ مُنجز', 'tk-new'));
+      if (p.status === 'completed') tags.append(tag('مُنجز', 'tk-new', 'done'));
       info.append(name, tags);
       const prog = document.createElement('span'); prog.className = 'page-progress';
       prog.innerHTML = `<span>${nf(count)}/${nf(goal)}</span><span class="bar"><i style="width:${Math.min(100, count / goal * 100)}%"></i></span>`;
@@ -1409,7 +1410,7 @@ const Takrar = (() => {
     $('tk-rulesBody').innerHTML = '';
     CONFIG.rules.forEach(([q, a]) => {
       const it = document.createElement('article'); it.className = 'rule-item';
-      const h = document.createElement('h4'); h.textContent = '❓ ' + q;
+      const h = document.createElement('h4'); h.textContent = q; h.insertAdjacentHTML('afterbegin', Shell.icon('question'));
       const p = document.createElement('p'); p.textContent = a;
       it.append(h, p); $('tk-rulesBody').append(it);
     });
@@ -1418,7 +1419,7 @@ const Takrar = (() => {
     const p = getPage(); if (!p) return;
     const goal = goalOf(p), lim = limitOf(p), count = p.repetitions.length, done = p.status === 'completed';
     $('tk-name').textContent = p.name;
-    $('tk-status').textContent = done ? '✅ مُنجز' : 'جلسة ' + nf(p.session);
+    $('tk-status').innerHTML = done ? Shell.icon('done') + ' مُنجز' : 'جلسة ' + nf(p.session);
     $('tk-count').textContent = nf(count);
     $('tk-target').textContent = nf(goal);
     $('tk-label').textContent = 'عدد التكرارات — ' + (p.path === 'new' ? 'حفظ جديد' : 'إتقان');
@@ -1441,7 +1442,7 @@ const Takrar = (() => {
       const idx = p.repetitions.length - 1 - ri;
       const row = document.createElement('div'); row.className = 'history-row';
       const d = document.createElement('span');
-      d.textContent = `#${nf(idx + 1)} — جلسة ${nf(rep.session)} — ⏱ ${toAr(fmtTime(rep.duration))} — ${toAr(new Date(rep.timestamp).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }))}`;
+      d.textContent = `#${nf(idx + 1)} — جلسة ${nf(rep.session)} — المدة ${toAr(fmtTime(rep.duration))} — ${toAr(new Date(rep.timestamp).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }))}`;
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'حذف'; b.disabled = done;
       b.setAttribute('aria-label', 'حذف التكرار رقم ' + (idx + 1));
       b.addEventListener('click', () => deleteRep(idx));
@@ -1465,7 +1466,7 @@ const Takrar = (() => {
   /* ---- المؤقت ---- */
   function setToggle(run) {
     const b = $('tk-timerToggle');
-    b.textContent = run ? '⏸' : '▶'; b.classList.toggle('run', run);
+    b.innerHTML = Shell.icon(run ? 'pause' : 'play'); b.classList.toggle('run', run);
     b.title = run ? 'إيقاف المؤقت' : 'بدء المؤقت'; b.setAttribute('aria-label', b.title);
   }
   function sync() {
@@ -1546,7 +1547,7 @@ const Takrar = (() => {
       if (a < 15 || b < 15) { UI.alert(`عند استخدام جلستين يجب أن تضم كل جلسة ١٥ تكرارًا على الأقل. الجلسة الأولى: ${nf(a)}، الجلسة الثانية: ${nf(b)}.`); return; }
     }
     UI.confirm({ title: 'إنهاء الوجه', message: 'سيُوضع الوجه ضمن الأوجه المُنجزة. هل تريد التأكيد؟', okLabel: 'إنهاء الوجه',
-      onConfirm: () => { p.status = 'completed'; saveData(); sound('complete'); UI.celebrate($('tk-finish')); closeTracker(); UI.toast('مبارك، تم إنجاز الوجه 🎉'); } });
+      onConfirm: () => { p.status = 'completed'; saveData(); sound('complete'); UI.celebrate($('tk-finish')); closeTracker(); UI.toast('مبارك، تم إنجاز الوجه <svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>'); } });
   }
   function deletePage() {
     const p = getPage(); if (!p) return;
@@ -1583,7 +1584,7 @@ const Takrar = (() => {
     $('tk-rulesToggle').onclick = () => {
       const hidden = $('tk-rules').classList.toggle('hidden');
       $('tk-rulesToggle').setAttribute('aria-expanded', String(!hidden));
-      $('tk-rulesToggle').textContent = hidden ? '📋 القواعد' : '📋 إخفاء القواعد';
+      $('tk-rulesToggle').innerHTML = Shell.icon('list') + (hidden ? ' القواعد' : ' إخفاء القواعد');
       if (!hidden) $('tk-rules').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     $('tk-back').onclick = closeTracker;
@@ -1611,7 +1612,7 @@ const Sources = (() => {
     $$('[data-gallery]').forEach(g => {
       const dir = g.dataset.gallery === '.' ? '' : g.dataset.gallery + '/';
       g.innerHTML = g.dataset.files.split(',').map((f, i) =>
-        `<button type="button" class="shot" data-src="${dir}${f}.png" data-cap="${g.dataset.title} — ${toAr(i + 1)}"><img src="${dir}${f}.png" alt="${g.dataset.title} — صورة ${toAr(i + 1)}" loading="lazy"><span class="no">${toAr(i + 1)}</span><span class="cap">صورة ${toAr(i + 1)}<i>🔍 عرض</i></span></button>`).join('');
+        `<button type="button" class="shot" data-src="${dir}${f}.png" data-cap="${g.dataset.title} — ${toAr(i + 1)}"><img src="${dir}${f}.png" alt="${g.dataset.title} — صورة ${toAr(i + 1)}" loading="lazy"><span class="no">${toAr(i + 1)}</span><span class="cap">صورة ${toAr(i + 1)}<i><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-zoom"/></svg>عرض</i></span></button>`).join('');
     });
   }
   function show(i) {
