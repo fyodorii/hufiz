@@ -4,11 +4,13 @@
    - الصور والأيقونات والخطوط: من الذاكرة أولًا مع تحديثها في الخلفية.
    عند تغيير ملفات الموقع ارفع رقم VERSION ليُستبدل التخزين القديم.
    ===================================================================== */
-const VERSION = 'hufiz-v1';
+const VERSION = 'hufiz-v2';
 const SHELL = [
   './',
   'index.html',
   'niyyah.html',
+  'shell.css',
+  'shell.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/favicon.svg',
