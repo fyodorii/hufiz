@@ -196,7 +196,9 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .ring.full{background:conic-gradient(var(--gold) 100%,#0000 0)}
 .today-tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;padding:18px 26px;border-top:1px solid var(--border-2)}
 .tk-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--card-2);min-width:0}
-.tk-chip .ci{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid var(--border);font-size:1.05rem}
+.tk-chip .ci{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid var(--border);color:var(--emerald)}
+.tk-chip .ci .ico{width:19px;height:19px}
+.tk-chip.done .ci{background:var(--mint);border-color:var(--mint-b)}
 .tk-chip .ct{min-width:0;line-height:1.35}
 .tk-chip .ct b{display:block;font-size:.92rem;color:var(--ink)}
 .tk-chip .ct small{display:block;color:var(--muted);font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -210,12 +212,13 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .today-foot .khatma .row span:last-child{color:var(--gold-ink)}
 .today-foot .acts{display:flex;gap:8px;flex-wrap:wrap}
 .today-done{margin:0 26px 18px;text-align:center;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fcd34d;color:#92400e;border-radius:14px;padding:10px 14px;font-weight:800}
+.today-done .ico,.btn .ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em}
 @media(max-width:700px){
   .today-top{grid-template-columns:auto 1fr;padding:20px 18px;gap:16px}
   .today-top .ring{display:none}
   .today-day{width:84px;height:84px;border-radius:20px}.today-day b{font-size:1.9rem}
   .today-tasks{grid-template-columns:1fr 1fr;padding:14px 16px;gap:8px}
-  .tk-chip{padding:8px 9px;gap:8px}.tk-chip .ci{width:30px;height:30px;font-size:.95rem}
+  .tk-chip{padding:8px 9px;gap:8px}.tk-chip .ci{width:30px;height:30px}.tk-chip .ci .ico{width:17px;height:17px}
   .today-foot{padding:14px 16px 18px}
   .today-foot .acts{width:100%}.today-foot .acts .btn{flex:1}
   .today-done{margin:0 16px 14px}
@@ -233,7 +236,9 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .flow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;counter-reset:f;padding:0}
 .flow li{list-style:none;counter-increment:f;position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px 10px 14px;text-align:center;box-shadow:var(--shadow)}
 .flow li::before{content:counter(f,arabic-indic);position:absolute;top:-11px;right:50%;transform:translateX(50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;font-size:.75rem;font-weight:900}
-.flow .fi{font-size:1.6rem;line-height:1.3}
+.flow .fi{width:46px;height:46px;margin:4px auto 6px;border-radius:14px;display:grid;place-items:center;background:var(--mint);border:1px solid var(--mint-b);color:var(--emerald)}
+.flow .fi .ico{width:24px;height:24px}
+.flow li.old .fi{background:var(--gold-soft);border-color:#e7d391;color:var(--gold-ink)}
 .flow b{display:block;font-family:var(--f-ar);font-size:1.12rem;color:var(--emerald-dark);line-height:1.5}
 .flow .x{display:inline-block;margin:2px 0 4px;padding:0 10px;border-radius:999px;font-weight:900;font-size:.85rem;background:var(--mint);color:var(--emerald)}
 .flow li.old .x{background:var(--gold-soft);color:var(--gold-ink)}
@@ -262,7 +267,9 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tile{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.2s}
 .tile:hover{border-color:var(--emerald);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
-.tile .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.55rem;background:var(--mint);border:1px solid var(--mint-b)}
+.tile .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--emerald-deep),var(--emerald) 60%,var(--teal));color:#fff;box-shadow:0 6px 14px rgba(4,120,87,.22)}
+.tile .ic .ico{width:26px;height:26px}
+.tile:hover .ic{color:var(--gold2)}
 .tile h3{font-family:var(--f-ar);font-size:1.25rem;color:var(--emerald-dark);line-height:1.4}
 .tile p{color:var(--muted);font-size:.88rem;flex:1}
 .tile .go{font-size:.85rem;font-weight:800;color:var(--emerald)}
@@ -273,7 +280,8 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 /* وصايا */
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .rule-card{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px}
-.rule-card .ri{flex:none;font-size:1.3rem;line-height:1.5}
+.rule-card .ri{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid #e7d391;color:var(--gold-ink)}
+.rule-card .ri .ico{width:21px;height:21px}
 .rule-card b{display:block;color:var(--emerald-dark);font-size:.97rem}
 .rule-card p{font-size:.86rem;color:var(--muted)}
 @media(max-width:900px){.rules{grid-template-columns:1fr 1fr}}
@@ -289,7 +297,9 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .stat.gold::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .stat.amb::before{background:linear-gradient(90deg,#b45309,#f59e0b)}
 .stat.red::before{background:linear-gradient(90deg,#b91c1c,#ef4444)}
-.stat .ic{font-size:1.5rem}
+.stat .ic{width:42px;height:42px;margin:0 auto 2px;border-radius:13px;display:grid;place-items:center;background:var(--mint);color:var(--emerald)}
+.stat .ic .ico{width:22px;height:22px}
+.stat.gold .ic{background:var(--gold-soft);color:var(--gold-ink)}.stat.amb .ic{background:#fef3c7;color:#b45309}.stat.red .ic{background:#fee2e2;color:#b91c1c}
 .stat .num{font-family:var(--f-ar);font-size:1.9rem;font-weight:700;color:var(--emerald-dark);line-height:1.4}
 .stat.gold .num{color:var(--gold)}.stat.amb .num{color:#b45309}.stat.red .num{color:#b91c1c}
 .stat .lbl{font-size:.88rem;color:var(--muted);font-weight:700}
@@ -313,6 +323,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .day-meta h3 .surah{color:var(--gold)}
 .day-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:6px}
 @media(max-width:720px){.day-pills{justify-content:center}}
+.pill .ico{width:1.05em;height:1.05em}
 .pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:800;border-radius:999px;padding:.25rem .9rem}
 .pill.hifz{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
 .pill.fix{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
@@ -515,13 +526,13 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       <h2 class="sec-title" id="h-flowT">الوِرد اليومي في سبع مهام</h2>
       <p class="lead">أربع مهام للوجهين الجديدين، وثلاث لتثبيت ما سبق — كل يوم.</p>
       <ol class="flow">
-        <li><div class="fi">🎧</div><b>السماع</b><span class="x">×٣</span><p>من قارئ مجوّد مع النظر في المصحف</p></li>
-        <li><div class="fi">📖</div><b>التفسير</b><span class="x">×١</span><p>الميسّر أو المختصر لمعرفة المعاني</p></li>
-        <li><div class="fi">🎙️</div><b>التسجيل</b><span class="x">×٣</span><p>غيبًا متتاليًا ثم المقابلة بالمصحف</p></li>
-        <li><div class="fi">🔁</div><b>التكرار</b><span class="x">×٤٠</span><p>للوجهين الجديدين حتى الإتقان</p></li>
-        <li class="old"><div class="fi">⏪</div><b>تكرار الأمس</b><span class="x">×٥</span><p>محفوظ الأمس غيبًا</p></li>
-        <li class="old"><div class="fi">🔗</div><b>الربط</b><span class="x">×١</span><p>الأوجه الأخيرة (نحو ٣٠ يومًا) غيبًا</p></li>
-        <li class="old"><div class="fi">🗂️</div><b>المراجعة</b><span class="x">٦ أيام</span><p>ختم المحفوظ القديم كل ستة أيام</p></li>
+        <li><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-listen"/></svg></div><b>السماع</b><span class="x">×٣</span><p>من قارئ مجوّد مع النظر في المصحف</p></li>
+        <li><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tafsir"/></svg></div><b>التفسير</b><span class="x">×١</span><p>الميسّر أو المختصر لمعرفة المعاني</p></li>
+        <li><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-record"/></svg></div><b>التسجيل</b><span class="x">×٣</span><p>غيبًا متتاليًا ثم المقابلة بالمصحف</p></li>
+        <li><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg></div><b>التكرار</b><span class="x">×٤٠</span><p>للوجهين الجديدين حتى الإتقان</p></li>
+        <li class="old"><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yesterday"/></svg></div><b>تكرار الأمس</b><span class="x">×٥</span><p>محفوظ الأمس غيبًا</p></li>
+        <li class="old"><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></div><b>الربط</b><span class="x">×١</span><p>الأوجه الأخيرة (نحو ٣٠ يومًا) غيبًا</p></li>
+        <li class="old"><div class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-review"/></svg></div><b>المراجعة</b><span class="x">٦ أيام</span><p>ختم المحفوظ القديم كل ستة أيام</p></li>
       </ol>
       <div class="flow-legend"><span><i></i>الحفظ الجديد</span><span><i class="o"></i>تثبيت ما سبق</span><a href="#/plan/steps">📜 تفاصيل الخطوات ←</a></div>
     </section>
@@ -536,10 +547,10 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
     <section class="h-sec" aria-labelledby="h-toolsT">
       <h2 class="sec-title" id="h-toolsT">البرامج والأدوات</h2>
       <div class="tiles">
-        <a class="tile" href="#/plan/log"><span class="ic">🗓️</span><h3>الخطة الكاملة</h3><p>جدول الأيام الـ٣٢٠: الأوجه والسور والربط والمراجعة والجولات.</p><span class="go">افتح الجدول ←</span></a>
-        <a class="tile" href="#/takrar"><span class="ic">🔁</span><h3>برنامج التكرار</h3><p>عدّاد بمؤقّت لكل وجه: ٤٠ للحفظ الجديد و٣٠ للإتقان، بجلسة أو جلستين.</p><span class="go">ابدأ التكرار ←</span></a>
-        <a class="tile" href="niyyah.html"><span class="ic">🧠</span><h3>النية</h3><p>الشروط الخمسة لصياغة رسالة النية، وأداة تحوّل هدفك إلى رسالة.</p><span class="go">صُغ نيّتك ←</span></a>
-        <a class="tile" href="#/sources"><span class="ic">📚</span><h3>المصادر</h3><p>الصور الأصلية لخطوات الحفظ وأسئلة التكرار.</p><span class="go">تصفّح المصادر ←</span></a>
+        <a class="tile" href="#/plan/log"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg></span><h3>الخطة الكاملة</h3><p>جدول الأيام الـ٣٢٠: الأوجه والسور والربط والمراجعة والجولات.</p><span class="go">افتح الجدول ←</span></a>
+        <a class="tile" href="#/takrar"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg></span><h3>برنامج التكرار</h3><p>عدّاد بمؤقّت لكل وجه: ٤٠ للحفظ الجديد و٣٠ للإتقان، بجلسة أو جلستين.</p><span class="go">ابدأ التكرار ←</span></a>
+        <a class="tile" href="niyyah.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mind"/></svg></span><h3>النية</h3><p>الشروط الخمسة لصياغة رسالة النية، وأداة تحوّل هدفك إلى رسالة.</p><span class="go">صُغ نيّتك ←</span></a>
+        <a class="tile" href="#/sources"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sources"/></svg></span><h3>المصادر</h3><p>الصور الأصلية لخطوات الحفظ وأسئلة التكرار.</p><span class="go">تصفّح المصادر ←</span></a>
       </div>
     </section>
 
@@ -547,12 +558,12 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
     <section class="h-sec" aria-labelledby="h-rulesT">
       <h2 class="sec-title" id="h-rulesT">وصايا البرنامج</h2>
       <div class="rules">
-        <div class="rule-card"><span class="ri">🤍</span><div><b>الإخلاص</b><p>اجعل حفظك لله وحده، واستعن به وأكثر من الدعاء.</p></div></div>
-        <div class="rule-card"><span class="ri">📅</span><div><b>كل أيام الأسبوع بلا توقف</b><p>عند الطارئ يتوقف الحفظ الجديد فقط، ويستمر الربط والمراجعة.</p></div></div>
-        <div class="rule-card"><span class="ri">📕</span><div><b>مصحف خاص للحفظ</b><p>لا تتنقّل بين المصاحف كي تثبت مواضع الآيات وبدايات الأسطر.</p></div></div>
-        <div class="rule-card"><span class="ri">🌙</span><div><b>يوم البرنامج</b><p>يبدأ من الساعة ١٢ ليلًا إلى الساعة ١٢ ليلًا من الغد.</p></div></div>
-        <div class="rule-card"><span class="ri">🙈</span><div><b>المراجعة غيبًا</b><p>لا يكن المصحف قريبًا منك أثناء المراجعة كي لا تعتاد الرجوع إليه.</p></div></div>
-        <div class="rule-card"><span class="ri">🏁</span><div><b>بعد الختم</b><p>اختم محفوظك كل ٦ أيام مدةً لا تقل عن ٦ أشهر.</p></div></div>
+        <div class="rule-card"><span class="ri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></span><div><b>الإخلاص</b><p>اجعل حفظك لله وحده، واستعن به وأكثر من الدعاء.</p></div></div>
+        <div class="rule-card"><span class="ri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg></span><div><b>كل أيام الأسبوع بلا توقف</b><p>عند الطارئ يتوقف الحفظ الجديد فقط، ويستمر الربط والمراجعة.</p></div></div>
+        <div class="rule-card"><span class="ri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mushaf"/></svg></span><div><b>مصحف خاص للحفظ</b><p>لا تتنقّل بين المصاحف كي تثبت مواضع الآيات وبدايات الأسطر.</p></div></div>
+        <div class="rule-card"><span class="ri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></span><div><b>يوم البرنامج</b><p>يبدأ من الساعة ١٢ ليلًا إلى الساعة ١٢ ليلًا من الغد.</p></div></div>
+        <div class="rule-card"><span class="ri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-hidden"/></svg></span><div><b>المراجعة غيبًا</b><p>لا يكن المصحف قريبًا منك أثناء المراجعة كي لا تعتاد الرجوع إليه.</p></div></div>
+        <div class="rule-card"><span class="ri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flag"/></svg></span><div><b>بعد الختم</b><p>اختم محفوظك كل ٦ أيام مدةً لا تقل عن ٦ أشهر.</p></div></div>
       </div>
     </section>
   </div>
@@ -1242,10 +1253,10 @@ const Plan = (() => {
     $('p-pct').textContent = toAr(pct) + '٪';
     $('p-bar').style.width = pct + '%';
     $('p-stats').innerHTML =
-      `<div class="stat"><div class="ic">🗓️</div><div class="num">${toAr(d)} <span style="font-size:1rem;color:var(--muted)">/ ${toAr(PLAN.length)}</span></div><div class="lbl">اليوم الحالي</div></div>`
-      + `<div class="stat amb"><div class="ic">📖</div><div class="num">${toAr(memorized(d))}</div><div class="lbl">وجهًا محفوظًا</div></div>`
-      + `<div class="stat red"><div class="ic">🏵️</div><div class="num">${fmtA(e.roundNum)}</div><div class="lbl">الجولة</div></div>`
-      + `<div class="stat gold"><div class="ic">🏆</div><div class="num">${toAr(doneCount())}</div><div class="lbl">مهمة منجزة</div></div>`;
+      `<div class="stat"><div class="ic">${Shell.icon('calendar')}</div><div class="num">${toAr(d)} <span style="font-size:1rem;color:var(--muted)">/ ${toAr(PLAN.length)}</span></div><div class="lbl">اليوم الحالي</div></div>`
+      + `<div class="stat amb"><div class="ic">${Shell.icon('plan')}</div><div class="num">${toAr(memorized(d))}</div><div class="lbl">وجهًا محفوظًا</div></div>`
+      + `<div class="stat red"><div class="ic">${Shell.icon('round')}</div><div class="num">${fmtA(e.roundNum)}</div><div class="lbl">الجولة</div></div>`
+      + `<div class="stat gold"><div class="ic">${Shell.icon('trophy')}</div><div class="num">${toAr(doneCount())}</div><div class="lbl">مهمة منجزة</div></div>`;
   }
   function renderToday() {
     const d = state.currentDay, e = PLAN[d - 1], pre = 'd' + d + '-';
@@ -1255,8 +1266,8 @@ const Plan = (() => {
     $('p-title').innerHTML = e.wajhFrom
       ? `سورة <span class="surah">${e.surah}</span> <span style="color:var(--muted);font-size:1.05rem">— الوجه ${toAr(e.wajhFrom)} إلى ${toAr(e.wajhTo)}</span>`
       : '<span class="surah">🎉 مرحلة التثبيت والمراجعة</span>';
-    $('p-pills').innerHTML = `<span class="pill ${e.wajhFrom ? 'hifz' : 'fix'}">${e.wajhFrom ? '📖 مرحلة الحفظ' : '✅ مرحلة التثبيت'}</span>`
-      + (e.roundNum ? `<span class="pill round">🏵️ الجولة ${toAr(e.roundNum)}</span>` : '');
+    $('p-pills').innerHTML = `<span class="pill ${e.wajhFrom ? 'hifz' : 'fix'}">${e.wajhFrom ? Shell.icon('plan') + ' مرحلة الحفظ' : Shell.icon('done') + ' مرحلة التثبيت'}</span>`
+      + (e.roundNum ? `<span class="pill round">${Shell.icon('round')} الجولة ${toAr(e.roundNum)}</span>` : '');
 
     let h = '<div class="tasks-grid">';
     if (e.wajhFrom) {
@@ -1762,7 +1773,7 @@ const Sources = (() => {
    الرئيسية
    ===================================================================== */
 const Home = (() => {
-  const TASKS = { listen: ['🎧', 'السماع'], tafsir: ['📖', 'التفسير'], record: ['🎙️', 'التسجيل'], repeat: ['🔁', 'التكرار'], yesterday: ['⏪', 'تكرار الأمس'], link: ['🔗', 'الربط'], review: ['🗂️', 'المراجعة'] };
+  const TASKS = { listen: ['listen', 'السماع'], tafsir: ['tafsir', 'التفسير'], record: ['record', 'التسجيل'], repeat: ['takrar', 'التكرار'], yesterday: ['yesterday', 'تكرار الأمس'], link: ['link', 'الربط'], review: ['review', 'المراجعة'] };
   const PHASES = [
     { from: 1, to: 32, title: 'التأسيس', desc: 'حفظ وجهين يوميًّا مع تكرار الأمس والربط.' },
     { from: 33, to: 300, title: 'الحفظ بالجولات', desc: 'يُضاف ختم المحفوظ القديم كل ٦ أيام، وتكبر الجولة كلما تقدّم الحفظ.' },
@@ -1787,23 +1798,23 @@ const Home = (() => {
       `<div class="today-top">
         <div class="today-day"><small>اليوم</small><b>${toAr(p.day)}</b><i>من ${toAr(p.total)}</i></div>
         <div class="today-info">
-          <div class="kicker"><span class="pill ${e.wajhFrom ? 'hifz' : 'fix'}">${e.wajhFrom ? '📖 ورد اليوم' : '✅ التثبيت'}</span>${e.roundNum ? `<span class="pill round">🏵️ الجولة ${toAr(e.roundNum)}</span>` : ''}</div>
+          <div class="kicker"><span class="pill ${e.wajhFrom ? 'hifz' : 'fix'}">${e.wajhFrom ? Shell.icon('plan') + ' ورد اليوم' : Shell.icon('done') + ' التثبيت'}</span>${e.roundNum ? `<span class="pill round">${Shell.icon('round')} الجولة ${toAr(e.roundNum)}</span>` : ''}</div>
           <h2 id="h-todayTitle">${title}</h2>
           <div class="pages">${pages}</div>
         </div>
         <div class="ring${full ? ' full' : ''}" style="--p:${pct}" role="img" aria-label="أنجزت ${doneN} من ${all} مهام اليوم"><span><b>${toAr(doneN)}/${toAr(all)}</b><small>مهام اليوم</small></span></div>
       </div>
-      <div class="today-tasks">${p.tasks.map(x => `<div class="tk-chip${x.done ? ' done' : ''}"><span class="ci">${TASKS[x.k][0]}</span><span class="ct"><b>${TASKS[x.k][1]}</b><small>${detail(x.k, p)}</small></span><span class="st" role="img" aria-label="${x.done ? 'منجزة' : 'لم تُنجز'}"></span></div>`).join('')}</div>
-      ${full ? '<div class="today-done">🏆 أتممت ورد اليوم كاملًا — تقبّل الله منك</div>' : ''}
+      <div class="today-tasks">${p.tasks.map(x => `<div class="tk-chip${x.done ? ' done' : ''}"><span class="ci">${Shell.icon(TASKS[x.k][0])}</span><span class="ct"><b>${TASKS[x.k][1]}</b><small>${detail(x.k, p)}</small></span><span class="st" role="img" aria-label="${x.done ? 'منجزة' : 'لم تُنجز'}"></span></div>`).join('')}</div>
+      ${full ? '<div class="today-done">' + Shell.icon('trophy') + ' أتممت ورد اليوم كاملًا — تقبّل الله منك</div>' : ''}
       <div class="today-foot">
         <div class="khatma"><div class="row"><span>الختمة: ${toAr(memo)} من ٦٠٤ وجهًا</span><span>${toAr(kh)}٪</span></div><div class="bar gold"><i style="width:${kh}%"></i></div></div>
-        <div class="acts"><a class="btn gold" href="#/plan/today">${full ? '✔️ عرض ورد اليوم' : doneN ? '✔️ أكمل ورد اليوم' : '📖 ابدأ ورد اليوم'}</a><a class="btn outline" href="#/takrar">🔁 التكرار</a></div>
+        <div class="acts"><a class="btn gold" href="#/plan/today">${Shell.icon(doneN ? 'done' : 'plan')} ${full ? 'عرض ورد اليوم' : doneN ? 'أكمل ورد اليوم' : 'ابدأ ورد اليوم'}</a><a class="btn outline" href="#/takrar">${Shell.icon('takrar')} التكرار</a></div>
       </div>`;
     $('h-stats').innerHTML =
-      `<a class="stat" href="#/plan/today"><div class="ic">📖</div><div class="num">${toAr(memo)}</div><div class="lbl">وجهًا محفوظًا</div></a>`
-      + `<a class="stat red" href="#/plan/log"><div class="ic">🏵️</div><div class="num">${fmtA(e.roundNum)}</div><div class="lbl">الجولة الحالية</div></a>`
-      + `<a class="stat gold" href="#/plan/progress"><div class="ic">🏆</div><div class="num">${toAr(p.done)}</div><div class="lbl">مهمة منجزة</div></a>`
-      + `<a class="stat amb" href="#/takrar"><div class="ic">🔁</div><div class="num">${toAr(t.done)} <small>/ ${toAr(t.total)}</small></div><div class="lbl">أوجه أتممت تكرارها</div></a>`;
+      `<a class="stat" href="#/plan/today"><div class="ic">${Shell.icon('plan')}</div><div class="num">${toAr(memo)}</div><div class="lbl">وجهًا محفوظًا</div></a>`
+      + `<a class="stat red" href="#/plan/log"><div class="ic">${Shell.icon('round')}</div><div class="num">${fmtA(e.roundNum)}</div><div class="lbl">الجولة الحالية</div></a>`
+      + `<a class="stat gold" href="#/plan/progress"><div class="ic">${Shell.icon('trophy')}</div><div class="num">${toAr(p.done)}</div><div class="lbl">مهمة منجزة</div></a>`
+      + `<a class="stat amb" href="#/takrar"><div class="ic">${Shell.icon('takrar')}</div><div class="num">${toAr(t.done)} <small>/ ${toAr(t.total)}</small></div><div class="lbl">أوجه أتممت تكرارها</div></a>`;
     $('h-phases').innerHTML = PHASES.map(ph => {
       const st = p.day > ph.to ? 'past' : p.day >= ph.from ? 'now' : '';
       const w = st === 'past' ? 100 : st === 'now' ? Math.round((p.day - ph.from + 1) / (ph.to - ph.from + 1) * 100) : 0;

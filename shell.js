@@ -34,9 +34,28 @@ const Shell = (() => {
     digits: '<path d="M5 9h14M5 15h14M10 3.5 8.5 20.5M15.5 3.5 14 20.5"/>',
     reset: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/>',
     check: '<path d="M5 12.5 9.5 17 19 7"/>',
-    chev: '<path d="M15 6l-6 6 6 6"/>'
+    chev: '<path d="M15 6l-6 6 6 6"/>',
+    /* بطاقات الرئيسية والوصايا */
+    listen: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/>',
+    tafsir: '<path d="M12 6.5C10 5 7 4.4 3 4.9v13.2c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V4.9c-4-.5-7 .1-9 1.6z"/><path d="M12 6.5v13M6 9.5h3M6 12.5h3M15 9.5h3M15 12.5h3"/>',
+    record: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M9 21h6"/>',
+    yesterday: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/><path d="M12 8v4.5l3 2"/>',
+    link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+    review: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
+    heart: '<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z"/>',
+    mushaf: '<path d="M5 19.5V4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5 1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 10.5h4"/>',
+    moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+    hidden: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5.5 0 9 7 9 7a16 16 0 0 1-2.6 3.5M6.6 6.6C4.3 8.1 3 12 3 12s3.5 7 9 7a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3.5 3.5 0 0 0 3.8 4.4M16 6h3.5a3.5 3.5 0 0 1-3.8 4.4"/><path d="M12 13v4M8.5 21h7l-1-4h-5z"/>',
+    round: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+    done: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-4.9"/>'
   };
-  const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+  /* تُرسم الأيقونات مرة واحدة كرموز SVG، ويُشار إليها بـ <use> في كل مكان */
+  const sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
+    + Object.keys(P).map(k => `<symbol id="i-${k}" viewBox="0 0 24 24">${P[k]}</symbol>`).join('') + '</defs></svg>';
+  const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
 
   /* ---------- القائمة ---------- */
   const NAV = [
@@ -120,7 +139,7 @@ const Shell = (() => {
       <span class="ot"><small>${f.name} · ${f.note}</small><span class="smp${kind === 'ui' ? ' ui' : ''}" style="font-family:${f.fam},${kind === 'ui' ? "'Tajawal'" : "'Amiri'"},serif">${kind === 'ui' ? UI_SAMPLE : SAMPLE}</span></span>
     </button>`).join('');
 
-  const html = `
+  const html = sprite + `
 <header class="appbar">
   <div class="wrap">
     ${brand}
@@ -296,5 +315,5 @@ const Shell = (() => {
   }
   if (onNiyyah) setActive('mind');
 
-  return { setActive, open: () => show(sets), close: hide };
+  return { setActive, icon, open: () => show(sets), close: hide };
 })();
