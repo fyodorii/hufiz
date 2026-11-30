@@ -101,9 +101,6 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .hero .rule::before,.hero .rule::after{content:"";width:80px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold2))}
 .hero .rule::after{transform:scaleX(-1)}
 .hero p{color:#d1fae5;font-weight:500;font-size:1.1rem;max-width:620px;margin-inline:auto}
-.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.hero-cta .btn{min-height:48px;padding:10px 24px;border-radius:14px}
-.hero-cta .btn.glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(6px)}
 .hero-pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.2rem}
 .hero-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.3rem 1rem;font-size:.9rem;font-weight:700;backdrop-filter:blur(6px)}
 .hero.sm{padding:40px 20px 76px}
@@ -198,19 +195,113 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 /* =====================================================================
    2) الرئيسية
    ===================================================================== */
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:-58px 0 30px;position:relative;z-index:2}
+.home-hero{padding-bottom:110px}
 .hero.sm+.wrap>.stats-grid{margin-top:-44px;position:relative;z-index:2}
-.qstat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--shadow-lg)}
-.qstat .num{font-family:var(--f-ar);font-size:1.9rem;font-weight:700;color:var(--emerald-dark);line-height:1.4}
-.qstat .lbl{color:var(--muted);font-weight:700;font-size:.9rem}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:30px}
-.tile{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.2s}
+.h-sec{margin:38px 0}
+.h-sec>.sec-title{margin-bottom:18px}
+.h-sec .lead{color:var(--muted);margin:-8px 0 18px;font-size:.98rem}
+
+/* ورد اليوم */
+.today{position:relative;z-index:2;margin-top:-80px;background:var(--card);border:1px solid var(--border);border-radius:26px;box-shadow:0 18px 48px rgba(6,78,59,.16);overflow:hidden}
+.today-top{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 26px;background:linear-gradient(135deg,#f0fdf8,#fff 55%,#fffaf0)}
+.today-day{width:104px;height:104px;border-radius:24px;display:grid;place-content:center;text-align:center;color:#fff;background:linear-gradient(150deg,var(--emerald-deep),var(--emerald) 60%,var(--teal));box-shadow:0 10px 24px rgba(4,120,87,.3)}
+.today-day small{font-size:.75rem;font-weight:800;color:#a7f3d0}
+.today-day b{font-family:var(--f-ar);font-size:2.3rem;line-height:1.15}
+.today-day i{font-style:normal;font-size:.72rem;color:#d1fae5;font-weight:700}
+.today-info{min-width:0}
+.today-info .kicker{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.today-info h2{font-family:var(--f-ar);font-size:clamp(1.4rem,3.4vw,2rem);color:var(--emerald-dark);line-height:1.35}
+.today-info .pages{color:var(--muted);font-weight:700;margin-top:2px}
+.ring{--p:0;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--emerald) calc(var(--p)*1%),#ece7d8 0);position:relative;flex:none}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.ring span{position:relative;text-align:center;line-height:1.2}
+.ring b{display:block;font-family:var(--f-ar);font-size:1.45rem;color:var(--emerald-dark)}
+.ring small{font-size:.7rem;color:var(--muted);font-weight:800}
+.ring.full{background:conic-gradient(var(--gold) 100%,#0000 0)}
+.today-tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;padding:18px 26px;border-top:1px solid var(--border-2)}
+.tk-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--card-2);min-width:0}
+.tk-chip .ci{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid var(--border);font-size:1.05rem}
+.tk-chip .ct{min-width:0;line-height:1.35}
+.tk-chip .ct b{display:block;font-size:.92rem;color:var(--ink)}
+.tk-chip .ct small{display:block;color:var(--muted);font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-chip .st{margin-inline-start:auto;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #d6cfbb}
+.tk-chip.done{background:var(--mint);border-color:var(--mint-b)}
+.tk-chip.done .st{border:0;background:var(--emerald);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:900}
+.tk-chip.done .st::before{content:"✓"}
+.today-foot{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;padding:16px 26px 20px;border-top:1px solid var(--border-2);background:var(--card-2)}
+.today-foot .khatma{flex:1 1 260px}
+.today-foot .khatma .row{justify-content:space-between;font-size:.88rem;font-weight:800;color:var(--emerald-dark);margin-bottom:6px}
+.today-foot .khatma .row span:last-child{color:var(--gold-ink)}
+.today-foot .acts{display:flex;gap:8px;flex-wrap:wrap}
+.today-done{margin:0 26px 18px;text-align:center;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fcd34d;color:#92400e;border-radius:14px;padding:10px 14px;font-weight:800}
+@media(max-width:700px){
+  .today-top{grid-template-columns:auto 1fr;padding:20px 18px;gap:16px}
+  .today-top .ring{display:none}
+  .today-day{width:84px;height:84px;border-radius:20px}.today-day b{font-size:1.9rem}
+  .today-tasks{grid-template-columns:1fr 1fr;padding:14px 16px;gap:8px}
+  .tk-chip{padding:8px 9px;gap:8px}.tk-chip .ci{width:30px;height:30px;font-size:.95rem}
+  .today-foot{padding:14px 16px 18px}
+  .today-foot .acts{width:100%}.today-foot .acts .btn{flex:1}
+  .today-done{margin:0 16px 14px}
+}
+@media(max-width:400px){.today-tasks{grid-template-columns:1fr}}
+
+/* المؤشرات */
+.h-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.h-stats .stat{text-decoration:none;color:inherit;padding:14px 10px 12px}
+.h-stats .stat .num{font-size:1.65rem}
+.h-stats .stat small{font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){.h-stats{grid-template-columns:1fr 1fr}}
+
+/* خطوات الورد */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;counter-reset:f;padding:0}
+.flow li{list-style:none;counter-increment:f;position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px 10px 14px;text-align:center;box-shadow:var(--shadow)}
+.flow li::before{content:counter(f,arabic-indic);position:absolute;top:-11px;right:50%;transform:translateX(50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;font-size:.75rem;font-weight:900}
+.flow .fi{font-size:1.6rem;line-height:1.3}
+.flow b{display:block;font-family:var(--f-ar);font-size:1.12rem;color:var(--emerald-dark);line-height:1.5}
+.flow .x{display:inline-block;margin:2px 0 4px;padding:0 10px;border-radius:999px;font-weight:900;font-size:.85rem;background:var(--mint);color:var(--emerald)}
+.flow li.old .x{background:var(--gold-soft);color:var(--gold-ink)}
+.flow p{font-size:.8rem;color:var(--muted);line-height:1.55}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.85rem;color:var(--muted);font-weight:700}
+.flow-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-inline-end:6px;background:var(--mint-b)}
+.flow-legend i.o{background:#e7d391}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(4,1fr);row-gap:18px}}
+@media(max-width:560px){.flow{grid-template-columns:1fr 1fr}}
+
+/* مراحل الخطة */
+.phases{display:grid;grid-template-columns:1fr 2.2fr 1fr;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow)}
+.phase{padding:16px 16px 14px;position:relative;border-inline-start:1px solid var(--border-2);min-width:0}
+.phase:first-child{border:0}
+.phase .ph-d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.phase h3{font-family:var(--f-ar);font-size:1.2rem;color:var(--emerald-dark);line-height:1.5}
+.phase p{font-size:.85rem;color:var(--muted)}
+.phase .ph-bar{height:6px;border-radius:6px;background:#eee9db;margin-top:10px;overflow:hidden}
+.phase .ph-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--teal));border-radius:inherit}
+.phase.now{background:linear-gradient(180deg,#f0fdf8,#fff)}
+.phase.now::after{content:"أنت هنا";position:absolute;top:12px;inset-inline-end:12px;font-size:.7rem;font-weight:900;color:#fff;background:var(--emerald);border-radius:999px;padding:1px 9px}
+.phase.past .ph-bar i{background:var(--gold)}
+@media(max-width:860px){.phases{grid-template-columns:1fr}.phase{border-inline-start:0;border-top:1px solid var(--border-2)}}
+
+/* البرامج */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.2s}
 .tile:hover{border-color:var(--emerald);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
-.tile .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:var(--mint);border:1px solid var(--mint-b)}
-.tile h3{font-family:var(--f-ar);font-size:1.3rem;color:var(--emerald-dark);line-height:1.5}
-.tile p{color:var(--muted);font-size:.93rem}
-.tile.main{background:linear-gradient(135deg,var(--mint),#fff);border-color:var(--mint-b)}
-.tile.main .ic{background:linear-gradient(135deg,var(--emerald),var(--teal));border:0}
+.tile .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.55rem;background:var(--mint);border:1px solid var(--mint-b)}
+.tile h3{font-family:var(--f-ar);font-size:1.25rem;color:var(--emerald-dark);line-height:1.4}
+.tile p{color:var(--muted);font-size:.88rem;flex:1}
+.tile .go{font-size:.85rem;font-weight:800;color:var(--emerald)}
+.tile:hover .go{color:var(--gold-ink)}
+@media(max-width:1000px){.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}.tile{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:16px}.tile .ic{flex:none}.tile h3{flex:1}.tile p{flex-basis:100%}}
+
+/* وصايا */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rule-card{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+.rule-card .ri{flex:none;font-size:1.3rem;line-height:1.5}
+.rule-card b{display:block;color:var(--emerald-dark);font-size:.97rem}
+.rule-card p{font-size:.86rem;color:var(--muted)}
+@media(max-width:900px){.rules{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rules{grid-template-columns:1fr}}
 
 /* =====================================================================
    3) منهاج الحفظ
@@ -373,22 +464,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 .kbd-hint kbd{background:#fff;border:1px solid var(--border);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-family:var(--f-ui)}
 
 /* =====================================================================
-   5) النية
-   ===================================================================== */
-.prose{font-size:1.04rem}
-.prose ul,.prose ol{padding-inline-start:22px}
-.prose li{margin-bottom:8px}
-.prose h3{font-family:var(--f-ar);color:var(--emerald-dark);font-size:1.4rem;margin:22px 0 10px}
-.num-steps{counter-reset:s;list-style:none;padding:0!important}
-.num-steps li{counter-increment:s;position:relative;padding:12px 56px 12px 14px;background:var(--card-2);border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
-.num-steps li::before{content:counter(s);position:absolute;inset-inline-start:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;font-weight:800;font-size:.9rem}
-.example{background:var(--mint);border-inline-start:4px solid var(--emerald);padding:8px 14px;border-radius:10px;margin-top:8px;color:var(--emerald-dark);font-family:var(--f-ar);font-size:1.12rem}
-.forbidden{display:inline-block;background:#fee2e2;color:#991b1b;padding:1px 10px;border-radius:6px;margin:3px;text-decoration:line-through;font-weight:800}
-.tpl{font-family:var(--f-ar);font-size:1.25rem;line-height:2.3;background:var(--card-2);border:1px dashed var(--gold);border-radius:14px;padding:16px 20px}
-.result-box{background:#fff8e7;border:2px dashed var(--gold);border-radius:16px;padding:22px;font-family:var(--f-ar);font-size:1.45rem;line-height:2.2;color:var(--emerald-dark);font-weight:700;text-align:center;margin-top:18px}
-
-/* =====================================================================
-   6) المصادر
+   5) المصادر
    ===================================================================== */
 .src-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
 .src-nav a{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:14px;background:var(--card);border:1px solid var(--border);text-decoration:none;font-weight:800;font-size:.92rem;color:var(--emerald-dark);box-shadow:var(--shadow);transition:.2s}
@@ -400,17 +476,6 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 .src-head h3{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);line-height:1.3}
 .src-head p{color:var(--muted);font-size:.9rem}
 .src-head .count{margin-inline-start:auto;flex:none;background:var(--gold-soft);color:var(--gold-ink);border:1px solid #e7d391;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.82rem}
-.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.file{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:.2s;position:relative;overflow:hidden}
-.file::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--fc)}
-.file:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--fc)}
-.file .fi{flex:none;width:52px;height:60px;border-radius:10px;display:grid;place-items:center;font-size:.72rem;font-weight:900;color:#fff;background:var(--fc);letter-spacing:.5px;clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%);direction:ltr}
-.file .ft{flex:1;min-width:0}
-.file .ft b{display:block;font-size:1.05rem}
-.file .ft small{color:var(--muted);font-weight:600}
-.file .fa{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--border);color:var(--emerald-dark);transition:.2s}
-.file:hover .fa{background:var(--fc);color:#fff;border-color:var(--fc)}
-.f-pdf{--fc:#dc2626}.f-xls{--fc:#15803d}
 .gallery{display:flex;flex-direction:column;gap:18px}
 .shot{position:relative;display:block;padding:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;width:100%;cursor:zoom-in}
 .shot img{display:block;width:100%;height:auto;min-height:120px;background:#f3f1ea}
@@ -432,7 +497,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 .lb-stage img{min-width:0;max-width:min(calc(100% - 120px),1000px);max-height:calc(100vh - 92px);object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 @media(max-width:640px){.lb-stage img{max-width:100%;max-height:calc(100vh - 150px)}.lb-stage .lb-btn{position:absolute;bottom:20px}.lb-stage .lb-prev{right:20px}.lb-stage .lb-next{left:20px}}
 
-@media(max-width:640px){html{font-size:16px}.card{padding:18px}.stats-grid{grid-template-columns:1fr 1fr;gap:10px}.stat .num{font-size:1.5rem}.quick{grid-template-columns:repeat(3,1fr);gap:8px}.qstat{padding:12px 6px}.qstat .num{font-size:1.35rem}.qstat .lbl{font-size:.72rem;line-height:1.4}}
+@media(max-width:640px){html{font-size:16px}.card{padding:18px}.stats-grid{grid-template-columns:1fr 1fr;gap:10px}.stat .num{font-size:1.5rem}}
 @media print{
   .appbar,.subtabs,.savebar-card,.stats-grid,.progress-card,.no-print,footer.site{display:none!important}
   body{background:#fff}body::before{display:none}
@@ -453,7 +518,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       <a href="#/home" data-view="home" title="الرئيسية"><span class="ni">🏠</span><span class="nl">الرئيسية</span></a>
       <a href="#/plan" data-view="plan" data-s="المنهاج" title="منهاج الحفظ"><span class="ni">📖</span><span class="nl">منهاج الحفظ</span></a>
       <a href="#/takrar" data-view="takrar" title="التكرار"><span class="ni">🔁</span><span class="nl">التكرار</span></a>
-      <a href="#/mind" data-view="mind" title="النية"><span class="ni">🧠</span><span class="nl">النية</span></a>
+      <a href="niyyah.html" data-view="mind" title="النية"><span class="ni">🧠</span><span class="nl">النية</span></a>
       <a href="#/sources" data-view="sources" title="المصادر"><span class="ni">📚</span><span class="nl">المصادر</span></a>
     </nav>
     <div class="tools">
@@ -470,27 +535,66 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
      الرئيسية
      ===================================================================== -->
 <section class="view" id="v-home" data-title="حفظ القرآن الكريم">
-  <header class="hero">
+  <header class="hero home-hero">
     <div class="halo" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="none" stroke="#fde68a" stroke-width="1"><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z"/><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="88"/></g></svg></div>
     <div class="ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</div>
     <h1>حفظ <em>القرآن الكريم</em></h1>
     <div class="rule">◆</div>
-    <p>منهاجٌ وأدواتٌ متكاملة للحفظ والتكرار — في مكانٍ واحد</p>
-    <div class="hero-cta">
-      <a class="btn gold" href="#/plan/today">📖 ابدأ ورد اليوم</a>
-      <a class="btn glass" href="#/takrar">🔁 برنامج التكرار</a>
-    </div>
+    <p>وجهان كل يوم — ختمة كاملة في ٣٠٠ يوم، ثم ٢٠ يومًا للتثبيت</p>
   </header>
-  <div class="wrap">
-    <div class="quick" id="homeQuick"></div>
 
-    <h2 class="sec-title plain">البرامج والأدوات</h2>
-    <div class="tiles">
-      <a class="tile main" href="#/plan"><span class="ic">📖</span><div><h3>منهاج الحفظ — وجهان يوميًّا</h3><p>خطة ٣٢٠ يومًا لختم القرآن: خطوات الحفظ، مهام كل يوم، الجدول الكامل، وسجل الإنجاز.</p></div></a>
-      <a class="tile" href="#/takrar"><span class="ic">🔁</span><div><h3>برنامج التكرار</h3><p>عدّاد تكرار الوجه (٤٠ للحفظ الجديد، ٣٠ للإتقان) بمؤقّت وجلستين وسجل.</p></div></a>
-      <a class="tile" href="#/mind"><span class="ic">🧠</span><div><h3>برمجة العقل اللاوعي</h3><p>الشروط الخمسة لصياغة رسالة النية، وأداة تحوّل هدفك إلى رسالة.</p></div></a>
-      <a class="tile" href="#/sources"><span class="ic">📚</span><div><h3>المصادر</h3><p>الصور الأصلية لخطوات الحفظ وأسئلة التكرار، وملفات الخطة.</p></div></a>
-    </div>
+  <div class="wrap">
+    <!-- ورد اليوم -->
+    <article class="today" id="h-today" aria-labelledby="h-todayTitle"></article>
+
+    <!-- المؤشرات -->
+    <div class="h-stats" id="h-stats"></div>
+
+    <!-- الورد اليومي -->
+    <section class="h-sec" aria-labelledby="h-flowT">
+      <h2 class="sec-title" id="h-flowT">الوِرد اليومي في سبع مهام</h2>
+      <p class="lead">أربع مهام للوجهين الجديدين، وثلاث لتثبيت ما سبق — كل يوم.</p>
+      <ol class="flow">
+        <li><div class="fi">🎧</div><b>السماع</b><span class="x">×٣</span><p>من قارئ مجوّد مع النظر في المصحف</p></li>
+        <li><div class="fi">📖</div><b>التفسير</b><span class="x">×١</span><p>الميسّر أو المختصر لمعرفة المعاني</p></li>
+        <li><div class="fi">🎙️</div><b>التسجيل</b><span class="x">×٣</span><p>غيبًا متتاليًا ثم المقابلة بالمصحف</p></li>
+        <li><div class="fi">🔁</div><b>التكرار</b><span class="x">×٤٠</span><p>للوجهين الجديدين حتى الإتقان</p></li>
+        <li class="old"><div class="fi">⏪</div><b>تكرار الأمس</b><span class="x">×٥</span><p>محفوظ الأمس غيبًا</p></li>
+        <li class="old"><div class="fi">🔗</div><b>الربط</b><span class="x">×١</span><p>الأوجه الأخيرة (نحو ٣٠ يومًا) غيبًا</p></li>
+        <li class="old"><div class="fi">🗂️</div><b>المراجعة</b><span class="x">٦ أيام</span><p>ختم المحفوظ القديم كل ستة أيام</p></li>
+      </ol>
+      <div class="flow-legend"><span><i></i>الحفظ الجديد</span><span><i class="o"></i>تثبيت ما سبق</span><a href="#/plan/steps">📜 تفاصيل الخطوات ←</a></div>
+    </section>
+
+    <!-- مراحل الخطة -->
+    <section class="h-sec" aria-labelledby="h-phT">
+      <h2 class="sec-title" id="h-phT">مراحل الخطة</h2>
+      <div class="phases" id="h-phases"></div>
+    </section>
+
+    <!-- البرامج -->
+    <section class="h-sec" aria-labelledby="h-toolsT">
+      <h2 class="sec-title" id="h-toolsT">البرامج والأدوات</h2>
+      <div class="tiles">
+        <a class="tile" href="#/plan/log"><span class="ic">🗓️</span><h3>الخطة الكاملة</h3><p>جدول الأيام الـ٣٢٠: الأوجه والسور والربط والمراجعة والجولات.</p><span class="go">افتح الجدول ←</span></a>
+        <a class="tile" href="#/takrar"><span class="ic">🔁</span><h3>برنامج التكرار</h3><p>عدّاد بمؤقّت لكل وجه: ٤٠ للحفظ الجديد و٣٠ للإتقان، بجلسة أو جلستين.</p><span class="go">ابدأ التكرار ←</span></a>
+        <a class="tile" href="niyyah.html"><span class="ic">🧠</span><h3>النية</h3><p>الشروط الخمسة لصياغة رسالة النية، وأداة تحوّل هدفك إلى رسالة.</p><span class="go">صُغ نيّتك ←</span></a>
+        <a class="tile" href="#/sources"><span class="ic">📚</span><h3>المصادر</h3><p>الصور الأصلية لخطوات الحفظ وأسئلة التكرار.</p><span class="go">تصفّح المصادر ←</span></a>
+      </div>
+    </section>
+
+    <!-- وصايا -->
+    <section class="h-sec" aria-labelledby="h-rulesT">
+      <h2 class="sec-title" id="h-rulesT">وصايا البرنامج</h2>
+      <div class="rules">
+        <div class="rule-card"><span class="ri">🤍</span><div><b>الإخلاص</b><p>اجعل حفظك لله وحده، واستعن به وأكثر من الدعاء.</p></div></div>
+        <div class="rule-card"><span class="ri">📅</span><div><b>كل أيام الأسبوع بلا توقف</b><p>عند الطارئ يتوقف الحفظ الجديد فقط، ويستمر الربط والمراجعة.</p></div></div>
+        <div class="rule-card"><span class="ri">📕</span><div><b>مصحف خاص للحفظ</b><p>لا تتنقّل بين المصاحف كي تثبت مواضع الآيات وبدايات الأسطر.</p></div></div>
+        <div class="rule-card"><span class="ri">🌙</span><div><b>يوم البرنامج</b><p>يبدأ من الساعة ١٢ ليلًا إلى الساعة ١٢ ليلًا من الغد.</p></div></div>
+        <div class="rule-card"><span class="ri">🙈</span><div><b>المراجعة غيبًا</b><p>لا يكن المصحف قريبًا منك أثناء المراجعة كي لا تعتاد الرجوع إليه.</p></div></div>
+        <div class="rule-card"><span class="ri">🏁</span><div><b>بعد الختم</b><p>اختم محفوظك كل ٦ أيام مدةً لا تقل عن ٦ أشهر.</p></div></div>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -797,91 +901,16 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 </section>
 
 <!-- =====================================================================
-     برمجة العقل اللاوعي
-     ===================================================================== -->
-<section class="view" id="v-mind" data-title="برمجة العقل اللاوعي">
-  <div class="wrap" style="max-width:900px">
-    <div class="page-head"><h2>برمجة العقل اللاوعي</h2><p>صُغ نيّتك برسالة واضحة إيجابية حاضرة، ثم كرّرها بثبات حتى ترسخ.</p></div>
-    <div class="card prose">
-      <h3 class="sec-title">الشروط الخمسة</h3>
-      <ol class="num-steps">
-        <li><strong>واضحة ومحددة:</strong> تذكر الفعل والزمن بدقة، بلا غموض.
-          <div class="example">مثال: قررت ونويت أن أحفظ سورة الواقعة اليوم.</div></li>
-        <li><strong>إيجابية:</strong> ركّز على ما تريد لا على ما لا تريد.
-          <div class="example">مثال: قررت ونويت أن أحفظ سورة البقرة خلال ٣ أيام بإذن الله الواحد الأحد.</div></li>
-        <li><strong>تدل على الحاضر (لا المستقبل):</strong> الأهم أن تُبنى الرسالة على فعل مضارع يدل على الحاضر. و«الآن» ليست فعلاً مضارعاً، بل ظرف زمان يدل على الوقت الحاضر، فتُدمج مع الفعل المضارع في جملة واحدة، لا تُفرد في جملة مستقلة.
-          <div class="callout gold" style="margin:10px 0"><strong>دمج صحيح:</strong> أنا الآن أفتح كتاب الله وأحفظ سورة الفاتحة، أنا الآن أتوب إلى الله، أنا الآن أحفظ سورة البقرة.</div>
-          <div class="example">مثال آخر: أنا أحفظ القرآن — أنا أكتب القرآن (فعل مضارع يدل على الحاضر، بلا حاجة لكلمة «الآن»).</div>
-          <div class="callout red" style="margin-bottom:0">احذر أن تقول: <span class="forbidden">إن شاء الله</span> <span class="forbidden">سوف أفعل كذا</span> <span class="forbidden">سأقوم بكذا</span> — وكل ما يدل على تأجيل الفعل إلى المستقبل. واحذر أي تردد أو شك أو تراجع أو تذبذب في الرسالة.</div></li>
-        <li><strong>مصحوبة بأحاسيس ومشاعر بتحققها:</strong> اليقين، الثقة، الفرح.
-          <div class="example">مثال: وكلي يقين بأن الله معي.</div></li>
-        <li><strong>التكرار المستمر:</strong> تُكرَّر الرسالة بثبات عدة مرات يوميًا (١٠ مرات قبل النوم، و٣–٥ مرات خلال اليوم) دون توقف، حتى ترسخ في العقل اللاوعي.
-          <p class="small" style="margin-top:6px">ملاحظة: جزء من أرقام التكرار كان محجوبًا في الصورة الأصلية للمصدر؛ تأكد من مطابقتها لمصدرك إن توفر نص كامل.</p></li>
-      </ol>
-    </div>
-    <div class="card">
-      <h3 class="sec-title">القالب العام</h3>
-      <p class="tpl">قررت ونويت أن ________ (الفعل) ________ (الزمن/المدة).<br>أنا الآن ________ (فعل مضارع مدموج مع «الآن» في جملة واحدة).<br>وأشعر بـ ________ (الإحساس) لأن ________ (السبب).<br>وكلي يقين بأن ________.</p>
-    </div>
-    <div class="card">
-      <h3 class="sec-title">جرّب: حوّل هدفك إلى رسالة</h3>
-      <div class="field"><label for="m-goal">هدفك بكلماتك</label><input id="m-goal" type="text" placeholder="مثال: أحفظ سورة الفاتحة، أستيقظ ٣:٥٥ فجرًا، أنجح في الاختبار..."></div>
-      <div class="form-grid">
-        <div class="field"><label for="m-time">الزمن أو المدة (اختياري)</label><input id="m-time" type="text" placeholder="اليوم، الليلة، خلال ٣ أيام..."></div>
-        <div class="field"><label for="m-feeling">الإحساس المرافق</label>
-          <select id="m-feeling">
-            <optgroup label="اليقين والثقة"><option>اليقين المطلق</option><option>الثقة الكاملة</option><option>الثبات والاستقرار</option><option selected>اليقين والثقة</option></optgroup>
-            <optgroup label="الحيوية والنشاط"><option>النشاط والحيوية</option><option>القوة والعزيمة</option><option>الحماس والدافعية</option><option>الانضباط والإرادة</option></optgroup>
-            <optgroup label="السكينة والراحة"><option>السكينة والطمأنينة</option><option>الراحة النفسية</option><option>الرضا الداخلي</option><option>السلام الداخلي</option></optgroup>
-            <optgroup label="الفرح والإنجاز"><option>الفرح والانضباط</option><option>الفخر بالنفس</option><option>الشعور بالإنجاز</option><option>السرور والتفاؤل</option></optgroup>
-            <optgroup label="القرب من الله"><option>القرب من الله</option><option>الشكر والامتنان</option><option>الطاعة والرضا</option></optgroup>
-            <optgroup label="أخرى"><option value="__custom__">✏️ اكتب إحساسك الخاص</option></optgroup>
-          </select>
-        </div>
-      </div>
-      <div class="field hidden" id="m-customWrap"><label for="m-custom">إحساسك الخاص</label><input id="m-custom" type="text" placeholder="اكتب الإحساس الذي تريده هنا..."></div>
-      <div class="field"><label for="m-reason">سبب الشعور (اختياري)</label><textarea id="m-reason" placeholder="مثال: لأن الله معي ويعينني"></textarea></div>
-      <button class="btn primary block" id="m-generate">✨ حوّلها إلى رسالة</button>
-      <div class="callout red hidden" id="m-alert"></div>
-      <div class="result-box hidden" id="m-result"></div>
-      <button class="btn gold block hidden" id="m-copy" style="margin-top:10px">📋 نسخ الرسالة</button>
-    </div>
-    <div class="card">
-      <h3 class="sec-title">خطة التكرار اليومية</h3>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead><tr><th>الوقت</th><th>عدد المرات</th><th>الحالة الذهنية المطلوبة</th></tr></thead>
-          <tbody>
-            <tr><td>قبل النوم مباشرة</td><td>١٠ مرات</td><td>هادئة، مسترخية، بلا تشتت</td></tr>
-            <tr><td>خلال اليوم</td><td>٣–٥ مرات</td><td>بثقة كاملة بلا شك</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="callout red">لا تكرر الرسالة وأنت متردد أو غير مقتنع، فالثبات هو ما يرسّخ الرسالة في اللاوعي.</div>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
      المصادر
      ===================================================================== -->
 <section class="view" id="v-sources" data-title="المصادر">
   <div class="wrap">
-    <div class="page-head"><h2>المصادر</h2><p>الصور والملفات الأصلية التي بُنيت عليها البرامج — اضغط أي صورة لتصفّحها بحجمها الكامل.</p></div>
+    <div class="page-head"><h2>المصادر</h2><p>الصور الأصلية التي بُنيت عليها البرامج — اضغط أي صورة لتصفّحها بحجمها الكامل.</p></div>
     <nav class="src-nav" aria-label="أقسام المصادر">
-      <a href="#src-files">📁 الملفات <b>٢</b></a>
       <a href="#src-step">🖼️ خطوات الحفظ <b>٨</b></a>
       <a href="#src-ifq">❓ أسئلة التكرار <b>١١</b></a>
       <a href="#src-five">⚡ الحفظ السريع <b>١</b></a>
     </nav>
-
-    <section class="src-sec" id="src-files">
-      <div class="src-head"><span class="si">📁</span><div><h3>الملفات</h3><p>ملفات الخطة الأصلية</p></div></div>
-      <div class="files">
-        <a class="file f-pdf" href="وجهان.pdf" target="_blank" rel="noopener"><span class="fi">PDF</span><span class="ft"><b>وجهان</b><small>منهاج الحفظ — الملف الأصلي</small></span><span class="fa">↗</span></a>
-        <a class="file f-xls" href="خطة وجهان.xls"><span class="fi">XLS</span><span class="ft"><b>خطة وجهان</b><small>جدول الخطة الكاملة — Excel</small></span><span class="fa">↓</span></a>
-      </div>
-    </section>
 
     <section class="src-sec" id="src-step">
       <div class="src-head"><span class="si">🖼️</span><div><h3>خطوات الحفظ</h3><p>مصدر «منهاج الحفظ»</p></div><span class="count">٨ صور</span></div>
@@ -1052,16 +1081,10 @@ const UI = (() => {
    منهاج الحفظ
    ===================================================================== */
 const Plan = (() => {
-  const SURAHS=[[1,'الفاتحة'],[2,'البقرة'],[50,'آل عمران'],[77,'النساء'],[106,'المائدة'],[128,'الأنعام'],[151,'الأعراف'],[177,'الأنفال'],[187,'التوبة'],[208,'يونس'],[221,'هود'],[235,'يوسف'],[249,'الرعد'],[255,'إبراهيم'],[262,'الحجر'],[267,'النحل'],[282,'الإسراء'],[293,'الكهف'],[305,'مريم'],[312,'طه'],[322,'الأنبياء'],[332,'الحج'],[342,'المؤمنون'],[350,'النور'],[359,'الفرقان'],[367,'الشعراء'],[377,'النمل'],[385,'القصص'],[396,'العنكبوت'],[404,'الروم'],[411,'لقمان'],[415,'السجدة'],[418,'الأحزاب'],[428,'سبأ'],[434,'فاطر'],[440,'يس'],[446,'الصافات'],[453,'ص'],[458,'الزمر'],[467,'غافر'],[477,'فصلت'],[483,'الشورى'],[489,'الزخرف'],[496,'الدخان'],[499,'الجاثية'],[502,'الأحقاف'],[507,'محمد'],[511,'الفتح'],[515,'الحجرات'],[518,'ق'],[520,'الذاريات'],[523,'الطور'],[526,'النجم'],[528,'القمر'],[531,'الرحمن'],[534,'الواقعة'],[537,'الحديد'],[542,'المجادلة'],[545,'الحشر'],[549,'الممتحنة'],[551,'الصف'],[553,'الجمعة'],[554,'المنافقون'],[556,'التغابن'],[558,'الطلاق'],[560,'التحريم'],[562,'الملك'],[564,'القلم'],[566,'الحاقة'],[568,'المعارج'],[570,'نوح'],[572,'الجن'],[574,'المزمل'],[575,'المدثر'],[577,'القيامة'],[578,'الإنسان'],[580,'المرسلات'],[582,'النبأ'],[583,'النازعات'],[585,'عبس'],[586,'التكوير'],[587,'الانفطار'],[587,'المطففين'],[589,'الانشقاق'],[590,'البروج'],[591,'الطارق'],[591,'الأعلى'],[592,'الغاشية'],[593,'الفجر'],[594,'البلد'],[595,'الشمس'],[595,'الليل'],[596,'الضحى'],[596,'الشرح'],[597,'التين'],[597,'العلق'],[598,'القدر'],[598,'البينة'],[599,'الزلزلة'],[599,'العاديات'],[600,'القارعة'],[600,'التكاثر'],[601,'العصر'],[601,'الهمزة'],[601,'الفيل'],[602,'قريش'],[602,'الماعون'],[602,'الكوثر'],[603,'الكافرون'],[603,'النصر'],[603,'المسد'],[604,'الإخلاص'],[604,'الفلق'],[604,'الناس']];
+  /* [وجه البداية، وجه النهاية، الاسم] — مصحف المدينة ٦٠٤ وجهًا؛ أغلب السور تبدأ في الوجه الذي تنتهي فيه سابقتها */
+  const SURAHS=[[1,1,'الفاتحة'],[2,49,'البقرة'],[50,76,'آل عمران'],[77,106,'النساء'],[106,127,'المائدة'],[128,150,'الأنعام'],[151,176,'الأعراف'],[177,186,'الأنفال'],[187,207,'التوبة'],[208,221,'يونس'],[221,235,'هود'],[235,248,'يوسف'],[249,255,'الرعد'],[255,261,'إبراهيم'],[262,267,'الحجر'],[267,281,'النحل'],[282,293,'الإسراء'],[293,304,'الكهف'],[305,312,'مريم'],[312,321,'طه'],[322,331,'الأنبياء'],[332,341,'الحج'],[342,349,'المؤمنون'],[350,359,'النور'],[359,366,'الفرقان'],[367,376,'الشعراء'],[377,385,'النمل'],[385,396,'القصص'],[396,404,'العنكبوت'],[404,410,'الروم'],[411,414,'لقمان'],[415,417,'السجدة'],[418,427,'الأحزاب'],[428,434,'سبأ'],[434,440,'فاطر'],[440,445,'يس'],[446,452,'الصافات'],[453,458,'ص'],[458,467,'الزمر'],[467,476,'غافر'],[477,482,'فصلت'],[483,489,'الشورى'],[489,495,'الزخرف'],[496,498,'الدخان'],[499,502,'الجاثية'],[502,506,'الأحقاف'],[507,510,'محمد'],[511,515,'الفتح'],[515,517,'الحجرات'],[518,520,'ق'],[520,523,'الذاريات'],[523,525,'الطور'],[526,528,'النجم'],[528,531,'القمر'],[531,534,'الرحمن'],[534,537,'الواقعة'],[537,541,'الحديد'],[542,545,'المجادلة'],[545,548,'الحشر'],[549,551,'الممتحنة'],[551,552,'الصف'],[553,554,'الجمعة'],[554,555,'المنافقون'],[556,557,'التغابن'],[558,559,'الطلاق'],[560,561,'التحريم'],[562,564,'الملك'],[564,566,'القلم'],[566,568,'الحاقة'],[568,570,'المعارج'],[570,571,'نوح'],[572,573,'الجن'],[574,575,'المزمل'],[575,577,'المدثر'],[577,578,'القيامة'],[578,580,'الإنسان'],[580,581,'المرسلات'],[582,583,'النبأ'],[583,584,'النازعات'],[585,585,'عبس'],[586,586,'التكوير'],[587,587,'الانفطار'],[587,589,'المطففين'],[589,589,'الانشقاق'],[590,590,'البروج'],[591,591,'الطارق'],[591,592,'الأعلى'],[592,592,'الغاشية'],[593,594,'الفجر'],[594,594,'البلد'],[595,595,'الشمس'],[595,596,'الليل'],[596,596,'الضحى'],[596,596,'الشرح'],[597,597,'التين'],[597,597,'العلق'],[598,598,'القدر'],[598,599,'البينة'],[599,599,'الزلزلة'],[599,600,'العاديات'],[600,600,'القارعة'],[600,600,'التكاثر'],[601,601,'العصر'],[601,601,'الهمزة'],[601,601,'الفيل'],[602,602,'قريش'],[602,602,'الماعون'],[602,602,'الكوثر'],[603,603,'الكافرون'],[603,603,'النصر'],[603,603,'المسد'],[604,604,'الإخلاص'],[604,604,'الفلق'],[604,604,'الناس']];
   function surahsFor(from, to) {
-    const names = [];
-    for (let i = 0; i < SURAHS.length; i++) {
-      const start = SURAHS[i][0];
-      /* إذا بدأت السورة التالية في نفس الوجه فلا تُسقَط هذه السورة (مثل العصر والهمزة في الوجه ٦٠١) */
-      const end = (i + 1 < SURAHS.length) ? Math.max(start, SURAHS[i + 1][0] - 1) : 604;
-      if (start <= to && end >= from) names.push(SURAHS[i][1]);
-    }
-    return names.join('، ');
+    return SURAHS.filter(([start, end]) => start <= to && end >= from).map(s => s[2]).join('، ');
   }
   function buildPlan() {
     const plan = [];
@@ -1315,7 +1338,11 @@ const Plan = (() => {
     $$('#v-plan [data-act="load"]').forEach(b => b.onclick = loadFromDisk);
     buildLog(); render();
   }
-  const summary = () => { const e = PLAN[state.currentDay - 1]; return { day: state.currentDay, total: PLAN.length, surah: e.surah, done: doneCount() }; };
+  const summary = () => {
+    const d = state.currentDay, e = PLAN[d - 1];
+    const tasks = applicableKeys(d).map(key => ({ k: key.slice(key.indexOf('-') + 1), done: !!(state.checks[key] && state.checks[key].done) }));
+    return { day: d, total: PLAN.length, surah: e.surah, done: doneCount(), entry: e, prev: PLAN[d - 2] || null, tasks };
+  };
   return { init, tab, summary };
 })();
 
@@ -1659,66 +1686,6 @@ const Takrar = (() => {
 })();
 
 /* =====================================================================
-   برمجة العقل اللاوعي
-   ===================================================================== */
-const Mind = (() => {
-  const FORBIDDEN = [
-    { re: /[إا]ن\s*شاء\s*الله/, label: 'إن شاء الله' },
-    { re: /سوف/, label: 'سوف' },
-    /* \b لا يعمل مع الحروف العربية، لذا نحدد بداية الكلمة يدويًّا (مع و/ف اختياريًّا)، ونستثني صيغ «سأل» */
-    { re: /(^|[^؀-ۿ])[وف]?سأ(?!ل(?:ت|تم|تك|تني|ني|ك|كم|ه|ها|هم|نا|وا|وني)?(?![؀-ۿ]))[؀-ۿ]+/, label: 'سأ... (صيغة المستقبل)' },
-    { re: /ربما/, label: 'ربما' },
-    { re: /لاحقاً|لاحقا/, label: 'لاحقاً' },
-    { re: /سيتم|سيكون|سأقوم/, label: 'سيتم / سيكون / سأقوم' }
-  ];
-  const findBad = t => (FORBIDDEN.find(p => p.re.test(t)) || {}).label || null;
-  function generate() {
-    const alertBox = $('m-alert'), result = $('m-result'), copy = $('m-copy');
-    [alertBox, result, copy].forEach(n => n.classList.add('hidden'));
-    let goal = $('m-goal').value.trim();
-    const time = $('m-time').value.trim(), reason = $('m-reason').value.trim();
-    let feeling = $('m-feeling').value;
-    if (feeling === '__custom__') feeling = $('m-custom').value.trim();
-    if (!goal) { UI.alert('يرجى كتابة هدفك أولاً'); return; }
-    if (!feeling) { UI.alert('يرجى كتابة الإحساس الخاص بك أولاً'); return; }
-    const bad = findBad(goal) || findBad(reason) || findBad(feeling) || findBad(time);
-    if (bad) {
-      alertBox.textContent = `تنبيه: رسالتك تحتوي على صيغة ممنوعة («${bad}») تدل على تأجيل الفعل إلى المستقبل أو الشك. أعد صياغة هدفك بصيغة حاضرة ومؤكدة، ثم أعد المحاولة.`;
-      alertBox.classList.remove('hidden'); return;
-    }
-    goal = goal.replace(/^\s*أن\s+/, '').trim();
-    let msg = `قررت ونويت أن ${goal}`;
-    if (time) msg += ` ${time}`;
-    msg += `. أنا الآن ${goal}، بثقة كاملة وبلا تردد. وأشعر بـ${feeling}`;
-    if (reason) msg += ` لأن ${reason}`;
-    msg += '. وكلي يقين بأن الله معي ويوفقني.';
-    result.textContent = msg;
-    result.classList.remove('hidden'); copy.classList.remove('hidden');
-  }
-  function init() {
-    $('m-feeling').addEventListener('change', e => $('m-customWrap').classList.toggle('hidden', e.target.value !== '__custom__'));
-    $('m-generate').onclick = generate;
-    $('m-copy').onclick = () => {
-      const text = $('m-result').textContent;
-      const ok = () => UI.toast('تم نسخ الرسالة ✓');
-      /* navigator.clipboard غير متاح عند فتح الملف مباشرة (file://) أو عبر http */
-      const legacy = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
-        document.body.append(ta); ta.select();
-        let done = false;
-        try { done = document.execCommand('copy'); } catch (e) {}
-        ta.remove();
-        done ? ok() : UI.alert('تعذّر النسخ؛ حدّد النص وانسخه يدويًّا.');
-      };
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(ok, legacy);
-      else legacy();
-    };
-  }
-  return { init };
-})();
-
-/* =====================================================================
    المصادر
    ===================================================================== */
 const Sources = (() => {
@@ -1768,24 +1735,68 @@ const Sources = (() => {
 /* =====================================================================
    الرئيسية
    ===================================================================== */
-const Home = {
-  render() {
-    const p = Plan.summary(), t = Takrar.summary();
-    $('homeQuick').innerHTML =
-      `<a class="qstat" href="#/plan/today" style="text-decoration:none"><div class="num">${toAr(p.day)} <span style="font-size:1rem;color:var(--muted)">/ ${toAr(p.total)}</span></div><div class="lbl">يومك في المنهاج — ${p.surah}</div></a>`
-      + `<a class="qstat" href="#/plan/progress" style="text-decoration:none"><div class="num">${toAr(p.done)}</div><div class="lbl">مهمة منجزة</div></a>`
-      + `<a class="qstat" href="#/takrar" style="text-decoration:none"><div class="num">${toAr(t.done)} <span style="font-size:1rem;color:var(--muted)">/ ${toAr(t.total)}</span></div><div class="lbl">أوجه أنهيت تكرارها</div></a>`;
+const Home = (() => {
+  const TASKS = { listen: ['🎧', 'السماع'], tafsir: ['📖', 'التفسير'], record: ['🎙️', 'التسجيل'], repeat: ['🔁', 'التكرار'], yesterday: ['⏪', 'تكرار الأمس'], link: ['🔗', 'الربط'], review: ['🗂️', 'المراجعة'] };
+  const PHASES = [
+    { from: 1, to: 32, title: 'التأسيس', desc: 'حفظ وجهين يوميًّا مع تكرار الأمس والربط.' },
+    { from: 33, to: 300, title: 'الحفظ بالجولات', desc: 'يُضاف ختم المحفوظ القديم كل ٦ أيام، وتكبر الجولة كلما تقدّم الحفظ.' },
+    { from: 301, to: 320, title: 'التثبيت', desc: 'لا حفظ جديد — ربط ومراجعة حتى يرسخ المحفوظ.' }
+  ];
+  const range = (a, b) => `${toAr(a)}–${toAr(b)}`;
+  function detail(k, p) {
+    const e = p.entry, y = p.prev;
+    if (k === 'yesterday') return 'الوجه ' + range(y.wajhFrom, y.wajhTo) + ' ×' + toAr(e.repeatYesterday);
+    if (k === 'link') return 'الوجه ' + range(e.linkFrom, e.linkTo);
+    if (k === 'review') return 'الوجه ' + range(e.reviewFrom, e.reviewTo);
+    return '×' + toAr(e[k]);
   }
-};
+  function render() {
+    const p = Plan.summary(), t = Takrar.summary(), e = p.entry;
+    const doneN = p.tasks.filter(x => x.done).length, all = p.tasks.length, full = all > 0 && doneN === all;
+    const pct = all ? Math.round(doneN / all * 100) : 0;
+    const memo = e.wajhTo || 604, kh = Math.round(memo / 604 * 100);
+    const title = e.wajhFrom ? `سورة ${p.surah}` : 'مرحلة التثبيت والمراجعة';
+    const pages = e.wajhFrom ? `الحفظ الجديد: الوجه ${range(e.wajhFrom, e.wajhTo)}` : 'لا حفظ جديد — ربط ومراجعة';
+    $('h-today').innerHTML =
+      `<div class="today-top">
+        <div class="today-day"><small>اليوم</small><b>${toAr(p.day)}</b><i>من ${toAr(p.total)}</i></div>
+        <div class="today-info">
+          <div class="kicker"><span class="pill ${e.wajhFrom ? 'hifz' : 'fix'}">${e.wajhFrom ? '📖 ورد اليوم' : '✅ التثبيت'}</span>${e.roundNum ? `<span class="pill round">🏵️ الجولة ${toAr(e.roundNum)}</span>` : ''}</div>
+          <h2 id="h-todayTitle">${title}</h2>
+          <div class="pages">${pages}</div>
+        </div>
+        <div class="ring${full ? ' full' : ''}" style="--p:${pct}" role="img" aria-label="أنجزت ${doneN} من ${all} مهام اليوم"><span><b>${toAr(doneN)}/${toAr(all)}</b><small>مهام اليوم</small></span></div>
+      </div>
+      <div class="today-tasks">${p.tasks.map(x => `<div class="tk-chip${x.done ? ' done' : ''}"><span class="ci">${TASKS[x.k][0]}</span><span class="ct"><b>${TASKS[x.k][1]}</b><small>${detail(x.k, p)}</small></span><span class="st" role="img" aria-label="${x.done ? 'منجزة' : 'لم تُنجز'}"></span></div>`).join('')}</div>
+      ${full ? '<div class="today-done">🏆 أتممت ورد اليوم كاملًا — تقبّل الله منك</div>' : ''}
+      <div class="today-foot">
+        <div class="khatma"><div class="row"><span>الختمة: ${toAr(memo)} من ٦٠٤ وجهًا</span><span>${toAr(kh)}٪</span></div><div class="bar gold"><i style="width:${kh}%"></i></div></div>
+        <div class="acts"><a class="btn gold" href="#/plan/today">${full ? '✔️ عرض ورد اليوم' : doneN ? '✔️ أكمل ورد اليوم' : '📖 ابدأ ورد اليوم'}</a><a class="btn outline" href="#/takrar">🔁 التكرار</a></div>
+      </div>`;
+    $('h-stats').innerHTML =
+      `<a class="stat" href="#/plan/today"><div class="ic">📖</div><div class="num">${toAr(memo)}</div><div class="lbl">وجهًا في الخطة حتى اليوم</div></a>`
+      + `<a class="stat red" href="#/plan/log"><div class="ic">🏵️</div><div class="num">${fmtA(e.roundNum)}</div><div class="lbl">الجولة الحالية</div></a>`
+      + `<a class="stat gold" href="#/plan/progress"><div class="ic">🏆</div><div class="num">${toAr(p.done)}</div><div class="lbl">مهمة منجزة</div></a>`
+      + `<a class="stat amb" href="#/takrar"><div class="ic">🔁</div><div class="num">${toAr(t.done)} <small>/ ${toAr(t.total)}</small></div><div class="lbl">أوجه أتممت تكرارها</div></a>`;
+    $('h-phases').innerHTML = PHASES.map(ph => {
+      const st = p.day > ph.to ? 'past' : p.day >= ph.from ? 'now' : '';
+      const w = st === 'past' ? 100 : st === 'now' ? Math.round((p.day - ph.from + 1) / (ph.to - ph.from + 1) * 100) : 0;
+      return `<div class="phase ${st}"><div class="ph-d">الأيام ${range(ph.from, ph.to)}</div><h3>${ph.title}</h3><p>${ph.desc}</p><div class="ph-bar"><i style="width:${w}%"></i></div></div>`;
+    }).join('');
+  }
+  return { render };
+})();
 
 /* =====================================================================
    التوجيه بين الصفحات
    ===================================================================== */
 const Router = (() => {
-  const VIEWS = ['home', 'plan', 'takrar', 'mind', 'sources'];
+  const VIEWS = ['home', 'plan', 'takrar', 'sources'];
   let cur = null;
   function go() {
     let [view, sub] = location.hash.replace(/^#\/?/, '').split('/');
+    /* صفحة النية أصبحت ملفًّا مستقلًّا؛ نحوّل الروابط القديمة إليها */
+    if (view === 'mind') { location.replace('niyyah.html'); return; }
     if (!VIEWS.includes(view)) view = 'home';
     if (cur === 'takrar' && view !== 'takrar') Takrar.onLeave();
     const changed = view !== cur;
@@ -1833,7 +1844,6 @@ const Router = (() => {
 
 Plan.init();
 Takrar.init();
-Mind.init();
 Sources.init();
 Router.init();
 </script>
