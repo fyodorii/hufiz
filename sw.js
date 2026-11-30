@@ -6,14 +6,17 @@
    - كل ما يحتاجه التطبيق يُخزَّن عند التثبيت، فيعمل كاملًا دون إنترنت.
    عند تغيير ملفات الموقع ارفع رقم VERSION ليُستبدل التخزين القديم.
    ===================================================================== */
-const VERSION = 'hufiz-v10';
+const VERSION = 'hufiz-v11';
 const SHELL = [
   './',
   'index.html',
   'niyyah.html',
+  'app.css',
   'shell.css',
-  'theme.css',
+  'core.js',
   'shell.js',
+  'app.js',
+  'niyyah.js',
   'gsync.js',
   'fonts.css',
   'manifest.webmanifest',

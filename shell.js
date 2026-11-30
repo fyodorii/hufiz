@@ -175,7 +175,7 @@ const Shell = (() => {
   }
   function resetFs() { ls.del(K_FS); root.style.fontSize = ''; syncSize(); }
 
-  /* حجم العناوين (--hs) والعناوين الفرعية (--ss): تقرؤهما theme.css */
+  /* حجم العناوين (--hs) والعناوين الفرعية (--ss): تقرؤهما app.css وshell.css */
   const scaleOf = k => { const v = parseInt(ls.get(k), 10); return v >= SC_MIN && v <= SC_MAX ? v : 100; };
   const applyScale = (k, v) => root.style.setProperty(k === K_HS ? '--hs' : '--ss', String(v / 100));
   function setScale(k, v) {
