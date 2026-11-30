@@ -33,7 +33,7 @@
   --f-ui:'Tajawal','Segoe UI',Tahoma,sans-serif;--f-ar:'Amiri',serif;--f-q:'Amiri Quran','Amiri',serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:18px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{font-size:20px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--f-ui);background:var(--bg);color:var(--ink);line-height:1.8;min-height:100vh;min-width:320px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%233f7a6a' stroke-opacity='.08'%3E%3Cpath d='M48 12l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3C/g%3E%3C/svg%3E")}
@@ -482,7 +482,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 .lb-stage img{min-width:0;max-width:min(calc(100% - 120px),1000px);max-height:calc(100vh - 92px);object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 @media(max-width:640px){.lb-stage img{max-width:100%;max-height:calc(100vh - 150px)}.lb-stage .lb-btn{position:absolute;bottom:20px}.lb-stage .lb-prev{right:20px}.lb-stage .lb-next{left:20px}}
 
-@media(max-width:640px){html{font-size:16px}.card{padding:18px}.stats-grid{grid-template-columns:1fr 1fr;gap:10px}.stat .num{font-size:1.5rem}}
+@media(max-width:640px){html{font-size:18px}.card{padding:18px}.stats-grid{grid-template-columns:1fr 1fr;gap:10px}.stat .num{font-size:1.5rem}}
 @media print{
   .appbar,.subtabs,.savebar-card,.stats-grid,.progress-card,.no-print,footer.site{display:none!important}
   body{background:#fff}body::before{display:none}
@@ -1759,7 +1759,7 @@ Router.init();
 
 /* العمل دون اتصال: يُفعَّل على الموقع المنشور (https) وعلى الخادم المحلي فقط */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
 }
 </script>
 <script src="gsync.js"></script>
