@@ -105,3 +105,29 @@
 body.lock{overflow:hidden}
 @media (display-mode: standalone){#printBtn{display:none!important}}
 @media print{.appbar,.drawer,.scrim{display:none!important}}
+
+/* نوافذ التأكيد والتنبيه تظهر فوق اللوحات الجانبية */
+body .modal{z-index:450}
+body .toast{z-index:460}
+
+/* ---------- النسخ الاحتياطي في Google ---------- */
+.gs-acc{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px;border-radius:14px;background:var(--card-2);border:1px solid var(--border)}
+.gs-dot{width:10px;height:10px;flex:none;border-radius:50%;background:#cbd5d0;box-shadow:0 0 0 3px #eef2f0}
+.gs.live .gs-dot{background:var(--emerald);box-shadow:0 0 0 3px var(--mint-b)}
+.gs-who{min-width:0;line-height:1.4}
+.gs-who b{display:block;font-size:.92rem;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-who small{display:block;color:var(--muted);font-size:.78rem;font-weight:700}
+.gs-btns{display:flex;flex-wrap:wrap;gap:8px}
+.gs-btns button{flex:1 1 130px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:800;color:var(--emerald-dark);cursor:pointer}
+.gs-btns button .ico{width:19px;height:19px}
+.gs-btns button:hover:not(:disabled){border-color:var(--emerald)}
+.gs-btns .gs-main{flex-basis:100%;background:var(--emerald);border-color:var(--emerald);color:#fff}
+.gs-btns .gs-main:hover:not(:disabled){background:var(--emerald-dark)}
+.gs-btns button:disabled{opacity:.55;cursor:not-allowed}
+.gs-auto{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;font-size:.92rem;cursor:pointer}
+.gs-auto input{width:20px;height:20px;accent-color:var(--emerald)}
+.gs-link{margin-top:8px;border:0;background:none;color:var(--danger);font-weight:700;font-size:.85rem;cursor:pointer;padding:4px 0}
+.gs-off{margin:10px 0 0}
+#settingsBtn{position:relative}
+#settingsBtn.gs-dirty::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff}
+.gs [hidden]{display:none!important}

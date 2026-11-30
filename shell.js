@@ -262,6 +262,7 @@ const Shell = (() => {
     if (!open) return;
     if (e.key === 'Escape') { e.preventDefault(); hide(); return; }
     if (e.key === 'Tab') { /* إبقاء التركيز داخل اللوحة المفتوحة */
+      if (document.querySelector('.modal.open')) return; /* نافذة تأكيد مفتوحة فوق اللوحة */
       const f = [...open.querySelectorAll('a[href],button:not([disabled]),input')].filter(el => el.offsetParent !== null);
       if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
