@@ -1,26 +1,27 @@
 /* =====================================================================
-   النسخ الاحتياطي في Google Drive (مثل تطبيقات الأذكار)
-   - يحفظ بيانات التطبيق كلها (خطة الحفظ، التكرار، الإعدادات) في ملف واحد
-     داخل مجلد التطبيق المخفي في Google Drive للمستخدم (appDataFolder):
-     لا يراه في ملفاته، ولا يصل التطبيق إلى غيره من ملفات Drive.
-   - الحفظ التلقائي: ما دام الحساب متصلًا في هذه الجلسة، تُرفع التغييرات
-     بعد ثوانٍ من حدوثها وعند مغادرة التطبيق.
-   - الاستعادة: تنزيل النسخة وكتابتها فوق بيانات هذا الجهاز ثم إعادة التحميل.
-   لا خادم لنا: الاتصال من المتصفح إلى Google مباشرة.
-
-   المعرّف هو نفسه معرّف تطبيق الأذكار (fyodorii/athkar ← js/config.js)، ومصدره
-   https://fyodorii.github.io مأذون له فيه. الدخول بنافذة Google المنبثقة يكفيه إذن
-   المصدر هذا، فلا يحتاج أي إعداد جديد في Google Cloud. ملف النسخة اسمه مختلف عن ملف
-   الأذكار، فلا يختلطان في مجلد التطبيق.
+   النسخ الاحتياطي في Google Drive — بالطريقة نفسها التي في تطبيق الأذكار
+   (fyodorii/athkar ← js/google.js):
+   - الدخول بالانتقال إلى صفحة Google ثم الرجوع (يعمل في تطبيق الشاشة الرئيسية
+     على الآيفون حيث لا تعمل النوافذ المنبثقة). عنوان الرجوع المسجّل في Google:
+     https://fyodorii.github.io/hufiz/
+   - الدخول الدائم: خادم تطبيق الأذكار (PUSH_URL) يحفظ «رمز التجديد» ويعطي التطبيق
+     إذنًا جديدًا كلما انتهت الساعة، فيبقى الحفظ التلقائي دائمًا. الجهاز يحفظ مفتاحًا
+     عشوائيًّا فقط (gkey). إن لم يكن الخادم جاهزًا يكون الدخول لساعة ثم يُطلب من جديد.
+   - البيانات في ملف واحد داخل مجلد التطبيق المخفي في Drive (appDataFolder)،
+     واسمه مختلف عن ملف الأذكار فلا يختلطان.
+   التقاط الرجوع من Google يتم في shell.js قبل أن يقرأ التطبيق العنوان.
    ===================================================================== */
 const GOOGLE_CLIENT_ID = '1076457962437-sut610crfbqicgjbegt7pvkjbl3ma1ss.apps.googleusercontent.com';
+const PUSH_URL = 'https://mawaqit-reminders.mawaqit-athkar.workers.dev';
 
 const GSync = (() => {
   'use strict';
-  const SCOPE = 'https://www.googleapis.com/auth/drive.appdata email';
+  const SCOPE = 'openid email profile https://www.googleapis.com/auth/drive.appdata';
+  const API = 'https://www.googleapis.com';
   const FILE = 'hufiz-backup.json';
   const PREFIXES = ['wajhan', 'takrar', 'hufiz-'];
-  const META = 'hufiz-gsync';          /* بيانات المزامنة نفسها لا تُنسخ */
+  const META = 'hufiz-gsync';                 /* كل ما يبدأ بهذا لا يُنسخ */
+  const STATE = 'hufiz-gsync-state', RETURN = 'hufiz-gsync-return';
   const AUTO_DELAY = 4000;
 
   const ls = {
@@ -29,14 +30,16 @@ const GSync = (() => {
     del(k) { try { localStorage.removeItem(k); } catch (e) {} },
     keys() { try { return Object.keys(localStorage); } catch (e) { return []; } }
   };
-  const meta = (() => { try { return JSON.parse(ls.get(META)) || {}; } catch (e) { return {}; } })();
-  const saveMeta = () => ls.set(META, JSON.stringify(meta));
+  const readJson = k => { try { return JSON.parse(ls.get(k)) || null; } catch (e) { return null; } };
+  /* { email, token, expires, gkey, fileId, lastSave, auto, dirty } */
+  const meta = readJson(META) || {};
+  const keep = patch => { Object.assign(meta, patch); ls.set(META, JSON.stringify(meta)); };
+  const hasToken = () => !!meta.token && meta.expires > Date.now() + 60000;
 
-  let token = null, tokenExp = 0, tokenClient = null, pending = null, fileId = meta.fileId || null;
   let busy = false, timer = null, lastSnap = null;
 
   /* ---------- البيانات ---------- */
-  const backupKeys = () => ls.keys().filter(k => k !== META && PREFIXES.some(p => k.startsWith(p)));
+  const backupKeys = () => ls.keys().filter(k => !k.startsWith(META) && PREFIXES.some(p => k.startsWith(p)));
   function snapshot() {
     const data = {};
     backupKeys().sort().forEach(k => { data[k] = ls.get(k); });
@@ -61,13 +64,12 @@ const GSync = (() => {
     <p class="hint">احفظ خطة الحفظ والتكرار والإعدادات في حسابك على Google Drive، واسترجعها على أي جهاز.</p>
     <div class="gs-acc" id="gsAcc" hidden><span class="gs-dot"></span><span class="gs-who"><b id="gsEmail"></b><small id="gsStatus"></small></span></div>
     <div class="gs-btns">
-      <button type="button" class="gs-main" id="gsConnect">${cloudSvg} ربط حساب Google</button>
+      <button type="button" class="gs-main" id="gsConnect">${cloudSvg} الدخول بحساب Google</button>
       <button type="button" id="gsSave" hidden>${cloudSvg} حفظ الآن</button>
       <button type="button" id="gsRestore" hidden>${icon('reset')} استعادة</button>
     </div>
     <label class="gs-auto" id="gsAutoRow" hidden><input type="checkbox" id="gsAuto"> حفظ تلقائي عند كل تغيير</label>
-    <button type="button" class="gs-link" id="gsOut" hidden>إلغاء الربط</button>
-    <p class="hint gs-off" id="gsOff" hidden>هذه الميزة غير مفعّلة بعد في هذه النسخة من الموقع.</p>`;
+    <button type="button" class="gs-link" id="gsOut" hidden>تسجيل الخروج</button>`;
   const anchor = document.querySelector('#settingsPanel .set-actions');
   anchor.after(sec);
   const $ = id => document.getElementById(id);
@@ -81,14 +83,14 @@ const GSync = (() => {
   }
   function render(status) {
     const linked = !!meta.email;
-    const live = !!token && Date.now() < tokenExp;
-    $('gsOff').hidden = !!GOOGLE_CLIENT_ID;
+    const live = hasToken() || !!meta.gkey;
     $('gsConnect').hidden = linked && live;
-    $('gsConnect').innerHTML = cloudSvg + (linked ? ' متابعة المزامنة' : ' ربط حساب Google');
-    $('gsConnect').disabled = !GOOGLE_CLIENT_ID || busy;
+    $('gsConnect').innerHTML = cloudSvg + (linked ? ' متابعة المزامنة' : ' الدخول بحساب Google');
+    $('gsConnect').disabled = busy;
     $('gsAcc').hidden = !linked;
     $('gsEmail').textContent = meta.email || '';
-    $('gsStatus').textContent = fmt(status || (busy ? 'جارٍ الاتصال…' : timeAgo(meta.lastSave) + (live ? '' : ' · غير متصل الآن')));
+    $('gsStatus').textContent = fmt(status || (busy ? 'جارٍ الاتصال…'
+      : timeAgo(meta.lastSave) + (meta.gkey ? '' : live ? '' : ' · سجّل الدخول للمتابعة')));
     sec.classList.toggle('live', live);
     ['gsSave', 'gsRestore'].forEach(id => { $(id).hidden = !linked; $(id).disabled = busy; });
     $('gsAutoRow').hidden = !linked; $('gsAuto').checked = meta.auto !== false;
@@ -97,113 +99,147 @@ const GSync = (() => {
     if (btn) btn.classList.toggle('gs-dirty', linked && meta.auto !== false && !!meta.dirty);
   }
 
-  /* ---------- الاتصال بـ Google ---------- */
-  let gisLoading = null;
-  function loadGis() {
-    if (window.google?.accounts?.oauth2) return Promise.resolve();
-    if (gisLoading) return gisLoading;
-    gisLoading = new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
-      s.onload = res; s.onerror = () => { gisLoading = null; rej(new Error('offline')); };
-      document.head.appendChild(s);
-    });
-    return gisLoading;
+  /* ---------- الخادم الذي يُبقي الدخول (خادم تطبيق الأذكار) ---------- */
+  let serverReady = null;
+  async function lastingReady() {
+    if (serverReady !== null) return serverReady;
+    try { serverReady = !!(PUSH_URL && (await (await fetch(`${PUSH_URL}/google/ready`)).json()).ready); }
+    catch (e) { serverReady = false; }
+    return serverReady;
   }
-  /* يُستدعى من ضغطة المستخدم (المتصفح يمنع النوافذ المنبثقة بغير ذلك) */
-  async function getToken(interactive) {
-    if (token && Date.now() < tokenExp - 60000) return token;
-    if (!GOOGLE_CLIENT_ID) throw new Error('noclient');
-    await loadGis();
-    if (!tokenClient) {
-      tokenClient = google.accounts.oauth2.initTokenClient({
-        client_id: GOOGLE_CLIENT_ID, scope: SCOPE,
-        callback: r => {
-          const p = pending; pending = null;
-          if (r.error || !r.access_token) return p?.rej(new Error(r.error || 'denied'));
-          token = r.access_token; tokenExp = Date.now() + (r.expires_in || 3600) * 1000;
-          p?.res(token);
-        },
-        error_callback: e => { const p = pending; pending = null; p?.rej(new Error(e.type || 'popup')); }
-      });
+  async function server(path, body) {
+    const res = await fetch(`${PUSH_URL}/google/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || 'server'), { status: res.status });
+    return data;
+  }
+  /* إذن صالح: المحفوظ، أو جديد من الخادم. false = يلزم الدخول من جديد */
+  async function ensureToken() {
+    if (hasToken()) return true;
+    if (!meta.gkey) return false;
+    try {
+      const t = await server('refresh', { key: meta.gkey });
+      keep({ token: t.access_token, expires: Date.now() + t.expires_in * 1000 });
+      return true;
+    } catch (e) {
+      if (e.status === 401) keep({ gkey: '' });   /* سُحب الإذن */
+      return false;
     }
-    return new Promise((res, rej) => {
-      pending = { res, rej };
-      tokenClient.requestAccessToken({ prompt: interactive && !meta.email ? 'consent' : '', login_hint: meta.email || undefined });
+  }
+
+  /* ---------- الدخول: الانتقال إلى Google ثم الرجوع ---------- */
+  /* عنوان الرجوع ثابت: مجلد الموقع (https://fyodorii.github.io/hufiz/) */
+  const redirectUri = () => location.origin + location.pathname.replace(/[^/]*$/, '');
+  async function signIn(after) {
+    const lasting = await lastingReady();
+    const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    const file = location.pathname.split('/').pop();
+    ls.set(STATE, JSON.stringify({ nonce, file: file === 'niyyah.html' ? file : '', hash: location.hash, after, first: !meta.email }));
+    const q = new URLSearchParams({
+      client_id: GOOGLE_CLIENT_ID, redirect_uri: redirectUri(),
+      response_type: lasting ? 'code' : 'token', scope: SCOPE,
+      include_granted_scopes: 'true', state: nonce,
+      ...(lasting ? { access_type: 'offline', prompt: 'consent select_account' } : { prompt: 'select_account' }),
+      ...(meta.email ? { login_hint: meta.email } : {})
     });
+    location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q);
   }
-  async function api(url, opts = {}) {
-    const r = await fetch(url, { ...opts, headers: { Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
-    if (r.status === 401) { token = null; throw new Error('expired'); }
-    if (!r.ok) throw new Error('http ' + r.status);
-    return r;
+  /* بعد الرجوع: shell.js وضع جواب Google في RETURN ونظّف العنوان */
+  async function finishSignIn() {
+    const r = readJson(RETURN); if (!r) return;
+    ls.del(RETURN);
+    const st = readJson(STATE) || {}; ls.del(STATE);
+    if (!r.state || r.state !== st.nonce) { alertBox('تعذّر التحقق من الدخول، حاول مرة أخرى.', 'Google'); return; }
+    if (r.error) { if (r.error !== 'access_denied') alertBox('تعذّر الدخول بحساب Google.', 'Google'); else toast('لم يُسمح بالدخول'); return; }
+    busy = true; render();
+    try {
+      if (r.code) {
+        const t = await server('exchange', { code: r.code, redirect_uri: redirectUri() });
+        keep({ token: t.access_token, expires: Date.now() + t.expires_in * 1000, gkey: t.key || meta.gkey || '' });
+      } else if (r.access_token) {
+        keep({ token: r.access_token, expires: Date.now() + Number(r.expires_in || 3600) * 1000 });
+      }
+      if (!hasToken()) throw new Error('token');
+      if (!meta.email || st.first) {
+        const me = await (await call('/oauth2/v3/userinfo')).json();
+        keep({ email: me.email || 'حساب Google', auto: meta.auto ?? true });
+      }
+    } catch (e) { busy = false; render(); alertBox(errMsg(e), 'Google'); return; }
+    busy = false; render();
+    Shell.open();
+    if (st.after === 'save') return act(() => saveNow(false));
+    if (st.after === 'restore') return act(restoreAsk);
+    return act(() => afterConnect(st.first));
   }
-  async function findFile() {
-    if (fileId) return fileId;
+
+  async function call(path, opts = {}) {
+    const res = await fetch(API + path, { ...opts, headers: { Authorization: 'Bearer ' + meta.token, ...(opts.headers || {}) } });
+    if (res.status === 401) { keep({ token: '', expires: 0 }); throw new Error('expired'); }
+    if (!res.ok) throw new Error('http');
+    return res;
+  }
+  async function remoteFile() {
     const q = encodeURIComponent(`name='${FILE}' and trashed=false`);
-    const r = await api(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)&orderBy=modifiedTime desc`);
-    const f = (await r.json()).files?.[0];
-    fileId = f ? f.id : null; meta.fileId = fileId; saveMeta();
-    return fileId;
+    const { files = [] } = await (await call(`/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)&orderBy=modifiedTime desc`)).json();
+    keep({ fileId: files[0] ? files[0].id : '' });
+    return files[0] || null;
   }
   async function upload(body) {
-    const id = await findFile();
+    const id = meta.fileId || (await remoteFile())?.id;
     if (id) {
-      await api(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
-      return;
+      try {
+        await call(`/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
+        return;
+      } catch (e) { if (e.message === 'expired') throw e; keep({ fileId: '' }); }   /* حُذف الملف: نصنعه من جديد */
     }
-    const boundary = 'hufiz' + Math.random().toString(36).slice(2);
-    const metaPart = JSON.stringify({ name: FILE, parents: ['appDataFolder'], mimeType: 'application/json' });
-    const multi = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metaPart}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${boundary}--`;
-    const r = await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + boundary }, body: multi });
-    fileId = (await r.json()).id; meta.fileId = fileId; saveMeta();
+    const b = 'hufiz' + Date.now().toString(36);
+    const metaPart = JSON.stringify({ name: FILE, parents: ['appDataFolder'] });
+    const parts = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metaPart}\r\n--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${body}\r\n--${b}--`;
+    const made = await (await call('/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body: parts })).json();
+    keep({ fileId: made.id });
   }
   async function download() {
-    const id = await findFile();
-    if (!id) return null;
-    const r = await api(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);
-    return r.json();
+    const f = await remoteFile();
+    if (!f) return null;
+    return (await call(`/drive/v3/files/${f.id}?alt=media`)).json();
   }
 
   /* ---------- العمليات ---------- */
   const errMsg = e => ({
-    offline: 'لا يوجد اتصال بالإنترنت. البيانات محفوظة على جهازك، وتُرفع عند الاتصال.',
-    noclient: 'الميزة غير مفعّلة بعد في هذه النسخة من الموقع.',
-    popup_closed: 'أُغلقت نافذة Google قبل إتمام الربط.',
-    popup_failed_to_open: 'منع المتصفح نافذة Google. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.',
-    access_denied: 'لم تُمنح الصلاحية. يحتاج التطبيق إذن الوصول إلى مجلده في Google Drive فقط.'
-  }[e.message] || (navigator.onLine === false ? 'لا يوجد اتصال بالإنترنت.' : 'تعذّر الاتصال بـ Google. حاول مرة أخرى.'));
+    expired: 'انتهت جلسة Google، سجّل الدخول مرة أخرى.',
+    server: 'تعذّر إكمال الدخول. حاول مرة أخرى.'
+  }[e.message] || (navigator.onLine === false ? 'لا يوجد اتصال بالإنترنت. البيانات محفوظة على جهازك، وتُرفع عند الاتصال.' : 'تعذّر الاتصال بـ Google. حاول مرة أخرى.'));
 
-  async function run(fn, interactive = true) {
+  /* ينفّذ عملية تحتاج إذنًا؛ بلا إذن ينتقل إلى الدخول ثم يكملها بعد الرجوع */
+  async function needToken(after, fn) {
     if (busy) return;
+    if (navigator.onLine === false) { alertBox(errMsg({}), 'Google Drive'); return; }
     busy = true; render();
-    try { await getToken(interactive); await fn(); }
-    catch (e) { if (interactive) alertBox(errMsg(e), 'Google Drive'); }
-    finally { busy = false; render(); }
+    const ok = await ensureToken();
+    busy = false; render();
+    if (!ok) { signIn(after); return; }
+    return act(fn);
   }
-  async function ensureEmail() {
-    if (meta.email) return;
-    try {
-      const r = await api('https://www.googleapis.com/oauth2/v3/userinfo');
-      meta.email = (await r.json()).email || 'حساب Google';
-    } catch (e) { meta.email = 'حساب Google'; }
-    saveMeta();
+  async function act(fn) {
+    busy = true; render();
+    try { await fn(); }
+    catch (e) { alertBox(errMsg(e), 'Google Drive'); }
+    finally { busy = false; render(); }
   }
   async function saveNow(silent) {
     const body = JSON.stringify({ app: 'hufiz', version: 1, savedAt: new Date().toISOString(), data: snapshot() });
     await upload(body);
-    lastSnap = snapStr(); meta.lastSave = new Date().toISOString(); meta.dirty = false; saveMeta();
+    lastSnap = snapStr(); keep({ lastSave: new Date().toISOString(), dirty: false });
     if (!silent) toast('حُفظت نسختك في Google Drive');
   }
   function applyBackup(b, fromFile = false) {
     const data = b && b.data;
     if (!data || typeof data !== 'object') throw new Error('bad');
     backupKeys().forEach(k => ls.del(k));
-    Object.entries(data).forEach(([k, v]) => { if (PREFIXES.some(p => k.startsWith(p)) && typeof v === 'string') ls.set(k, v); });
+    Object.entries(data).forEach(([k, v]) => { if (!k.startsWith(META) && PREFIXES.some(p => k.startsWith(p)) && typeof v === 'string') ls.set(k, v); });
     /* من ملف: تختلف البيانات عن نسخة Google، فتُرفع عند الاتصال التالي */
-    if (fromFile) { if (meta.email) meta.dirty = true; }
-    else { meta.lastSave = b.savedAt || meta.lastSave; meta.dirty = false; }
-    saveMeta();
+    if (fromFile) { if (meta.email) keep({ dirty: true }); }
+    else keep({ lastSave: b.savedAt || meta.lastSave, dirty: false });
     location.reload();
   }
   function askRestore(b) {
@@ -214,24 +250,24 @@ const GSync = (() => {
       onConfirm: () => { try { applyBackup(b); } catch (e) { alertBox('النسخة المحفوظة غير صالحة.', 'Google Drive'); } }
     });
   }
-
-  async function connect() {
-    const first = !meta.email;
-    await run(async () => {
-      await ensureEmail();
-      const b = await download();
-      if (b && first && !hasLocalData()) { askRestore(b); return; }      /* جهاز جديد: نعرض الاستعادة */
-      if (b && first) {
-        confirmBox({
-          title: 'توجد نسخة سابقة', okLabel: 'استعادة النسخة',
-          message: 'في حسابك نسخة محفوظة من قبل، وعلى هذا الجهاز بيانات أيضًا. استعد النسخة المحفوظة، أو اختر «إلغاء» ثم «حفظ الآن» لتحلّ بيانات هذا الجهاز محلها.',
-          onConfirm: () => { try { applyBackup(b); } catch (e) {} }
-        });
-        return;
-      }
-      if (!b || meta.dirty) await saveNow(true);
-      toast('تم ربط حسابك في Google');
-    });
+  async function restoreAsk() {
+    const b = await download();
+    if (!b) { alertBox('لا توجد نسخة محفوظة في حسابك بعد.', 'Google Drive'); return; }
+    askRestore(b);
+  }
+  async function afterConnect(first) {
+    const b = await download();
+    if (b && first && !hasLocalData()) { askRestore(b); return; }      /* جهاز جديد: نعرض الاستعادة */
+    if (b && first) {
+      confirmBox({
+        title: 'توجد نسخة سابقة', okLabel: 'استعادة النسخة',
+        message: 'في حسابك نسخة محفوظة من قبل، وعلى هذا الجهاز بيانات أيضًا. استعد النسخة المحفوظة، أو اختر «إلغاء» ثم «حفظ الآن» لتحلّ بيانات هذا الجهاز محلها.',
+        onConfirm: () => { try { applyBackup(b); } catch (e) {} }
+      });
+      return;
+    }
+    if (!b || meta.dirty) await saveNow(true);
+    toast(first ? 'تم الدخول بحسابك في Google' : 'تمت المزامنة');
   }
 
   /* ---------- الحفظ التلقائي ---------- */
@@ -241,14 +277,14 @@ const GSync = (() => {
     if (lastSnap === null) { lastSnap = s; return; }
     if (s === lastSnap) return;
     lastSnap = s;                       /* لا نعيد ضبط المؤقت إلا عند تغيير جديد */
-    meta.dirty = true; saveMeta(); render();
+    keep({ dirty: true }); render();
     clearTimeout(timer);
     timer = setTimeout(autoSave, AUTO_DELAY);
   }
   async function autoSave() {
-    if (!meta.dirty || busy || !token || Date.now() >= tokenExp - 60000 || navigator.onLine === false) return;
+    if (!meta.email || meta.auto === false || !meta.dirty || busy || navigator.onLine === false) return;
     busy = true;
-    try { await saveNow(true); } catch (e) { /* تبقى «dirty» وتُحاول لاحقًا */ }
+    try { if (await ensureToken()) await saveNow(true); } catch (e) { /* تبقى «dirty» وتُحاول لاحقًا */ }
     finally { busy = false; render(); }
   }
   /* لا يطلق localStorage حدثًا في الصفحة نفسها، فنقارن بلقطة دورية رخيصة */
@@ -258,21 +294,18 @@ const GSync = (() => {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { check(); autoSave(); } });
 
   /* ---------- الأزرار ---------- */
-  $('gsConnect').onclick = connect;
-  $('gsSave').onclick = () => run(() => saveNow(false));
-  $('gsRestore').onclick = () => run(async () => {
-    const b = await download();
-    if (!b) { alertBox('لا توجد نسخة محفوظة في حسابك بعد.', 'Google Drive'); return; }
-    askRestore(b);
-  });
-  $('gsAuto').onchange = e => { meta.auto = e.target.checked; saveMeta(); if (meta.auto) check(); render(); };
+  $('gsConnect').onclick = () => needToken('connect', () => afterConnect(!meta.email));
+  $('gsSave').onclick = () => needToken('save', () => saveNow(false));
+  $('gsRestore').onclick = () => needToken('restore', restoreAsk);
+  $('gsAuto').onchange = e => { keep({ auto: e.target.checked }); if (meta.auto) check(); render(); };
   $('gsOut').onclick = () => confirmBox({
-    title: 'إلغاء ربط Google', okLabel: 'إلغاء الربط', danger: true,
+    title: 'تسجيل الخروج من Google', okLabel: 'تسجيل الخروج', danger: true,
     message: 'سيتوقف الحفظ في Google على هذا الجهاز. تبقى بياناتك على الجهاز، وتبقى النسخة المحفوظة في حسابك.',
     onConfirm: () => {
-      if (token && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(token, () => {});
-      token = null; fileId = null; ls.del(META); Object.keys(meta).forEach(k => delete meta[k]);
-      render(); toast('أُلغي الربط');
+      if (meta.gkey) server('forget', { key: meta.gkey }).catch(() => {});
+      if (meta.token) fetch('https://oauth2.googleapis.com/revoke?token=' + encodeURIComponent(meta.token), { method: 'POST' }).catch(() => {});
+      Object.keys(meta).forEach(k => delete meta[k]); ls.del(META);
+      render(); toast('تم تسجيل الخروج');
     }
   });
 
@@ -352,10 +385,12 @@ const GSync = (() => {
   $('bkWipe').onclick = () => confirmBox({
     title: 'مسح البيانات', okLabel: 'مسح نهائيًّا', danger: true,
     message: 'سيُمسح من هذا الجهاز: خطة الحفظ وسجل الإنجاز وأوجه التكرار. الإعدادات والخطوط تبقى. هل أنت متأكد؟',
-    onConfirm: () => { DATA_KEYS.forEach(k => ls.del(k)); if (meta.email) { meta.dirty = true; saveMeta(); } location.reload(); }
+    onConfirm: () => { DATA_KEYS.forEach(k => ls.del(k)); if (meta.email) keep({ dirty: true }); location.reload(); }
   });
 
   lastSnap = snapStr();
   render();
-  return { saveNow: () => run(() => saveNow(false)), status: () => ({ ...meta, live: !!token && Date.now() < tokenExp }) };
+  finishSignIn();
+  if (meta.dirty) setTimeout(autoSave, 1500);   /* تغييرات لم تُرفع من جلسة سابقة */
+  return { saveNow: () => needToken('save', () => saveNow(false)), status: () => ({ email: meta.email, lastSave: meta.lastSave, lasting: !!meta.gkey, live: hasToken() }) };
 })();

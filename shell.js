@@ -7,6 +7,24 @@
    ===================================================================== */
 const Shell = (() => {
   'use strict';
+  /* الرجوع من صفحة دخول Google (gsync.js): يأتي ?code=… أو #access_token=… على عنوان
+     الموقع. نحفظ الجواب ونعيد العنوان إلى الصفحة التي بدأ منها الدخول قبل أن يقرأه التطبيق
+     مسارًا، ثم يكمل gsync.js الدخول. */
+  (() => {
+    try {
+      const q = new URLSearchParams(location.search), h = location.hash.slice(1);
+      const coded = q.has('code') || (q.has('error') && q.has('state'));
+      if (!coded && !/(^|&)(access_token|error)=/.test(h)) return;
+      const p = coded ? q : new URLSearchParams(h), r = {};
+      ['code', 'access_token', 'expires_in', 'state', 'error'].forEach(k => { if (p.has(k)) r[k] = p.get(k); });
+      localStorage.setItem('hufiz-gsync-return', JSON.stringify(r));
+      const st = JSON.parse(localStorage.getItem('hufiz-gsync-state') || '{}');
+      const hash = /^#\/[\w/-]*$/.test(st.hash || '') ? st.hash : '#/home';
+      const dir = location.pathname.replace(/[^/]*$/, '');
+      if (st.file === 'niyyah.html' && !location.pathname.endsWith('niyyah.html')) { location.replace(dir + 'niyyah.html'); return; }
+      history.replaceState(null, '', location.pathname + (location.pathname.endsWith('niyyah.html') ? '' : hash));
+    } catch (e) { /* يكمل التطبيق عاديًّا */ }
+  })();
   const me = document.currentScript;
   const onNiyyah = me && me.dataset.page === 'mind';
   const base = onNiyyah ? 'index.html' : '';
