@@ -19,27 +19,20 @@
 يحفظ التطبيق بيانات المستخدم (الخطة، التكرار، الإعدادات) في ملف واحد داخل مجلد التطبيق
 المخفي في Google Drive الخاص بالمستخدم (`appDataFolder`). لا يرى التطبيق أي ملف آخر في Drive.
 
-لتفعيلها يلزم **معرّف عميل OAuth** من Google، مرة واحدة لصاحب الموقع:
+تستعمل نفس إعداد Google الذي في تطبيق الأذكار (`fyodorii/athkar`)، فلم يُنشأ شيء جديد:
 
-1. افتح [Google Cloud Console](https://console.cloud.google.com/) وأنشئ مشروعًا جديدًا.
-2. **APIs & Services ← Library**: فعّل **Google Drive API**.
-3. **APIs & Services ← OAuth consent screen** (أو *Google Auth Platform*):
-   - نوع المستخدم: **External**، واكتب اسم التطبيق وبريد الدعم.
-   - في **Data access / Scopes** أضف: `.../auth/drive.appdata` و`email`.
-   - انشره (**Publish app**) ليستطيع أي مستخدم الربط. صلاحية `drive.appdata` لا تحتاج مراجعة من Google.
-4. **Credentials ← Create credentials ← OAuth client ID**:
-   - النوع: **Web application**.
-   - **Authorized JavaScript origins**: عنوان موقعك دون مسار، مثل `https://fyodorii.github.io`
-     (وأضف `http://localhost:8000` إن كنت تجرّب محليًّا).
-5. انسخ المعرّف (ينتهي بـ `.apps.googleusercontent.com`) وضعه في أول `gsync.js`:
+- **معرّف العميل** هو نفسه في `GOOGLE_CLIENT_ID` أول `gsync.js` (منسوخ من `js/config.js` في الأذكار).
+- **الدخول بنافذة Google المنبثقة** يكفيه أن يكون `https://fyodorii.github.io` في «Authorized JavaScript
+  origins»، وهو موجود من أجل الأذكار.
+- النسخة تُحفظ في الملف `hufiz-backup.json`، وملف الأذكار اسمه مختلف، فلا يختلطان.
+- اسم التطبيق الذي يظهر في نافذة Google هو اسم شاشة الموافقة في المشروع نفسه.
 
-   ```js
-   const GOOGLE_CLIENT_ID = '1234567890-xxxx.apps.googleusercontent.com';
-   ```
+**حدود مقارنةً بتطبيق الأذكار** (تحتاج تعديلًا في Google Cloud، فلم تُفعَّل):
 
-6. ارفع رقم `VERSION` في `sw.js` ثم انشر الموقع.
-
-المعرّف ليس سرًّا؛ وضعه في الكود آمن. وما دام فارغًا يظهر قسم Google في الإعدادات معطّلًا.
+- الأذكار يدخل بالانتقال إلى صفحة Google ثم الرجوع، ويُبقي الحفظ التلقائي دائمًا عبر خادم التذكيرات.
+  هذا يتطلب إضافة `https://fyodorii.github.io/hufiz/` إلى «Authorized redirect URIs» في المشروع.
+  دونه يدوم الاتصال نحو ساعة، ثم يضغط المستخدم «متابعة المزامنة».
+- النافذة المنبثقة قد لا تعمل في تطبيق الشاشة الرئيسية على الآيفون؛ هناك يُفتح الموقع في Safari للربط.
 
 ### كيف يعمل للمستخدم
 
