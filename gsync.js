@@ -55,7 +55,7 @@ const GSync = (() => {
   const confirmBox = (o) => ui ? ui.confirm(o) : (window.confirm(o.message) && o.onConfirm());
   const fmt = s => (typeof Digits !== 'undefined' ? Digits.fmt(String(s)) : String(s));
   const icon = n => Shell.icon(n);
-  const cloudSvg = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6 1.4A3.4 3.4 0 0 0 7 18.5z"/></svg>';
+  const cloudSvg = Shell.icon('cloud');
 
   const sec = document.createElement('section');
   sec.className = 'set-sec gs';
@@ -314,9 +314,9 @@ const GSync = (() => {
      ملف واحد لكل بيانات التطبيق. الاسترجاع يقبل كذلك ملفات النسخ القديمة
      (wajhan-data.json من المنهاج، takrar-backup-….json من التكرار).
      ===================================================================== */
-  const fileSvg = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>';
-  const openSvg = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5"/><path d="M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>';
-  const trashSvg = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/></svg>';
+  const fileSvg = Shell.icon('fileDown');
+  const openSvg = Shell.icon('fileUp');
+  const trashSvg = Shell.icon('trash');
   const fsec = document.createElement('section');
   fsec.className = 'set-sec gs';
   fsec.innerHTML = `
