@@ -68,43 +68,35 @@ const Shell = (() => {
 
   /* ---------- الخطوط (على نمط تطبيقات الأذكار) ---------- */
   const TEXT_FONTS = [
-    { id: 'amiri',        name: 'أميري',        fam: "'Amiri'",             q: null, note: 'النسخ الكلاسيكي — الافتراضي' },
-    { id: 'amiri-quran',  name: 'أميري قرآن',   fam: "'Amiri Quran'",       q: null, note: 'بخط المصحف' },
-    { id: 'scheherazade', name: 'شهرزاد',       fam: "'Scheherazade New'",  q: 'Scheherazade+New:wght@400;700', note: 'نسخ واضح كبير الحروف' },
-    { id: 'naskh',        name: 'نسخ عصري',     fam: "'Noto Naskh Arabic'", q: 'Noto+Naskh+Arabic:wght@400;700', note: 'مريح للقراءة الطويلة' },
-    { id: 'markazi',      name: 'مركزي',        fam: "'Markazi Text'",      q: 'Markazi+Text:wght@400;700', note: 'نسخ أنيق متوازن' },
-    { id: 'lateef',       name: 'لطيف',         fam: "'Lateef'",            q: 'Lateef:wght@400;700', note: 'نسخ رقيق' },
-    { id: 'messiri',      name: 'المسيري',      fam: "'El Messiri'",        q: 'El+Messiri:wght@400;700', note: 'حديث مستدير' },
-    { id: 'reem',         name: 'ريم الكوفي',   fam: "'Reem Kufi'",         q: 'Reem+Kufi:wght@400;700', note: 'كوفي زخرفي' },
-    { id: 'ruqaa',        name: 'رقعة',         fam: "'Aref Ruqaa'",        q: 'Aref+Ruqaa:wght@400;700', note: 'بخط الرقعة' }
+    { id: 'amiri',        name: 'أميري',        fam: "'Amiri'", note: 'النسخ الكلاسيكي — الافتراضي' },
+    { id: 'amiri-quran',  name: 'أميري قرآن',   fam: "'Amiri Quran'", note: 'بخط المصحف' },
+    { id: 'scheherazade', name: 'شهرزاد',       fam: "'Scheherazade New'", note: 'نسخ واضح كبير الحروف' },
+    { id: 'naskh',        name: 'نسخ عصري',     fam: "'Noto Naskh Arabic'", note: 'مريح للقراءة الطويلة' },
+    { id: 'markazi',      name: 'مركزي',        fam: "'Markazi Text'", note: 'نسخ أنيق متوازن' },
+    { id: 'lateef',       name: 'لطيف',         fam: "'Lateef'", note: 'نسخ رقيق' },
+    { id: 'messiri',      name: 'المسيري',      fam: "'El Messiri'", note: 'حديث مستدير' },
+    { id: 'reem',         name: 'ريم الكوفي',   fam: "'Reem Kufi'", note: 'كوفي زخرفي' },
+    { id: 'ruqaa',        name: 'رقعة',         fam: "'Aref Ruqaa'", note: 'بخط الرقعة' }
   ];
   const UI_FONTS = [
-    { id: 'tajawal', name: 'تجوّل',          fam: "'Tajawal'",              q: null, note: 'الافتراضي' },
-    { id: 'cairo',   name: 'القاهرة',        fam: "'Cairo'",                q: 'Cairo:wght@400;500;700;800;900', note: 'عريض واضح' },
-    { id: 'almarai', name: 'المراعي',        fam: "'Almarai'",              q: 'Almarai:wght@400;700;800', note: 'بسيط هادئ' },
-    { id: 'plex',    name: 'بلكس',           fam: "'IBM Plex Sans Arabic'", q: 'IBM+Plex+Sans+Arabic:wght@400;500;700', note: 'عصري مضغوط' },
-    { id: 'notosans',name: 'نوتو',           fam: "'Noto Sans Arabic'",     q: 'Noto+Sans+Arabic:wght@400;500;700;800;900', note: 'متعدد الأوزان' }
+    { id: 'tajawal', name: 'تجوّل',          fam: "'Tajawal'", note: 'الافتراضي' },
+    { id: 'cairo',   name: 'القاهرة',        fam: "'Cairo'", note: 'عريض واضح' },
+    { id: 'almarai', name: 'المراعي',        fam: "'Almarai'", note: 'بسيط هادئ' },
+    { id: 'plex',    name: 'بلكس',           fam: "'IBM Plex Sans Arabic'", note: 'عصري مضغوط' },
+    { id: 'notosans',name: 'نوتو',           fam: "'Noto Sans Arabic'", note: 'متعدد الأوزان' }
   ];
   const SAMPLE = 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ';
   const UI_SAMPLE = 'خطة الحفظ — وِرد اليوم: وجهان';
   const K_TEXT = 'hufiz-font-text', K_UI = 'hufiz-font-ui', K_FS = 'wajhan-fs';
   const FS_MIN = 14, FS_MAX = 24;
 
-  const loaded = new Set();
-  function load(f) {
-    if (!f.q || loaded.has(f.id)) return;
-    loaded.add(f.id);
-    const l = document.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=' + f.q + '&display=swap';
-    document.head.appendChild(l);
-  }
+  /* كل الخطوط محلية في fonts/ ومعرّفة في fonts.css؛ المتصفح يحمّل الخط عند استعماله فقط،
+     وعامل الخدمة (sw.js) يخزّنها كلها عند التثبيت فتعمل دون إنترنت */
   const find = (list, id) => list.find(f => f.id === id) || list[0];
   let textFont = find(TEXT_FONTS, ls.get(K_TEXT));
   let uiFont = find(UI_FONTS, ls.get(K_UI));
 
   function applyFonts() {
-    load(textFont); load(uiFont);
     root.style.setProperty('--f-ar', textFont.fam + ",'Amiri',serif");
     root.style.setProperty('--f-q', textFont.id === 'amiri' ? "'Amiri Quran','Amiri',serif" : textFont.fam + ",'Amiri Quran','Amiri',serif");
     root.style.setProperty('--f-ui', uiFont.fam + ",'Tajawal','Segoe UI',Tahoma,sans-serif");
@@ -247,7 +239,7 @@ const Shell = (() => {
     panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
     scrim.classList.add('open'); document.body.classList.add('lock');
     if (panel === menu) menuBtn.setAttribute('aria-expanded', 'true');
-    if (panel === sets) { [...TEXT_FONTS, ...UI_FONTS].forEach(load); syncFonts(); syncSize(); syncDigits(); }
+    if (panel === sets) { syncFonts(); syncSize(); syncDigits(); }
     setTimeout(() => panel.querySelector('[data-close]')?.focus(), 60);
   }
   function hide(restore = true) {

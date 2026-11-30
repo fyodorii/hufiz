@@ -1,10 +1,11 @@
 /* =====================================================================
    العمل دون اتصال (Service Worker)
    - الصفحات: من الشبكة أولًا (فتصل التحديثات فورًا)، ومن الذاكرة عند انقطاع الاتصال.
-   - الصور والأيقونات والخطوط: من الذاكرة أولًا مع تحديثها في الخلفية.
+   - الصور والأيقونات والخطوط (محلية في fonts/): من الذاكرة أولًا مع تحديثها في الخلفية.
+   - كل ما يحتاجه التطبيق يُخزَّن عند التثبيت، فيعمل كاملًا دون إنترنت.
    عند تغيير ملفات الموقع ارفع رقم VERSION ليُستبدل التخزين القديم.
    ===================================================================== */
-const VERSION = 'hufiz-v3';
+const VERSION = 'hufiz-v4';
 const SHELL = [
   './',
   'index.html',
@@ -17,11 +18,28 @@ const SHELL = [
   'icons/favicon-32.png',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
-  'icons/icon-512.png'
+  'icons/icon-512.png',
+  'fonts.css'
+];
+/* صور المصادر: تُخزَّن كذلك كي تُفتح دون إنترنت */
+const IMAGES = [
+  '1.png',
+  ...['1', '2', '3', '4', '5', '6', '7', '8'].map(f => 'step/' + f + '.png'),
+  ...['1', '2-1', '2-2', '3', '4-1', '4-2', '5', '6', '7', '8-1', '8-2'].map(f => 'ifq/' + f + '.png')
 ];
 
+/* ملفات الخطوط تُقرأ من fonts.css نفسه، فلا حاجة لتحديث قائمة هنا عند إضافة خط */
+const fontFiles = cache => cache.match('fonts.css')
+  .then(res => res ? res.text() : '')
+  .then(css => [...new Set([...css.matchAll(/url\((fonts\/[^)]+)\)/g)].map(m => m[1]))]);
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(VERSION).then(async cache => {
+    await cache.addAll(SHELL);
+    await cache.addAll(await fontFiles(cache));
+    /* الصور كبيرة نسبيًّا؛ فشل إحداها لا يوقف التثبيت */
+    await Promise.all(IMAGES.map(u => cache.add(u).catch(() => {})));
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -32,13 +50,11 @@ self.addEventListener('activate', event => {
   );
 });
 
-const isFont = url => url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin && !isFont(url)) return;
+  if (url.origin !== location.origin) return;
 
   /* الصفحات: الشبكة أولًا */
   if (req.mode === 'navigate') {
