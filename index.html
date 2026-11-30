@@ -2,10 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#065f46">
 <meta name="description" content="منصة متكاملة لحفظ القرآن الكريم: منهاج الوجهين اليومي، برنامج التكرار، وبرمجة النية.">
 <title>حفظ القرآن الكريم</title>
+<!-- تطبيق على الشاشة الرئيسية (آيفون وأندرويد) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حفظ القرآن">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="حفظ القرآن">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -24,8 +34,8 @@
   --f-ui:'Tajawal','Segoe UI',Tahoma,sans-serif;--f-ar:'Amiri',serif;--f-q:'Amiri Quran','Amiri',serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:18px;scroll-behavior:smooth}
-body{font-family:var(--f-ui);background:var(--bg);color:var(--ink);line-height:1.8;min-height:100vh;min-width:320px;overflow-x:hidden}
+html{font-size:18px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--f-ui);background:var(--bg);color:var(--ink);line-height:1.8;min-height:100vh;min-width:320px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23047857' stroke-opacity='.08'%3E%3Cpath d='M48 12l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3C/g%3E%3C/svg%3E")}
 ::selection{background:var(--gold);color:#fff}
@@ -37,7 +47,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .ar{font-family:var(--f-ar)}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:16px;position:relative;z-index:1}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));position:relative;z-index:1}
 .muted,.small{color:var(--muted)}
 .small{font-size:.92rem}
 .center{text-align:center}
@@ -51,7 +61,7 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .appbar .wrap{display:flex;align-items:center;gap:18px;height:66px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;flex:none}
 .brand .emblem{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,var(--emerald-deep),var(--emerald) 60%,var(--teal));color:var(--gold2);font-family:var(--f-ar);font-size:1.45rem;box-shadow:0 6px 16px rgba(4,120,87,.3),inset 0 0 0 1.5px rgba(229,201,92,.55)}
-.brand .emblem span{display:inline-block;animation:spin 24s linear infinite}
+.brand .emblem img{display:block;width:100%;height:100%;border-radius:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 .brand .bt{display:flex;flex-direction:column;line-height:1.2}
 .brand .bt b{font-family:var(--f-ar);font-size:1.25rem;color:var(--emerald-dark)}
@@ -84,7 +94,8 @@ html.latn .flow li::before{content:counter(f)}
   .mainnav a.active{box-shadow:none;background:var(--mint)}
   .mainnav a.active::after{top:0;bottom:auto}
   .tools{margin-inline-start:auto}
-  body{padding-bottom:76px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 }
 
 /* ---------- الهيرو ---------- */
@@ -141,6 +152,10 @@ html.latn .flow li::before{content:counter(f)}
 .field label,.f-lb{display:block;font-weight:800;color:var(--emerald-dark);margin-bottom:6px;font-size:.95rem}
 .input,.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--border);background:#fff;border-radius:var(--r-sm);padding:10px 14px;min-height:48px;font-size:1rem}
 .field textarea{min-height:90px;resize:vertical}
+/* آيفون يكبّر الصفحة عند الكتابة في حقل خطه أصغر من 16px */
+.field input,.field select,.field textarea,.input{font-size:max(16px,1rem)}
+/* داخل التطبيق المثبّت: لا حاجة لزر الطباعة */
+@media (display-mode: standalone){#printBtn{display:none}}
 .input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(4,120,87,.12)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:620px){.form-grid{grid-template-columns:1fr}}
@@ -515,7 +530,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
      ===================================================================== -->
 <header class="appbar">
   <div class="wrap">
-    <a class="brand" href="#/home" aria-label="حفظ القرآن — الرئيسية"><span class="emblem"><span>۞</span></span><span class="bt"><b>حفظ القرآن</b><small>منهاج · تكرار · نيّة</small></span></a>
+    <a class="brand" href="#/home" aria-label="حفظ القرآن — الرئيسية"><span class="emblem"><img src="icons/favicon.svg" alt="" width="42" height="42"></span><span class="bt"><b>حفظ القرآن</b><small>منهاج · تكرار · نيّة</small></span></a>
     <nav class="mainnav" aria-label="التنقل الرئيسي">
       <a href="#/home" data-view="home" title="الرئيسية"><span class="ni">🏠</span><span class="nl">الرئيسية</span></a>
       <a href="#/plan" data-view="plan" data-s="المنهاج" title="منهاج الحفظ"><span class="ni">📖</span><span class="nl">منهاج الحفظ</span></a>
@@ -1914,6 +1929,11 @@ Plan.init();
 Takrar.init();
 Sources.init();
 Router.init();
+
+/* العمل دون اتصال: يُفعَّل على الموقع المنشور (https) وعلى الخادم المحلي فقط */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
