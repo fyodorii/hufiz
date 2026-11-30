@@ -69,7 +69,7 @@ const GSync = (() => {
     <button type="button" class="gs-link" id="gsOut" hidden>إلغاء الربط</button>
     <p class="hint gs-off" id="gsOff" hidden>هذه الميزة غير مفعّلة بعد في هذه النسخة من الموقع.</p>`;
   const anchor = document.querySelector('#settingsPanel .set-actions');
-  anchor.parentNode.insertBefore(sec, anchor);
+  anchor.after(sec);
   const $ = id => document.getElementById(id);
 
   function timeAgo(iso) {
@@ -195,12 +195,15 @@ const GSync = (() => {
     lastSnap = snapStr(); meta.lastSave = new Date().toISOString(); meta.dirty = false; saveMeta();
     if (!silent) toast('حُفظت نسختك في Google Drive');
   }
-  function applyBackup(b) {
+  function applyBackup(b, fromFile = false) {
     const data = b && b.data;
     if (!data || typeof data !== 'object') throw new Error('bad');
     backupKeys().forEach(k => ls.del(k));
     Object.entries(data).forEach(([k, v]) => { if (PREFIXES.some(p => k.startsWith(p)) && typeof v === 'string') ls.set(k, v); });
-    meta.lastSave = b.savedAt || meta.lastSave; meta.dirty = false; saveMeta();
+    /* من ملف: تختلف البيانات عن نسخة Google، فتُرفع عند الاتصال التالي */
+    if (fromFile) { if (meta.email) meta.dirty = true; }
+    else { meta.lastSave = b.savedAt || meta.lastSave; meta.dirty = false; }
+    saveMeta();
     location.reload();
   }
   function askRestore(b) {
@@ -271,6 +274,85 @@ const GSync = (() => {
       token = null; fileId = null; ls.del(META); Object.keys(meta).forEach(k => delete meta[k]);
       render(); toast('أُلغي الربط');
     }
+  });
+
+  /* =====================================================================
+     ملف النسخة الاحتياطية (بلا حساب) ومسح البيانات
+     ملف واحد لكل بيانات التطبيق. الاسترجاع يقبل كذلك ملفات النسخ القديمة
+     (wajhan-data.json من المنهاج، takrar-backup-….json من التكرار).
+     ===================================================================== */
+  const fileSvg = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>';
+  const openSvg = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5"/><path d="M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>';
+  const trashSvg = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/></svg>';
+  const fsec = document.createElement('section');
+  fsec.className = 'set-sec gs';
+  fsec.innerHTML = `
+    <h4>${fileSvg} ملف النسخة الاحتياطية</h4>
+    <p class="hint">بلا حساب: نزّل ملفًا فيه كل بياناتك واحفظه حيث شئت (الملفات، iCloud، واتساب…)، ثم استرجعه على أي جهاز.</p>
+    <div class="gs-btns">
+      <button type="button" id="bkDown">${fileSvg} تنزيل نسخة</button>
+      <button type="button" id="bkUp">${openSvg} استرجاع من ملف</button>
+    </div>
+    <input type="file" id="bkInput" accept="application/json,.json" hidden>`;
+  const dsec = document.createElement('section');
+  dsec.className = 'set-sec gs gs-danger';
+  dsec.innerHTML = `
+    <h4>${trashSvg} البدء من جديد</h4>
+    <p class="hint">يمسح خطة الحفظ وسجل الإنجاز وأوجه التكرار من هذا الجهاز. لا يمس نسختك في Google ولا ملفاتك.</p>
+    <button type="button" class="gs-wipe" id="bkWipe">${trashSvg} مسح بيانات الحفظ والتكرار</button>`;
+  sec.after(fsec, dsec);
+
+  const DATA_KEYS = ['wajhan-plan-data-v3', 'qdone', 'takrar_final_data_v1'];
+  async function downloadFile() {
+    const d = new Date(), stamp = d.toISOString().slice(0, 10);
+    const name = `hufiz-backup-${stamp}.json`;
+    const body = JSON.stringify({ app: 'hufiz', version: 1, savedAt: d.toISOString(), data: snapshot() }, null, 2);
+    const file = new File([body], name, { type: 'application/json' });
+    /* الجوال (ولا سيما الآيفون): لوحة المشاركة تتيح «حفظ في الملفات» */
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: 'نسخة احتياطية — حفظ القرآن' }); toast('جاهزة للحفظ'); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('نُزّلت النسخة الاحتياطية');
+  }
+  /* يحوّل أي ملف نسخة نعرفه إلى { data: {مفتاح: نص} } */
+  function readBackup(j) {
+    if (j && j.app === 'hufiz' && j.data && typeof j.data === 'object') return j;
+    if (j && typeof j === 'object' && !Array.isArray(j) && (j.checks !== undefined || j.currentDay !== undefined))
+      return { data: { ...snapshot(), 'wajhan-plan-data-v3': JSON.stringify(j) }, label: 'خطة الحفظ' };
+    const t = j && (j.data && Array.isArray(j.data.pages) ? j.data : Array.isArray(j.pages) ? j : null);
+    if (t) return { data: { ...snapshot(), 'takrar_final_data_v1': JSON.stringify(t) }, label: 'برنامج التكرار' };
+    return null;
+  }
+  $('bkDown').onclick = downloadFile;
+  $('bkUp').onclick = () => $('bkInput').click();
+  $('bkInput').onchange = e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { alertBox('الملف كبير جدًّا على أن يكون نسخة احتياطية.', 'استرجاع'); return; }
+    const r = new FileReader();
+    r.onload = () => {
+      let b = null;
+      try { b = readBackup(JSON.parse(String(r.result))); } catch (err) { b = null; }
+      if (!b) { alertBox('هذا الملف ليس نسخة احتياطية صالحة لهذا التطبيق.', 'استرجاع'); return; }
+      confirmBox({
+        title: 'استرجاع من ملف', okLabel: 'استرجاع', danger: true,
+        message: b.label ? `سيُستبدل «${b.label}» على هذا الجهاز بما في الملف. هل تريد المتابعة؟`
+                         : 'ستُستبدل بيانات هذا الجهاز كلها بما في الملف. هل تريد المتابعة؟',
+        onConfirm: () => { try { applyBackup(b, true); } catch (err) { alertBox('تعذّر الاسترجاع.', 'استرجاع'); } }
+      });
+    };
+    r.onerror = () => alertBox('تعذّرت قراءة الملف.', 'استرجاع');
+    r.readAsText(f, 'UTF-8');
+  };
+  $('bkWipe').onclick = () => confirmBox({
+    title: 'مسح البيانات', okLabel: 'مسح نهائيًّا', danger: true,
+    message: 'سيُمسح من هذا الجهاز: خطة الحفظ وسجل الإنجاز وأوجه التكرار. الإعدادات والخطوط تبقى. هل أنت متأكد؟',
+    onConfirm: () => { DATA_KEYS.forEach(k => ls.del(k)); if (meta.email) { meta.dirty = true; saveMeta(); } location.reload(); }
   });
 
   lastSnap = snapStr();

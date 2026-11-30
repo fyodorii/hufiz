@@ -131,3 +131,9 @@ body .toast{z-index:460}
 #settingsBtn{position:relative}
 #settingsBtn.gs-dirty::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff}
 .gs [hidden]{display:none!important}
+.gs-danger{border-color:#f5c2c2}
+.gs-danger h4,.gs-danger h4 .ico{color:var(--danger)}
+.gs-wipe{width:100%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid #f1a9a9;background:var(--danger-soft,#fef2f2);color:var(--danger);font-weight:800;cursor:pointer}
+.gs-wipe .ico{width:19px;height:19px}
+.gs-wipe:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+.set-actions{margin-bottom:14px}

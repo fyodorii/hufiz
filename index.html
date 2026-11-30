@@ -589,21 +589,11 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       <div class="progress-head"><span class="t">التقدّم الإجمالي في الخطة</span><span class="p" id="p-pct"></span></div>
       <div class="bar"><i id="p-bar"></i></div>
     </div>
-    <div class="card tight savebar-card">
-      <div class="savebar">
-        <button class="btn outline sm" id="p-btnFile">📁 ربط ملف للحفظ التلقائي</button>
-        <button class="btn outline sm" data-act="saveFile">💾 حفظ في الملف</button>
-        <button class="btn outline sm" data-act="load">📤 استرجاع من نسخة</button>
-        <span class="status" id="p-fileStatus">لم يتم ربط ملف — تُحفظ بياناتك محليًّا</span>
-      </div>
-    </div>
-
     <nav class="subtabs" id="p-tabs">
       <a href="#/plan/today" data-sub="today">📖 خطة اليوم</a>
       <a href="#/plan/steps" data-sub="steps">📜 الخطوات</a>
       <a href="#/plan/log" data-sub="log">🗓️ الخطة الكاملة</a>
       <a href="#/plan/progress" data-sub="progress">✅ سجل الإنجاز</a>
-      <a href="#/plan/settings" data-sub="settings">⚙️ الإعدادات</a>
     </nav>
 
     <!-- خطة اليوم -->
@@ -769,25 +759,6 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       </div>
     </div>
 
-    <!-- الإعدادات -->
-    <div class="panel" data-panel="settings">
-      <div class="card">
-        <h2 class="sec-title">الإعدادات</h2>
-        <label class="f-lb" for="p-daySetting">اليوم الحالي في الخطة (١ – ٣٢٠)</label>
-        <div class="row">
-          <input class="input" id="p-daySetting" type="number" min="1" max="320" value="1" style="width:130px;text-align:center;font-weight:800">
-          <button class="btn primary" id="p-saveDay">حفظ اليوم الحالي</button>
-        </div>
-        <hr>
-        <div class="row">
-          <button class="btn outline" data-act="saveFile">💾 حفظ في الملف</button>
-          <button class="btn outline" id="p-backup">⬇️ تنزيل نسخة احتياطية JSON</button>
-          <button class="btn outline" data-act="load">📤 استرجاع من نسخة</button>
-        </div>
-        <hr>
-        <button class="btn danger-o" id="p-reset">🗑️ مسح جميع بيانات المنهاج والبدء من جديد</button>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -817,15 +788,6 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
         <div id="tk-rulesBody"></div>
       </div>
 
-      <div class="card">
-        <h3 class="sec-title">النسخ الاحتياطي</h3>
-        <p class="muted">احفظ سجل الأوجه والتكرارات في ملف، ثم استعده لاحقًا على الجهاز نفسه أو على جهاز آخر.</p>
-        <div class="row" style="margin-top:12px">
-          <button class="btn outline" id="tk-export" type="button">⬇️ تصدير البيانات</button>
-          <button class="btn outline" id="tk-import" type="button">⬆️ استيراد نسخة</button>
-          <input class="hidden" id="tk-importInput" type="file" accept="application/json,.json">
-        </div>
-      </div>
     </div>
 
     <div id="tk-tracker" class="hidden">
@@ -1136,7 +1098,6 @@ const Plan = (() => {
   }
   const PLAN = buildPlan();
   const KEY = 'wajhan-plan-data-v3';
-  let fileHandle = null;
   /* يضمن سلامة البيانات المخزّنة أو المستوردة: يوم ضمن ١–٣٢٠ وسجل مهام صالح */
   function sanitize(s) {
     if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
@@ -1162,53 +1123,9 @@ const Plan = (() => {
     }
   } catch (e) {}
 
-  function save(persistFile = true) {
+  /* النسخ الاحتياطي (ملف أو Google) صار في الإعدادات العامة — انظر gsync.js */
+  function save() {
     if (!store.set(KEY, state)) UI.alert('تعذّر الحفظ محليًّا. تحقق من مساحة التخزين في المتصفح.');
-    if (persistFile && fileHandle) saveToFile(false);
-  }
-  async function chooseFile() {
-    try {
-      if (!window.showSaveFilePicker) { UI.alert('متصفحك لا يدعم الحفظ المباشر في ملف. استخدم «تنزيل نسخة احتياطية» من الإعدادات.'); return; }
-      fileHandle = await window.showSaveFilePicker({ suggestedName: 'wajhan-data.json', types: [{ description: 'JSON File', accept: { 'application/json': ['.json'] } }] });
-      $('p-fileStatus').textContent = 'الملف: ' + fileHandle.name;
-      await saveToFile();
-    } catch (e) { if (e.name !== 'AbortError') console.error(e); }
-  }
-  /* manual=false عند الحفظ التلقائي: لا نُنزّل ملفًّا مع كل تغيير إن تعذّرت الكتابة */
-  async function saveToFile(manual = true) {
-    if (fileHandle) {
-      try {
-        const w = await fileHandle.createWritable();
-        await w.write(JSON.stringify(state, null, 2)); await w.close();
-        $('p-fileStatus').textContent = 'الملف: ' + fileHandle.name + ' — آخر حفظ ' + new Date().toLocaleTimeString('ar-SA');
-        return;
-      } catch (e) {
-        console.error(e);
-        fileHandle = null;
-        $('p-fileStatus').textContent = 'تعذّر الحفظ في الملف — اختر الملف من جديد.';
-      }
-    }
-    if (manual) downloadBackup();
-  }
-  const downloadBackup = () => download('wajhan-data.json', JSON.stringify(state, null, 2), 'application/json');
-  function loadFromDisk() {
-    const input = document.createElement('input');
-    input.type = 'file'; input.accept = 'application/json';
-    input.onchange = e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const s = JSON.parse(ev.target.result);
-          if (!s || typeof s !== 'object' || Array.isArray(s) || (s.checks === undefined && s.currentDay === undefined)) throw 0;
-          state = sanitize(s);
-          save(false); render(); updateCurrentRow();
-          UI.toast('تم الاسترجاع بنجاح');
-        } catch (err) { UI.alert('تعذّرت قراءة الملف. تأكد أنه نسخة احتياطية صالحة.'); }
-      };
-      r.readAsText(f);
-    };
-    input.click();
   }
 
   /* رقم غير صالح لا يُرجع المستخدم إلى اليوم الأول؛ نُبقي يومه الحالي كما هو */
@@ -1260,7 +1177,6 @@ const Plan = (() => {
     const d = state.currentDay, e = PLAN[d - 1], pre = 'd' + d + '-';
     $('p-dayBig').textContent = toAr(d);
     $('p-dayInput').value = d;
-    $('p-daySetting').value = d;
     $('p-title').innerHTML = e.wajhFrom
       ? `سورة <span class="surah">${e.surah}</span> <span style="color:var(--muted);font-size:1.05rem">— الوجه ${toAr(e.wajhFrom)} إلى ${toAr(e.wajhTo)}</span>`
       : '<span class="surah">🎉 مرحلة التثبيت والمراجعة</span>';
@@ -1356,19 +1272,6 @@ const Plan = (() => {
       setDay(tr.dataset.d); location.hash = '#/plan/today';
     });
     $('p-csv').onclick = exportCSV;
-    $('p-saveDay').onclick = () => {
-      if (setDay($('p-daySetting').value)) UI.toast('تم حفظ اليوم الحالي');
-      else UI.alert('اكتب رقم يوم صحيحًا من ١ إلى ٣٢٠.');
-    };
-    $('p-reset').onclick = () => UI.confirm({
-      title: 'مسح بيانات المنهاج', danger: true, okLabel: 'مسح نهائيًّا',
-      message: 'سيتم مسح جميع بيانات المنهاج وسجل الإنجاز من هذا المتصفح نهائيًّا (ملفات النسخ الاحتياطية على جهازك لا تُحذف). هل أنت متأكد؟',
-      onConfirm: () => { store.del(KEY, 'qdone'); location.reload(); }
-    });
-    $('p-btnFile').onclick = chooseFile;
-    $('p-backup').onclick = downloadBackup;
-    $$('#v-plan [data-act="saveFile"]').forEach(b => b.onclick = () => saveToFile());
-    $$('#v-plan [data-act="load"]').forEach(b => b.onclick = loadFromDisk);
     buildLog(); render();
   }
   const summary = () => {
@@ -1659,25 +1562,6 @@ const Takrar = (() => {
     UI.close($('tk-addModal')); renderList(); sound('success');
     openTracker(p.id);
   }
-  function exportData() {
-    download(`takrar-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ version: CONFIG.backupVersion, exportedAt: new Date().toISOString(), data: S.data }, null, 2), 'application/json');
-    UI.toast('تم تصدير النسخة الاحتياطية');
-  }
-  function importData(e) {
-    const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
-    if (f.size > 2 * 1024 * 1024) { UI.alert('حجم ملف النسخة الاحتياطية كبير جدًا. الحد الأقصى ٢ ميغابايت.'); return; }
-    const r = new FileReader();
-    r.onload = () => {
-      try {
-        const parsed = JSON.parse(String(r.result));
-        const imported = normalizeData(parsed?.data ?? parsed);
-        UI.confirm({ title: 'استيراد النسخة الاحتياطية', message: `سيتم استبدال البيانات الحالية بـ ${nf(imported.pages.length)} وجه. هل تريد المتابعة؟`, okLabel: 'استيراد',
-          onConfirm: () => { S.data = imported; saveData(); closeTracker(); UI.toast('تم الاستيراد بنجاح'); } });
-      } catch (_) { UI.alert('ملف النسخة الاحتياطية غير صالح أو لا يمكن قراءته.'); }
-    };
-    r.onerror = () => UI.alert('تعذر قراءة الملف المختار.');
-    r.readAsText(f, 'UTF-8');
-  }
 
   /* اختصارات لوحة المفاتيح — تعمل فقط عندما تكون شاشة المتابعة مفتوحة */
   function onKey(e) {
@@ -1702,9 +1586,6 @@ const Takrar = (() => {
       $('tk-rulesToggle').textContent = hidden ? '📋 القواعد' : '📋 إخفاء القواعد';
       if (!hidden) $('tk-rules').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
-    $('tk-export').onclick = exportData;
-    $('tk-import').onclick = () => $('tk-importInput').click();
-    $('tk-importInput').addEventListener('change', importData);
     $('tk-back').onclick = closeTracker;
     $('tk-s1').onclick = () => switchSession(1);
     $('tk-s2').onclick = () => switchSession(2);
@@ -1838,6 +1719,7 @@ const Router = (() => {
     cur = view;
     VIEWS.forEach(v => $('v-' + v).classList.toggle('active', v === view));
     Shell.setActive(view);
+    if (view === 'plan' && sub === 'settings') { location.replace('#/plan/today'); Shell.open(); return; }
     if (view === 'plan') Plan.tab(sub || 'today');
     if (view === 'home') Home.render();
     if (view === 'sources') Sources.build();

@@ -197,7 +197,7 @@ const Shell = (() => {
       </div>
     </section>
     <div class="set-actions">
-      <button type="button" id="setReset">${icon('reset')} استعادة الافتراضي</button>
+      <button type="button" id="setReset">${icon('reset')} استعادة الخطوط والعرض الافتراضية</button>
     </div>
   </div>
 </aside>`;
