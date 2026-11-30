@@ -67,6 +67,8 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .tools{display:flex;gap:6px;flex:none}
 .tools button{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--border);background:#fff;color:var(--emerald-dark);border-radius:11px;font-weight:900;font-size:.85rem;transition:.2s}
 .tools button:hover{background:var(--emerald-dark);border-color:var(--emerald-dark);color:#fff;transform:translateY(-1px)}
+.tools .digits-btn{width:auto;min-width:38px;padding:0 7px;font-size:.74rem;letter-spacing:.3px;font-family:var(--f-ui)}
+html.latn .flow li::before{content:counter(f)}
 @media(max-width:1100px){.mainnav a .nl{display:none}.mainnav a{padding:.45rem .7rem}.mainnav a .ni{font-size:1.2rem}}
 /* الجوال: شريط سفلي بأيقونات */
 @media(max-width:860px){
@@ -522,6 +524,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       <a href="#/sources" data-view="sources" title="المصادر"><span class="ni">📚</span><span class="nl">المصادر</span></a>
     </nav>
     <div class="tools">
+      <button type="button" id="digitsBtn" class="digits-btn" data-keep-digits title="عرض الأرقام 123" aria-label="عرض الأرقام 123" aria-pressed="false">123</button>
       <button type="button" id="fsMinus" title="تصغير الخط" aria-label="تصغير الخط">أ−</button>
       <button type="button" id="fsPlus" title="تكبير الخط" aria-label="تكبير الخط">أ+</button>
       <button type="button" id="printBtn" title="طباعة" aria-label="طباعة">🖨️</button>
@@ -867,7 +870,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       </div>
       <div class="card">
         <div class="center">
-          <p class="big-count"><span id="tk-count">0</span> <small>/ <span id="tk-target">40</span></small></p>
+          <p class="big-count"><span id="tk-count">٠</span> <small>/ <span id="tk-target">٤٠</span></small></p>
           <p class="muted" id="tk-label">عدد التكرارات</p>
           <div class="bar" style="margin-top:14px"><i id="tk-progress"></i></div>
         </div>
@@ -876,7 +879,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
           <button id="tk-s2" type="button" aria-pressed="false">الجلسة الثانية</button>
         </div>
         <div class="timer-box" id="tk-timerBox">
-          <span class="timer-time" id="tk-time" aria-label="الوقت المنقضي">00:00</span>
+          <span class="timer-time" id="tk-time" data-keep-digits aria-label="الوقت المنقضي">00:00</span>
           <div class="timer-ctrl">
             <button id="tk-timerToggle" type="button" title="بدء المؤقت" aria-label="بدء المؤقت">▶</button>
             <button id="tk-timerReset" type="button" title="إعادة ضبط المؤقت" aria-label="إعادة ضبط المؤقت">⟳</button>
@@ -986,7 +989,8 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
    ===================================================================== */
 const $ = id => document.getElementById(id);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const toAr = n => (n === null || n === undefined) ? '' : String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+/* يكتب الرقم بنوع الأرقام الذي اختاره المستخدم (عربية ١٢٣ أو لاتينية 123) — انظر Digits أدناه */
+const toAr = n => (n === null || n === undefined) ? '' : Digits.fmt(String(n));
 const fmtA = v => (v === null || v === undefined) ? '—' : toAr(v);
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
@@ -996,6 +1000,58 @@ const store = {
   setRaw(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   del(...ks) { try { ks.forEach(k => localStorage.removeItem(k)); } catch (e) {} }
 };
+
+/* =====================================================================
+   نوع الأرقام: عربية (١٢٣) أو لاتينية (123)
+   تفضيل واحد محفوظ يشترك فيه الموقع كله (index.html و niyyah.html).
+   الأرقام المولّدة تمر عبر toAr، والنص الثابت يُحوَّل بالمرور على الصفحة،
+   وفي الوضع اللاتيني يراقب MutationObserver ما يُعرض لاحقًا.
+   العناصر ذات data-keep-digits لا تُمسّ (مثل المؤقت 00:00).
+   ===================================================================== */
+const Digits = (() => {
+  const AR = '٠١٢٣٤٥٦٧٨٩', KEY = 'hufiz-digits', ATTRS = ['placeholder', 'title', 'aria-label'];
+  let latn = store.raw(KEY) === 'latn';
+  const conv = s => latn ? s.replace(/[٠-٩]/g, d => AR.indexOf(d)) : s.replace(/[0-9]/g, d => AR[d]);
+  const kept = el => !el || !!el.closest('script,style,[data-keep-digits]');
+  function text(t) {
+    if (kept(t.parentElement)) return;
+    const v = conv(t.nodeValue);
+    if (v !== t.nodeValue) t.nodeValue = v;
+  }
+  function tree(root) {
+    if (root.nodeType === 3) return text(root);
+    if (root.nodeType !== 1 || kept(root)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) text(w.currentNode);
+    [root, ...root.querySelectorAll('[placeholder],[title],[aria-label]')].forEach(el => {
+      if (kept(el)) return;
+      ATTRS.forEach(a => { const v = el.getAttribute(a); if (v) { const nv = conv(v); if (nv !== v) el.setAttribute(a, nv); } });
+    });
+  }
+  const mo = new MutationObserver(ms => {
+    if (!latn) return;
+    ms.forEach(m => m.type === 'characterData' ? text(m.target) : m.addedNodes.forEach(tree));
+  });
+  function label() {
+    document.documentElement.classList.toggle('latn', latn);
+    const b = $('digitsBtn'); if (!b) return;
+    b.textContent = latn ? '١٢٣' : '123';
+    const l = latn ? 'عرض الأرقام العربية ١٢٣' : 'عرض الأرقام 123';
+    b.title = l; b.setAttribute('aria-label', l); b.setAttribute('aria-pressed', String(latn));
+  }
+  function toggle() {
+    latn = !latn; store.setRaw(KEY, latn ? 'latn' : 'arab');
+    label(); tree(document.body);
+  }
+  function init() {
+    label();
+    if (latn) tree(document.body);
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    const b = $('digitsBtn'); if (b) b.onclick = toggle;
+  }
+  return { fmt: s => conv(s), init };
+})();
+
 function download(name, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement('a');
@@ -1187,10 +1243,16 @@ const Plan = (() => {
     input.click();
   }
 
+  /* رقم غير صالح لا يُرجع المستخدم إلى اليوم الأول؛ نُبقي يومه الحالي كما هو */
   function setDay(d) {
-    state.currentDay = Math.max(1, Math.min(PLAN.length, parseInt(d) || 1));
+    const n = parseInt(d);
+    if (!Number.isFinite(n)) { renderToday(); return false; }
+    state.currentDay = Math.max(1, Math.min(PLAN.length, n));
     save(); render(); updateCurrentRow();
+    return true;
   }
+  /* الأوجه المحفوظة قبل ورد اليوم: نهاية حفظ الأمس، وبعد انتهاء الحفظ ٦٠٤ */
+  const memorized = d => d <= 1 ? 0 : (PLAN[d - 2].wajhTo || 604);
   function toggleCheck(key) {
     const cur = state.checks[key];
     state.checks[key] = (cur && cur.done) ? { done: false, date: null } : { done: true, date: new Date().toISOString() };
@@ -1222,7 +1284,7 @@ const Plan = (() => {
     $('p-bar').style.width = pct + '%';
     $('p-stats').innerHTML =
       `<div class="stat"><div class="ic">🗓️</div><div class="num">${toAr(d)} <span style="font-size:1rem;color:var(--muted)">/ ${toAr(PLAN.length)}</span></div><div class="lbl">اليوم الحالي</div></div>`
-      + `<div class="stat amb"><div class="ic">📖</div><div class="num">${toAr(e.wajhTo || 604)}</div><div class="lbl">وجهًا محفوظًا</div></div>`
+      + `<div class="stat amb"><div class="ic">📖</div><div class="num">${toAr(memorized(d))}</div><div class="lbl">وجهًا محفوظًا</div></div>`
       + `<div class="stat red"><div class="ic">🏵️</div><div class="num">${fmtA(e.roundNum)}</div><div class="lbl">الجولة</div></div>`
       + `<div class="stat gold"><div class="ic">🏆</div><div class="num">${toAr(doneCount())}</div><div class="lbl">مهمة منجزة</div></div>`;
   }
@@ -1326,7 +1388,10 @@ const Plan = (() => {
       setDay(tr.dataset.d); location.hash = '#/plan/today';
     });
     $('p-csv').onclick = exportCSV;
-    $('p-saveDay').onclick = () => { setDay($('p-daySetting').value); UI.toast('تم حفظ اليوم الحالي'); };
+    $('p-saveDay').onclick = () => {
+      if (setDay($('p-daySetting').value)) UI.toast('تم حفظ اليوم الحالي');
+      else UI.alert('اكتب رقم يوم صحيحًا من ١ إلى ٣٢٠.');
+    };
     $('p-reset').onclick = () => UI.confirm({
       title: 'مسح بيانات المنهاج', danger: true, okLabel: 'مسح نهائيًّا',
       message: 'سيتم مسح جميع بيانات المنهاج وسجل الإنجاز من هذا المتصفح نهائيًّا (ملفات النسخ الاحتياطية على جهازك لا تُحذف). هل أنت متأكد؟',
@@ -1341,7 +1406,7 @@ const Plan = (() => {
   const summary = () => {
     const d = state.currentDay, e = PLAN[d - 1];
     const tasks = applicableKeys(d).map(key => ({ k: key.slice(key.indexOf('-') + 1), done: !!(state.checks[key] && state.checks[key].done) }));
-    return { day: d, total: PLAN.length, surah: e.surah, done: doneCount(), entry: e, prev: PLAN[d - 2] || null, tasks };
+    return { day: d, total: PLAN.length, surah: e.surah, done: doneCount(), entry: e, prev: PLAN[d - 2] || null, tasks, memo: memorized(d) };
   };
   return { init, tab, summary };
 })();
@@ -1367,7 +1432,9 @@ const Takrar = (() => {
       ['هل أكرر أثناء العمل أو القيادة؟', 'لا؛ يجب التركيز التام لأنها محفوظ جديد.']
     ]
   };
-  const nf = v => new Intl.NumberFormat('ar').format(v);
+  /* Intl بلغة 'ar' يعطي أرقامًا لاتينية في المتصفحات الحديثة؛ نوحّدها بالأرقام العربية كبقية الموقع */
+  const nf = toAr;
+  /* المؤقت الكبير يبقى بأرقام الساعة اللاتينية: الصفر العربي «٠» نقطةٌ لا تُقرأ في ٠٠:٠٠ */
   const fmtTime = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   const norm = (v, max = 80) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
@@ -1503,7 +1570,7 @@ const Takrar = (() => {
       const idx = p.repetitions.length - 1 - ri;
       const row = document.createElement('div'); row.className = 'history-row';
       const d = document.createElement('span');
-      d.textContent = `#${nf(idx + 1)} — جلسة ${nf(rep.session)} — ⏱ ${fmtTime(rep.duration)} — ${new Date(rep.timestamp).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' })}`;
+      d.textContent = `#${nf(idx + 1)} — جلسة ${nf(rep.session)} — ⏱ ${toAr(fmtTime(rep.duration))} — ${toAr(new Date(rep.timestamp).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }))}`;
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'حذف'; b.disabled = done;
       b.setAttribute('aria-label', 'حذف التكرار رقم ' + (idx + 1));
       b.addEventListener('click', () => deleteRep(idx));
@@ -1754,7 +1821,7 @@ const Home = (() => {
     const p = Plan.summary(), t = Takrar.summary(), e = p.entry;
     const doneN = p.tasks.filter(x => x.done).length, all = p.tasks.length, full = all > 0 && doneN === all;
     const pct = all ? Math.round(doneN / all * 100) : 0;
-    const memo = e.wajhTo || 604, kh = Math.round(memo / 604 * 100);
+    const memo = p.memo, kh = Math.round(memo / 604 * 100);
     const title = e.wajhFrom ? `سورة ${p.surah}` : 'مرحلة التثبيت والمراجعة';
     const pages = e.wajhFrom ? `الحفظ الجديد: الوجه ${range(e.wajhFrom, e.wajhTo)}` : 'لا حفظ جديد — ربط ومراجعة';
     $('h-today').innerHTML =
@@ -1774,7 +1841,7 @@ const Home = (() => {
         <div class="acts"><a class="btn gold" href="#/plan/today">${full ? '✔️ عرض ورد اليوم' : doneN ? '✔️ أكمل ورد اليوم' : '📖 ابدأ ورد اليوم'}</a><a class="btn outline" href="#/takrar">🔁 التكرار</a></div>
       </div>`;
     $('h-stats').innerHTML =
-      `<a class="stat" href="#/plan/today"><div class="ic">📖</div><div class="num">${toAr(memo)}</div><div class="lbl">وجهًا في الخطة حتى اليوم</div></a>`
+      `<a class="stat" href="#/plan/today"><div class="ic">📖</div><div class="num">${toAr(memo)}</div><div class="lbl">وجهًا محفوظًا</div></a>`
       + `<a class="stat red" href="#/plan/log"><div class="ic">🏵️</div><div class="num">${fmtA(e.roundNum)}</div><div class="lbl">الجولة الحالية</div></a>`
       + `<a class="stat gold" href="#/plan/progress"><div class="ic">🏆</div><div class="num">${toAr(p.done)}</div><div class="lbl">مهمة منجزة</div></a>`
       + `<a class="stat amb" href="#/takrar"><div class="ic">🔁</div><div class="num">${toAr(t.done)} <small>/ ${toAr(t.total)}</small></div><div class="lbl">أوجه أتممت تكرارها</div></a>`;
@@ -1842,6 +1909,7 @@ const Router = (() => {
   }, true);
 })();
 
+Digits.init();
 Plan.init();
 Takrar.init();
 Sources.init();

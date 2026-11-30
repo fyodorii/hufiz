@@ -67,6 +67,8 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .tools{display:flex;gap:6px;flex:none}
 .tools button{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--border);background:#fff;color:var(--emerald-dark);border-radius:11px;font-weight:900;font-size:.85rem;transition:.2s}
 .tools button:hover{background:var(--emerald-dark);border-color:var(--emerald-dark);color:#fff;transform:translateY(-1px)}
+.tools .digits-btn{width:auto;min-width:38px;padding:0 7px;font-size:.74rem;letter-spacing:.3px;font-family:var(--f-ui)}
+html.latn .num-steps li::before{content:counter(s)}
 @media(max-width:1100px){.mainnav a .nl{display:none}.mainnav a{padding:.45rem .7rem}.mainnav a .ni{font-size:1.2rem}}
 /* الجوال: شريط سفلي بأيقونات */
 @media(max-width:860px){
@@ -204,7 +206,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .prose h3{font-family:var(--f-ar);color:var(--emerald-dark);font-size:1.4rem;margin:22px 0 10px}
 .num-steps{counter-reset:s;list-style:none;padding:0!important}
 .num-steps li{counter-increment:s;position:relative;padding:12px 56px 12px 14px;background:var(--card-2);border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
-.num-steps li::before{content:counter(s);position:absolute;inset-inline-start:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;font-weight:800;font-size:.9rem}
+.num-steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;font-weight:800;font-size:.9rem}
 .example{background:var(--mint);border-inline-start:4px solid var(--emerald);padding:8px 14px;border-radius:10px;margin-top:8px;color:var(--emerald-dark);font-family:var(--f-ar);font-size:1.12rem}
 .forbidden{display:inline-block;background:#fee2e2;color:#991b1b;padding:1px 10px;border-radius:6px;margin:3px;text-decoration:line-through;font-weight:800}
 .tpl{font-family:var(--f-ar);font-size:1.25rem;line-height:2.3;background:var(--card-2);border:1px dashed var(--gold);border-radius:14px;padding:16px 20px}
@@ -225,6 +227,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
       <a href="index.html#/sources" data-view="sources" title="المصادر"><span class="ni">📚</span><span class="nl">المصادر</span></a>
     </nav>
     <div class="tools">
+      <button type="button" id="digitsBtn" class="digits-btn" data-keep-digits title="عرض الأرقام 123" aria-label="عرض الأرقام 123" aria-pressed="false">123</button>
       <button type="button" id="fsMinus" title="تصغير الخط" aria-label="تصغير الخط">أ−</button>
       <button type="button" id="fsPlus" title="تكبير الخط" aria-label="تكبير الخط">أ+</button>
       <button type="button" id="printBtn" title="طباعة" aria-label="طباعة">🖨️</button>
@@ -249,8 +252,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
           <div class="callout red" style="margin-bottom:0">احذر أن تقول: <span class="forbidden">إن شاء الله</span> <span class="forbidden">سوف أفعل كذا</span> <span class="forbidden">سأقوم بكذا</span> — وكل ما يدل على تأجيل الفعل إلى المستقبل. واحذر أي تردد أو شك أو تراجع أو تذبذب في الرسالة.</div></li>
         <li><strong>مصحوبة بأحاسيس ومشاعر بتحققها:</strong> اليقين، الثقة، الفرح.
           <div class="example">مثال: وكلي يقين بأن الله معي.</div></li>
-        <li><strong>التكرار المستمر:</strong> تُكرَّر الرسالة بثبات عدة مرات يوميًا (١٠ مرات قبل النوم، و٣–٥ مرات خلال اليوم) دون توقف، حتى ترسخ في العقل اللاوعي.
-          <p class="small" style="margin-top:6px">ملاحظة: جزء من أرقام التكرار كان محجوبًا في الصورة الأصلية للمصدر؛ تأكد من مطابقتها لمصدرك إن توفر نص كامل.</p></li>
+        <li><strong>التكرار المستمر:</strong> تُكرَّر الرسالة بثبات عدة مرات يوميًا (١٠ مرات قبل النوم، و٣–٥ مرات خلال اليوم) دون توقف، حتى ترسخ في العقل اللاوعي.</li>
       </ol>
     </div>
     <div class="card">
@@ -318,7 +320,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 /* أدوات مشتركة (منسوخة من index.html) */
 const $ = id => document.getElementById(id);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const toAr = n => (n === null || n === undefined) ? '' : String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const toAr = n => (n === null || n === undefined) ? '' : Digits.fmt(String(n));
 const fmtA = v => (v === null || v === undefined) ? '—' : toAr(v);
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
@@ -328,6 +330,58 @@ const store = {
   setRaw(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   del(...ks) { try { ks.forEach(k => localStorage.removeItem(k)); } catch (e) {} }
 };
+
+/* =====================================================================
+   نوع الأرقام: عربية (١٢٣) أو لاتينية (123)
+   تفضيل واحد محفوظ يشترك فيه الموقع كله (index.html و niyyah.html).
+   الأرقام المولّدة تمر عبر toAr، والنص الثابت يُحوَّل بالمرور على الصفحة،
+   وفي الوضع اللاتيني يراقب MutationObserver ما يُعرض لاحقًا.
+   العناصر ذات data-keep-digits لا تُمسّ (مثل المؤقت 00:00).
+   ===================================================================== */
+const Digits = (() => {
+  const AR = '٠١٢٣٤٥٦٧٨٩', KEY = 'hufiz-digits', ATTRS = ['placeholder', 'title', 'aria-label'];
+  let latn = store.raw(KEY) === 'latn';
+  const conv = s => latn ? s.replace(/[٠-٩]/g, d => AR.indexOf(d)) : s.replace(/[0-9]/g, d => AR[d]);
+  const kept = el => !el || !!el.closest('script,style,[data-keep-digits]');
+  function text(t) {
+    if (kept(t.parentElement)) return;
+    const v = conv(t.nodeValue);
+    if (v !== t.nodeValue) t.nodeValue = v;
+  }
+  function tree(root) {
+    if (root.nodeType === 3) return text(root);
+    if (root.nodeType !== 1 || kept(root)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) text(w.currentNode);
+    [root, ...root.querySelectorAll('[placeholder],[title],[aria-label]')].forEach(el => {
+      if (kept(el)) return;
+      ATTRS.forEach(a => { const v = el.getAttribute(a); if (v) { const nv = conv(v); if (nv !== v) el.setAttribute(a, nv); } });
+    });
+  }
+  const mo = new MutationObserver(ms => {
+    if (!latn) return;
+    ms.forEach(m => m.type === 'characterData' ? text(m.target) : m.addedNodes.forEach(tree));
+  });
+  function label() {
+    document.documentElement.classList.toggle('latn', latn);
+    const b = $('digitsBtn'); if (!b) return;
+    b.textContent = latn ? '١٢٣' : '123';
+    const l = latn ? 'عرض الأرقام العربية ١٢٣' : 'عرض الأرقام 123';
+    b.title = l; b.setAttribute('aria-label', l); b.setAttribute('aria-pressed', String(latn));
+  }
+  function toggle() {
+    latn = !latn; store.setRaw(KEY, latn ? 'latn' : 'arab');
+    label(); tree(document.body);
+  }
+  function init() {
+    label();
+    if (latn) tree(document.body);
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    const b = $('digitsBtn'); if (b) b.onclick = toggle;
+  }
+  return { fmt: s => conv(s), init };
+})();
+
 const UI = (() => {
   const dlg = $('dlg');
   let onOk = null, lastFocus = null;
@@ -474,6 +528,7 @@ const Mind = (() => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('dlg').classList.contains('open')) UI.closeDialog(); });
 })();
 
+Digits.init();
 Mind.init();
 </script>
 </body>
