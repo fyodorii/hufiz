@@ -144,7 +144,10 @@ const Shell = (() => {
   const SAMPLE = 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ';
   const UI_SAMPLE = 'خطة الحفظ — وِرد اليوم: وجهان';
   const K_TEXT = 'hufiz-font-text', K_UI = 'hufiz-font-ui', K_FS = 'wajhan-fs';
-  const FS_MIN = 14, FS_MAX = 24;
+  const K_HS = 'hufiz-fs-head', K_SS = 'hufiz-fs-sub';
+  const FS_MIN = 14, FS_MAX = 30;
+  /* تكبير العناوين والعناوين الفرعية: نسبة مئوية فوق حجم الخط العام */
+  const SC_MIN = 80, SC_MAX = 160, SC_STEP = 10;
 
   /* كل الخطوط محلية في fonts/ ومعرّفة في fonts.css؛ المتصفح يحمّل الخط عند استعماله فقط،
      وعامل الخدمة (sw.js) يخزّنها كلها عند التثبيت فتعمل دون إنترنت */
@@ -172,15 +175,32 @@ const Shell = (() => {
   }
   function resetFs() { ls.del(K_FS); root.style.fontSize = ''; syncSize(); }
 
+  /* حجم العناوين (--hs) والعناوين الفرعية (--ss): تقرؤهما theme.css */
+  const scaleOf = k => { const v = parseInt(ls.get(k), 10); return v >= SC_MIN && v <= SC_MAX ? v : 100; };
+  const applyScale = (k, v) => root.style.setProperty(k === K_HS ? '--hs' : '--ss', String(v / 100));
+  function setScale(k, v) {
+    v = Math.max(SC_MIN, Math.min(SC_MAX, Math.round(v / SC_STEP) * SC_STEP));
+    if (v === 100) ls.del(k); else ls.set(k, v);
+    applyScale(k, v); syncSize();
+  }
+
+  /* الخط العام كبُر درجتين (١٨ ← ٢٠)؛ من حفظ حجمًا بنفسه يُرفع حجمه درجتين أيضًا مرة واحدة */
+  if (!ls.get('hufiz-fs-v2')) {
+    if (savedFs()) ls.set(K_FS, Math.min(FS_MAX, savedFs() + 2));
+    ls.set('hufiz-fs-v2', '1');
+  }
+
   /* نطبّق المحفوظ فورًا قبل رسم الصفحة */
   applyFonts();
   if (savedFs()) root.style.fontSize = savedFs() + 'px';
+  applyScale(K_HS, scaleOf(K_HS)); applyScale(K_SS, scaleOf(K_SS));
 
   /* ---------- بناء الشريط واللوحات ---------- */
   const brand = `<a class="brand" href="${base}#/home" aria-label="حفظ القرآن — الرئيسية"><span class="emblem"><img src="icons/favicon.svg" alt="" width="42" height="42"></span><span class="bt"><b>حفظ القرآن</b><small>منهاج · تكرار · نيّة</small></span></a>`;
   /* أيقونتان لكل قسم: خطية، وممتلئة تظهر حين يكون القسم نشطًا (كشريط تبويبات iOS) */
   const navIco = v => icon(v) + icon(v + 'F').replace('class="ico"', 'class="ico on"');
   const topNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}" title="${n.title}">${navIco(n.v)}<span class="nl">${n.short}</span></a>`).join('');
+  const tabNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}">${navIco(n.v)}<span>${n.short}</span></a>`).join('');
   const drNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}"><span class="di">${navIco(n.v)}</span><span class="dt"><b>${n.title}</b><small>${n.sub}</small></span>${icon('chev').replace('class="ico"', 'class="ico chev"')}</a>`).join('');
 
   const fontOpts = (list, kind) => list.map(f => `
@@ -200,6 +220,7 @@ const Shell = (() => {
     </div>
   </div>
 </header>
+<nav class="tabbar" aria-label="الأقسام">${tabNav}</nav>
 <div class="scrim" id="shellScrim" aria-hidden="true"></div>
 
 <aside class="drawer" id="menuPanel" role="dialog" aria-modal="true" aria-label="القائمة" aria-hidden="true">
@@ -239,13 +260,29 @@ const Shell = (() => {
     </section>
     <section class="set-sec">
       <h4>${icon('size')} حجم الخط</h4>
+      <p class="hint">النص كله، ثم العناوين والعناوين الفرعية كلٌّ على حدة.</p>
+      <div class="size-lb">النص</div>
       <div class="size-row">
         <button type="button" class="icon-btn" id="fsMinus" aria-label="تصغير الخط">أ−</button>
         <input type="range" id="fsRange" min="${FS_MIN}" max="${FS_MAX}" step="1" aria-label="حجم الخط">
         <button type="button" class="icon-btn" id="fsPlus" aria-label="تكبير الخط">أ+</button>
         <span class="size-val" id="fsVal"></span>
       </div>
-      <div class="set-preview" id="setPreview">${SAMPLE}</div>
+      <div class="size-lb">العناوين</div>
+      <div class="size-row">
+        <button type="button" class="icon-btn" id="hsMinus" aria-label="تصغير العناوين">أ−</button>
+        <input type="range" id="hsRange" min="${SC_MIN}" max="${SC_MAX}" step="${SC_STEP}" aria-label="حجم العناوين">
+        <button type="button" class="icon-btn" id="hsPlus" aria-label="تكبير العناوين">أ+</button>
+        <span class="size-val" id="hsVal"></span>
+      </div>
+      <div class="size-lb">العناوين الفرعية</div>
+      <div class="size-row">
+        <button type="button" class="icon-btn" id="ssMinus" aria-label="تصغير العناوين الفرعية">أ−</button>
+        <input type="range" id="ssRange" min="${SC_MIN}" max="${SC_MAX}" step="${SC_STEP}" aria-label="حجم العناوين الفرعية">
+        <button type="button" class="icon-btn" id="ssPlus" aria-label="تكبير العناوين الفرعية">أ+</button>
+        <span class="size-val" id="ssVal"></span>
+      </div>
+      <div class="set-preview" id="setPreview"><b class="pv-h">عنوان القسم</b><span class="pv-s">عنوان فرعي</span>${SAMPLE}</div>
     </section>
     <section class="set-sec">
       <h4>${icon('digits')} الأرقام</h4>
@@ -272,6 +309,12 @@ const Shell = (() => {
     $('fsRange').value = v;
     $('fsVal').textContent = digitsFmt(v);
     $('fsRange').setAttribute('aria-valuetext', String(v));
+    [[K_HS, 'hs'], [K_SS, 'ss']].forEach(([k, id]) => {
+      const s = scaleOf(k);
+      $(id + 'Range').value = s;
+      $(id + 'Val').textContent = digitsFmt(s) + '٪';
+      $(id + 'Range').setAttribute('aria-valuetext', s + '%');
+    });
   }
   function syncFonts() {
     sets.querySelectorAll('.opt').forEach(b => {
@@ -348,17 +391,22 @@ const Shell = (() => {
   $('fsRange').oninput = e => setFs(+e.target.value);
   $('fsPlus').onclick = () => setFs(curFs() + 1);
   $('fsMinus').onclick = () => setFs(curFs() - 1);
+  [[K_HS, 'hs'], [K_SS, 'ss']].forEach(([k, id]) => {
+    $(id + 'Range').oninput = e => setScale(k, +e.target.value);
+    $(id + 'Plus').onclick = () => setScale(k, scaleOf(k) + SC_STEP);
+    $(id + 'Minus').onclick = () => setScale(k, scaleOf(k) - SC_STEP);
+  });
   $('digArab').onclick = () => setDigits(false);
   $('digLatn').onclick = () => setDigits(true);
   $('setReset').onclick = () => {
     ls.del(K_TEXT); ls.del(K_UI);
     textFont = TEXT_FONTS[0]; uiFont = UI_FONTS[0];
-    applyFonts(); resetFs(); setDigits(false); syncFonts();
+    applyFonts(); setScale(K_HS, 100); setScale(K_SS, 100); resetFs(); setDigits(false); syncFonts();
   };
 
   /* ---------- القسم النشط ---------- */
   function setActive(view) {
-    document.querySelectorAll('.mainnav a[data-view], .dr-nav a[data-view]').forEach(a => {
+    document.querySelectorAll('.mainnav a[data-view], .dr-nav a[data-view], .tabbar a[data-view]').forEach(a => {
       const on = a.dataset.view === view;
       a.classList.toggle('active', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

@@ -138,3 +138,54 @@ body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
 /* شريط اللون أعلى بطاقات الإحصاء: رفيع وهادئ بدل الشريط العريض */
 .stat::before{height:3px;inset-inline:22%;top:0;border-radius:0 0 3px 3px;opacity:.75}
 .day-nav .btn{white-space:nowrap}
+
+/* =====================================================================
+   حجم العناوين والعناوين الفرعية — يُضبط من الإعدادات (shell.js):
+   --hs للعناوين و--ss للعناوين الفرعية، نسبةً إلى الحجم الأصلي (١ = الافتراضي)
+   ===================================================================== */
+.hero h1{font-size:calc(clamp(2.3rem,6vw,3.6rem) * var(--hs,1))}
+.hero.sm h1{font-size:calc(clamp(1.9rem,5vw,2.7rem) * var(--hs,1))}
+.page-head h2{font-size:calc(clamp(1.7rem,4vw,2.2rem) * var(--hs,1))}
+.sec-title{font-size:calc(1.6rem * var(--hs,1))}
+.today-info h2{font-size:calc(clamp(1.4rem,3.4vw,2rem) * var(--hs,1))}
+.day-meta h3{font-size:calc(1.7rem * var(--hs,1))}
+.tracker-top h3{font-size:calc(1.6rem * var(--hs,1))}
+.src-head h3,.modal-box h3{font-size:calc(1.5rem * var(--hs,1))}
+@media(max-width:620px){.tracker-top h3{font-size:calc(1.3rem * var(--hs,1))}}
+
+.tile h3{font-size:calc(1.25rem * var(--ss,1))}
+.phase h3{font-size:calc(1.2rem * var(--ss,1))}
+.flow b{font-size:calc(1.12rem * var(--ss,1))}
+.prose h3{font-size:calc(1.4rem * var(--ss,1))}
+.page-name{font-size:calc(1.25rem * var(--ss,1))}
+.rule-item h4{font-size:calc(1.02rem * var(--ss,1))}
+.rule-card b{font-size:calc(.97rem * var(--ss,1))}
+.set-sec h4{font-size:calc(1rem * var(--ss,1))}
+.hero p{font-size:calc(1.1rem * var(--ss,1))}
+.page-head p{font-size:calc(1.02rem * var(--ss,1))}
+.h-sec .lead{font-size:calc(1rem * var(--ss,1))}
+.src-head p{font-size:calc(.95rem * var(--ss,1))}
+
+/* =====================================================================
+   سهولة القراءة: نص ثانوي أغمق، وحد أدنى لأحجام الخطوط الصغيرة، ومسافات أوسع
+   ===================================================================== */
+:root{--muted:#56635e}
+p,li{line-height:1.9}
+.flow p{font-size:.88rem;line-height:1.7}
+.tile p{font-size:.95rem}
+.phase p,.rule-card p{font-size:.92rem}
+.phase .ph-d,.flow-legend,.today-foot .khatma .row{font-size:.88rem}
+.ring small,.today-day small,.today-day i,.tk-tag,.t-card .t-count,.phase.now::after{font-size:.8rem}
+.tk-chip .ct small,.stat .lbl,.savebar .status,.kbd-hint{font-size:.88rem}
+.dr-label{font-size:.82rem}
+.dr-nav .dt b{font-size:1.02rem}
+.dr-nav .dt small{font-size:.85rem}
+.set-sec .hint{font-size:.9rem}
+.opt .ot small{font-size:.82rem}
+.brand .bt small{font-size:.78rem}
+.plan-table{font-size:.97rem}
+.plan-table thead th{font-size:.88rem}
+.sec-title{margin-bottom:20px}
+.card{line-height:1.85}
+/* أهداف لمس أوسع على الجوال */
+@media(max-width:640px){.btn{min-height:48px}.btn.sm{min-height:42px}.subtabs a{padding:.55rem 1.1rem}}

@@ -3,8 +3,8 @@
    يستعمله index.html و niyyah.html — والشريط نفسه يُبنى في shell.js
    ===================================================================== */
 .ico{width:1.25em;height:1.25em;flex:none;display:block;fill:currentColor;stroke:none}
-.ico.on,.mainnav a.active .ico:not(.on),.dr-nav a.active .ico:not(.on):not(.chev){display:none}
-.mainnav a.active .ico.on,.dr-nav a.active .ico.on{display:block}
+.ico.on,.mainnav a.active .ico:not(.on),.dr-nav a.active .ico:not(.on):not(.chev),.tabbar a.active .ico:not(.on){display:none}
+.mainnav a.active .ico.on,.dr-nav a.active .ico.on,.tabbar a.active .ico.on{display:block}
 
 /* ---------- الشريط العلوي ---------- */
 .appbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--border);box-shadow:0 6px 24px rgba(47,95,83,.07);padding-top:env(safe-area-inset-top)}
@@ -98,6 +98,10 @@
 .size-row input[type=range]{flex:1;accent-color:var(--emerald);height:30px}
 .size-row .icon-btn{width:40px;height:40px;font-weight:900}
 .size-val{min-width:44px;text-align:center;font-weight:900;color:var(--emerald-dark)}
+.size-lb{font-weight:800;font-size:.9rem;color:var(--emerald-dark);margin:10px 2px 2px}
+.size-lb:first-of-type{margin-top:0}
+.set-preview .pv-h{display:block;font-size:calc(1.5rem * var(--hs,1));line-height:1.6}
+.set-preview .pv-s{display:block;font-family:var(--f-ui);font-weight:800;font-size:calc(1.1rem * var(--ss,1));color:var(--gold-ink);line-height:1.7}
 .set-preview{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--mint);border:1px dashed var(--emerald);color:var(--emerald-dark);font-family:var(--f-ar);font-size:1.2rem;line-height:2;text-align:center}
 .set-actions{display:flex;gap:8px;flex-wrap:wrap}
 .set-actions button{flex:1;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:800;cursor:pointer;color:var(--emerald-dark)}
@@ -106,7 +110,24 @@
 
 body.lock{overflow:hidden}
 @media (display-mode: standalone){#printBtn{display:none!important}}
-@media print{.appbar,.drawer,.scrim{display:none!important}}
+@media print{.appbar,.drawer,.scrim,.tabbar{display:none!important}}
+
+/* ---------- شريط الأقسام السفلي (الجوال): تنقّل بلمسة واحدة كتطبيقات iOS ---------- */
+.tabbar{display:none}
+@media(max-width:860px){
+  .tabbar{position:fixed;inset-inline:0;bottom:0;z-index:150;display:flex;justify-content:space-around;
+    padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right));
+    background:rgba(246,247,244,.9);-webkit-backdrop-filter:blur(26px) saturate(1.9);backdrop-filter:blur(26px) saturate(1.9);
+    border-top:1px solid rgba(39,64,56,.1);box-shadow:0 -8px 24px -18px rgba(30,55,48,.45)}
+  .tabbar a{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:4px 2px;border-radius:14px;text-decoration:none;color:var(--muted);font-family:var(--f-ui);font-weight:800;font-size:.74rem;line-height:1.2;white-space:nowrap}
+  .tabbar a .ico{width:26px;height:26px}
+  .tabbar a.active{color:var(--emerald-dark);background:rgba(63,122,106,.1)}
+  .tabbar a.active .ico{color:var(--emerald)}
+  .tabbar a:focus-visible{outline:3px solid var(--gold2);outline-offset:-2px}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  body .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 
 /* نوافذ التأكيد والتنبيه تظهر فوق اللوحات الجانبية */
 body .modal{z-index:450}
