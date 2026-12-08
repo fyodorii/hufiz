@@ -22,6 +22,10 @@ const Mushaf = (() => {
     (s, a) => `https://everyayah.com/data/Husary_128kbps_Mujawwad/${pad(s)}${pad(a)}.mp3`,
   ];
   const RECITER = 'الحصري — مجوّد';
+  /* البسملة برسم المجمع: حروفها في خط الوجه الأول (الفاتحة ١:١)، إذ لا يحمل خطُّ وجهٍ
+     إلا كلمات وجهه — فتُرسم بخط الوجه الأول حيثما وقعت، فتوافق سطور المصحف. */
+  const BSML = 'ﱁ ﱂ ﱃ ﱄ';
+  const BSML_PAGE = 1;
   const pad = n => String(n).padStart(3, '0');
   const parseNum = v => parseInt(String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10);
   /* الجزء بالترتيب العربي: «الجزء الأول» … «الجزء الثلاثون» */
@@ -32,7 +36,7 @@ const Mushaf = (() => {
 
   const KEY = 'hufiz-mushaf';
   /* يُقرأ المحفوظ عند أول فتح، لا عند تحميل الملف (فهو يسبق السكربت الرئيسي) */
-  const S = { tajweed: true, scale: 1, each: 3, rounds: 3 };
+  const S = { tajweed: true, scale: 1, each: 3, rounds: 3, band: 'hafs' };
   let read = false;
   const prefs = () => {
     if (!read) { Object.assign(S, store.get(KEY, {}) || {}); read = true; }
@@ -115,28 +119,50 @@ const Mushaf = (() => {
   audio.addEventListener('pause', () => { A.playing = false; tell(); });
 
   /* ---------- الزخرفة ---------- */
-  /* بند اسم السورة: إطار أخضر بزهرات على طرفيه ولوحة في وسطه، كبنود المصحف */
-  const BAND = `<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
-    <defs><pattern id="mu-flo" width="24" height="40" patternUnits="userSpaceOnUse">
+  /* إطار اسم السورة: رسمٌ واحد بألوان مطابع المصحف المعروفة، يختار القارئ منها */
+  const BANDS = [
+    { id: 'hafs', name: 'حفص', frame: '#1f6b4f', edge: '#14432f', leaf: '#2f8a66', flower: '#e9c6d2', gold: '#d8c79a', ink: '#14432f' },
+    { id: 'plain', name: 'الافتراضي', frame: '#fdf6e3', edge: '#b08f4f', leaf: '#f6edd6', flower: '#efe0bd', gold: '#b08f4f', ink: '#8a6d3b' },
+    { id: 'madinah', name: 'مصحف المدينة · الكبير', frame: '#2f7fb5', edge: '#174b70', leaf: '#4f9fd0', flower: '#f3e2c0', gold: '#dbe9f4', ink: '#174b70' },
+    { id: 'mumtaz', name: 'مصحف المدينة · الممتاز', frame: '#3f8a63', edge: '#1d4f38', leaf: '#59a87c', flower: '#e8b45a', gold: '#f0dfb4', ink: '#1d4f38' },
+    { id: 'qaloon', name: 'قالون', frame: '#1f3f73', edge: '#122749', leaf: '#3a5e99', flower: '#e8c2d4', gold: '#cdd9ee', ink: '#122749' },
+    { id: 'duri', name: 'الدوري', frame: '#4b2f23', edge: '#2b1a12', leaf: '#6d4a36', flower: '#9ec6de', gold: '#c9a66b', ink: '#2b1a12' },
+    { id: 'sousi', name: 'السوسي', frame: '#17306b', edge: '#0d1c42', leaf: '#2c4a90', flower: '#dfc6a8', gold: '#b9c6e4', ink: '#0d1c42' },
+    { id: 'shuba', name: 'شعبة', frame: '#8c2232', edge: '#57101c', leaf: '#ab3c4b', flower: '#f0d7a6', gold: '#e3b9a0', ink: '#57101c' },
+    { id: 'warsh', name: 'ورش', frame: '#c98ba4', edge: '#7d4257', leaf: '#dba8bc', flower: '#9ec6de', gold: '#f2dce6', ink: '#7d4257' },
+  ];
+  const band = () => BANDS.find(t => t.id === S.band) || BANDS[0];
+
+  /* بند اسم السورة: إطار بزهرات على طول البند ولوحة بيضاء في وسطه، كبنود المصحف.
+     المعرّف يختلف بين الرسم والمعاينة، فلا يرث أحدهما زخرفة الآخر. */
+  const bandSvg = (t, tag = 'p') => `<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="mu-flo-${tag}-${t.id}" width="24" height="40" patternUnits="userSpaceOnUse">
       <path d="M12 6c3 4 3 8 0 11-3-3-3-7 0-11M12 34c3-4 3-8 0-11-3 3-3 7 0 11
                M2 20c4-3 8-3 11 0-3 3-7 3-11 0M22 20c-4-3-8-3-11 0 3 3 7 3 11 0"
-            fill="#2f8a66" stroke="#d8c79a" stroke-width=".7"/>
-      <circle cx="12" cy="20" r="3.1" fill="#e9c6d2" stroke="#14432f" stroke-width=".8"/>
-      <circle cx="12" cy="20" r="1" fill="#14432f"/>
+            fill="${t.leaf}" stroke="${t.gold}" stroke-width=".7"/>
+      <circle cx="12" cy="20" r="3.1" fill="${t.flower}" stroke="${t.edge}" stroke-width=".8"/>
+      <circle cx="12" cy="20" r="1" fill="${t.edge}"/>
     </pattern></defs>
-    <rect x="1" y="1" width="298" height="38" fill="#1f6b4f" stroke="#14432f" stroke-width="2"/>
-    <rect x="4" y="4" width="292" height="32" fill="url(#mu-flo)" opacity=".9"/>
-    <rect x="72" y="3.5" width="156" height="33" rx="6" fill="#fdf6e3" stroke="#14432f" stroke-width="1.4"/>
+    <rect x="1" y="1" width="298" height="38" fill="${t.frame}" stroke="${t.edge}" stroke-width="2"/>
+    <rect x="4" y="4" width="292" height="32" fill="url(#mu-flo-${tag}-${t.id})" opacity=".9"/>
+    <rect x="72" y="3.5" width="156" height="33" rx="6" fill="#fdf6e3" stroke="${t.edge}" stroke-width="1.4"/>
     <path d="M72 20q-7-8.5-15-8.5 8 0 15-8.5M228 20q7-8.5 15-8.5-8 0-15-8.5M72 20q-7 8.5-15 8.5 8 0 15 8.5M228 20q7 8.5 15 8.5-8 0-15 8.5"
       fill="none" stroke="#fdf6e3" stroke-width="1.4" opacity=".95"/>
   </svg>`;
-  /* إطار رقم الوجه */
-  const BADGE = `<svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true">
-    <rect x="1.5" y="1.5" width="117" height="31" rx="5" fill="#fdf6e3" stroke="#1f6b4f" stroke-width="1.6"/>
-    <rect x="5" y="5" width="110" height="24" rx="3" fill="none" stroke="#d8c79a" stroke-width="1"/>
-    <g fill="#1f6b4f"><circle cx="100" cy="17" r="6" opacity=".9"/><circle cx="100" cy="17" r="2.2" fill="#e9c6d2"/>
-      <circle cx="112" cy="17" r="3.4" opacity=".75"/><circle cx="20" cy="17" r="6" opacity=".9"/>
-      <circle cx="20" cy="17" r="2.2" fill="#e9c6d2"/><circle cx="8" cy="17" r="3.4" opacity=".75"/></g>
+
+  /* رقم الوجه في لوحته، وإلى جانبها زخرفة تتجه إلى داخل الوجه (تُقلب للجهة الأخرى) */
+  const badgeSvg = t => `<svg viewBox="0 0 160 56" aria-hidden="true">
+    <rect x="2" y="11" width="90" height="34" rx="9" fill="#fdf6e3" stroke="${t.frame}" stroke-width="2.4"/>
+    <rect x="6" y="15" width="82" height="26" rx="6" fill="none" stroke="${t.gold}" stroke-width="1"/>
+    <g fill="none" stroke="${t.frame}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M94 28c6-6 10-14 9-20 7 2 12 7 14 13 4-7 11-11 19-10-2 6-1 12 2 17-3 5-4 11-2 17
+               -8 1-15-3-19-10-2 6-7 11-14 13 1-6-3-14-9-20z"/>
+      <path d="M104 20c6 3 9 12 6 18"/>
+    </g>
+    <g stroke="${t.edge}" stroke-width=".9">
+      <circle cx="137" cy="28" r="5.6" fill="${t.flower}"/><circle cx="137" cy="28" r="1.8" fill="${t.edge}" stroke="none"/>
+      <circle cx="119" cy="17" r="3.6" fill="${t.leaf}"/><circle cx="119" cy="39" r="3.6" fill="${t.leaf}"/>
+    </g>
   </svg>`;
 
   /* ---------- الرسم ---------- */
@@ -146,8 +172,8 @@ const Mushaf = (() => {
   const ayahName = k => { const [s, a] = k.split(':'); return `${surahName(+s)} ${toAr(a)}`; };
 
   const sheet = rows => rows.map(r => {
-    if (r[0] === 's') return `<div class="mu-band">${BAND}<span>سورة ${surahName(r[1])}</span></div>`;
-    if (r[0] === 'b') return `<div class="mu-bsml">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`;
+    if (r[0] === 's') return `<div class="mu-band">${bandSvg(band())}<span>سورة ${surahName(r[1])}</span></div>`;
+    if (r[0] === 'b') return `<div class="mu-bsml" style="font-family:${family(BSML_PAGE)}">${BSML}</div>`;
     return `<div class="mu-line">${r[1].map(([k, codes]) => `<span class="mu-ayah" data-a="${k}">${codes}</span>`).join(' ')}</div>`;
   }).join('');
 
@@ -183,6 +209,7 @@ const Mushaf = (() => {
         <a class="mu-btn" href="#/plan/today" aria-label="رجوع إلى خطة اليوم">${ico('chev')}</a>
         <span class="mu-name">الوجه ${toAr(page)}</span>
         <button class="mu-btn${S.tajweed ? ' on' : ''}" data-tj aria-pressed="${S.tajweed}" aria-label="ألوان التجويد">${ico('pen')}</button>
+        <button class="mu-btn mu-bandbtn" data-pick aria-label="إطار اسم السورة">${bandSvg(band(), 'b')}</button>
         <button class="mu-btn" data-z="-1" aria-label="تصغير">أ−</button>
         <button class="mu-btn" data-z="1" aria-label="تكبير">أ+</button>
       </div>
@@ -199,7 +226,31 @@ const Mushaf = (() => {
           <span class="mu-rep">${RECITER}</span>
         </div>
         <div class="mu-sel" data-sel></div>
+      </div>
+      <div class="mu-pick" data-sheet hidden>
+        <div class="mu-pick-box" role="dialog" aria-modal="true" aria-label="إطار اسم السورة">
+          <div class="mu-pick-head"><b>إطار اسم السورة</b>
+            <button class="mu-btn" data-pick-close aria-label="إغلاق">${ico('chev')}</button></div>
+          <div class="mu-pick-grid">
+            ${BANDS.map(t => `<button class="mu-pick-opt${t.id === S.band ? ' on' : ''}" data-band="${t.id}">
+              <span class="mu-pick-prev">${bandSvg(t, 'k')}</span><small>${t.name}</small></button>`).join('')}
+          </div>
+        </div>
       </div>`;
+
+    /* يُلبس الوجهُ الإطارَ المختار دون إعادة رسمه */
+    const dress = () => {
+      const t = band();
+      view.querySelector('.mu-screen')?.style.setProperty('--mu-band-ink', t.ink);
+      view.querySelectorAll('.mu-band').forEach(n => {
+        n.querySelector('svg')?.remove();
+        n.insertAdjacentHTML('afterbegin', bandSvg(t));
+      });
+      const bg = view.querySelector('.mu-badge');
+      if (bg) { bg.querySelector('svg')?.remove(); bg.insertAdjacentHTML('afterbegin', badgeSvg(t)); }
+      const bt = view.querySelector('.mu-bandbtn');
+      if (bt) bt.innerHTML = bandSvg(t, 'b');
+    };
 
     const paint = () => {
       view.querySelectorAll('.mu-ayah').forEach(n => {
@@ -232,16 +283,20 @@ const Mushaf = (() => {
       rows = meta.l || [];
       const ok = await fontReady(page);
       if (!view.isConnected) return;
+      /* البسملة بخط الوجه الأول: يُجلب معه إن كان في الوجه سورةٌ تبدأ */
+      if (rows.some(r => r[0] === 'b')) { declare(BSML_PAGE); fontReady(BSML_PAGE).then(refit); }
       const names = [...new Set(rows.filter(r => r[0] === 't').flatMap(r => r[1].map(x => surahName(+x[0].split(':')[0]))))];
       view.innerHTML = `
-        <div class="mu-screen">
+        <div class="mu-screen" style="--mu-band-ink:${band().ink}">
           <div class="mu-meta"><span>${names.join(' · ')}</span><span>الجزء ${ORD[meta.j] || toAr(meta.j || '')}، الحزب ${toAr(meta.h || '')}</span></div>
           ${ok ? '' : `<p class="mu-note">${ico('alert')} خط هذا الوجه لم يصل بعد؛ يحتاج اتصالاً مرة واحدة ثم يبقى على جهازك.</p>`}
           ${ok === 'plain' && S.tajweed ? `<p class="mu-note">${ico('info')} ألوان التجويد لهذا الوجه لم تصل بعد؛ يُعرض بالخط العادي.</p>` : ''}
-          <div class="mu-page" style="--mu-scale:${S.scale}">
+          <div class="mu-page${S.scale > 1.01 ? ' zoomed' : ''}" style="--mu-scale:${S.scale}">
             <div class="mu-sheet" style="font-family:${family(page)}">${sheet(rows)}</div>
           </div>
-          <div class="mu-badge">${BADGE}<b>${toAr(page)}</b></div>
+          <div class="mu-foot ${page % 2 ? 'right' : 'left'}">
+            <div class="mu-badge">${badgeSvg(band())}<b>${toAr(page)}</b></div>
+          </div>
         </div>
         ${bars()}`;
       paint();
@@ -275,15 +330,24 @@ const Mushaf = (() => {
 
     /* التكبير بالقرص بإصبعين (التطبيق يمنع تكبير المتصفح نفسه، فنكبّر نحن)،
        والسحب أفقياً يقلّب الأوجه */
-    const zoom = v => {
-      S.scale = Math.round(Math.max(0.8, Math.min(3, v)) * 100) / 100;
-      view.querySelector('.mu-page')?.style.setProperty('--mu-scale', S.scale);
+    const zoom = (v, tell) => {
+      const n = Math.round(Math.max(0.8, Math.min(4, v)) * 100) / 100;
+      const moved = n !== S.scale;
+      S.scale = n;
+      const box = view.querySelector('.mu-page');
+      if (box) {
+        box.style.setProperty('--mu-scale', n);
+        /* مكبَّراً لا يتّسع الوجه للشاشة، فيُسحب بالإصبع في الجهتين بدل أن يُقَصّ */
+        box.classList.toggle('zoomed', n > 1.01);
+      }
+      if (tell && moved && typeof UI !== 'undefined') UI.toast(`حجم الوجه ${toAr(Math.round(n * 100))}٪`);
     };
     let pinch = null, swipe = null;
     const span = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     const onStart = e => {
       if (e.touches.length === 2) { pinch = { from: span(e.touches), scale: S.scale }; swipe = null; return; }
-      if (e.touches.length === 1 && !e.target.closest('.mu-bar')) swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      if (e.touches.length === 1 && !e.target.closest('.mu-bar') && S.scale <= 1.01)
+        swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     };
     const onMove = e => {
       if (!pinch || e.touches.length !== 2) return;
@@ -292,7 +356,7 @@ const Mushaf = (() => {
       if (pinch.from > 10) zoom(pinch.scale * (now / pinch.from));
     };
     const onEnd = e => {
-      if (pinch) { pinch = null; keep(); return; }
+      if (pinch) { pinch = null; keep(); zoom(S.scale, true); return; }
       if (!swipe || !e.changedTouches || !e.changedTouches.length) return;
       const dx = e.changedTouches[0].clientX - swipe.x;
       const dy = e.changedTouches[0].clientY - swipe.y;
@@ -320,8 +384,22 @@ const Mushaf = (() => {
 
     view.onclick = e => {
       const z = e.target.closest('[data-z]');
-      if (z) { zoom(S.scale + Number(z.dataset.z) * 0.12); keep(); return; }
+      if (z) { zoom(S.scale + Number(z.dataset.z) * 0.1, true); keep(); return; }
       if (e.target.closest('[data-tj]')) { S.tajweed = !S.tajweed; keep(); return draw(); }
+      /* اختيار إطار اسم السورة: يُبدَّل في مكانه، فلا يُعاد فتح الوجه */
+      if (e.target.closest('[data-pick]')) { el('[data-sheet]').hidden = false; return; }
+      if (e.target.closest('[data-pick-close]') || e.target.matches('[data-sheet]')) {
+        el('[data-sheet]').hidden = true;
+        return;
+      }
+      const bn = e.target.closest('[data-band]');
+      if (bn) {
+        S.band = bn.dataset.band;
+        keep();
+        dress();
+        view.querySelectorAll('[data-band]').forEach(o => o.classList.toggle('on', o.dataset.band === S.band));
+        return;
+      }
       const g = e.target.closest('[data-go]');
       if (g) return go(page + Number(g.dataset.go));
       if (e.target.closest('[data-retry]')) return draw();
