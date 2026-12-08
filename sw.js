@@ -6,13 +6,16 @@
    - كل ما يحتاجه التطبيق يُخزَّن عند التثبيت، فيعمل كاملًا دون إنترنت.
    عند تغيير ملفات الموقع ارفع رقم VERSION ليُستبدل التخزين القديم.
    ===================================================================== */
-const VERSION = 'hufiz-v10';
+const VERSION = 'hufiz-v11';
 const SHELL = [
   './',
   'index.html',
   'niyyah.html',
   'shell.css',
   'theme.css',
+  'mushaf.css',
+  'mushaf.js',
+  'data/mushaf.json',
   'shell.js',
   'gsync.js',
   'fonts.css',
@@ -75,7 +78,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== QCF_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -90,10 +93,26 @@ async function cachedPage(url) {
     || (await caches.match(niy ? 'niyyah.html' : 'index.html', MATCH));
 }
 
+/* خطوط أوجه المصحف من مجمع الملك فهد (عبر quran.com): تُحفظ في ذاكرة خاصة بعد أول مرة،
+   فالوجه الذي قرأته مرة يُفتح بعدها دون إنترنت، ولا يمسحها إصدار جديد من التطبيق. */
+const QCF_HOST = 'verses.quran.foundation';
+const QCF_CACHE = 'hufiz-qcf-fonts';
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.hostname === QCF_HOST) {
+    event.respondWith((async () => {
+      const cache = await caches.open(QCF_CACHE);
+      const saved = await cache.match(req, { ignoreVary: true });
+      if (saved) return saved;
+      const res = await fetch(req);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    })());
+    return;
+  }
   if (url.origin !== location.origin) return;
 
   /* الصفحات: الشبكة أولًا بمهلة قصيرة، ثم الذاكرة */
