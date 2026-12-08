@@ -257,6 +257,34 @@ const Mushaf = (() => {
         box.style.setProperty('--mu-fit', f.toFixed(4));
       }
     };
+    /* التكبير باليد: القرص بإصبعين على الوجه (shell.js يمنع تكبير المتصفح نفسه، فنكبّر نحن) */
+    const zoom = v => {
+      /* أصغر مقاس هو الوجه كاملاً في الشاشة، فلا نصغّر دونه إلا قليلاً */
+      S.scale = Math.round(Math.max(0.8, Math.min(3, v)) * 100) / 100;
+      view.querySelector('.mu-page')?.style.setProperty('--mu-scale', S.scale);
+    };
+    let pinch = null;
+    const span = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const onStart = e => {
+      if (e.touches.length !== 2 || !e.target.closest('.mu-page')) return;
+      pinch = { from: span(e.touches), scale: S.scale };
+    };
+    const onMove = e => {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      const now = span(e.touches);
+      if (pinch.from > 10) zoom(pinch.scale * (now / pinch.from));
+    };
+    const onEnd = () => {
+      if (!pinch) return;
+      pinch = null;
+      keep();
+    };
+    view.addEventListener('touchstart', onStart, { passive: true });
+    view.addEventListener('touchmove', onMove, { passive: false });
+    view.addEventListener('touchend', onEnd);
+    view.addEventListener('touchcancel', onEnd);
+
     /* الخط يصل بعد الرسم أحياناً فتتغيّر مقاسات السطور، فيُعاد الضبط حينئذ */
     const refit = () => { if (view.isConnected) fit(); };
     addEventListener('resize', refit);
@@ -277,9 +305,8 @@ const Mushaf = (() => {
     view.onclick = e => {
       const z = e.target.closest('[data-z]');
       if (z) {
-        S.scale = Math.round(Math.max(0.7, Math.min(2.4, S.scale + Number(z.dataset.z) * 0.12)) * 100) / 100;
+        zoom(S.scale + Number(z.dataset.z) * 0.12);
         keep();
-        el('.mu-page')?.style.setProperty('--mu-scale', S.scale);
         return;
       }
       if (e.target.closest('[data-tj]')) {
@@ -333,6 +360,10 @@ const Mushaf = (() => {
         stop();
         removeEventListener('resize', refit);
         document.fonts?.removeEventListener?.('loadingdone', refit);
+        view.removeEventListener('touchstart', onStart);
+        view.removeEventListener('touchmove', onMove);
+        view.removeEventListener('touchend', onEnd);
+        view.removeEventListener('touchcancel', onEnd);
         view.onclick = view.onsubmit = null;
       },
     };

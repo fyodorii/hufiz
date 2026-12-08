@@ -15,10 +15,12 @@
 .mu-tools .icon-btn { font-weight: 900; }
 
 /* ---------- الوجه ---------- */
+/* الوجه بلا إطار، يملأ عرض الشاشة كصفحة المصحف */
 .mu-page {
-  position: relative; padding: 22px 14px 34px; border-radius: 20px; background: #fffdf7;
-  box-shadow: 0 0 0 1px #d8c79a, 0 0 0 6px #fffdf7, 0 0 0 7px #c9b37a, 0 16px 34px -20px rgba(60, 45, 10, .5);
-  margin: 4px 2px 18px; overflow: hidden;
+  position: relative; padding: 12px 10px 26px; background: #fffdf7; overflow: hidden;
+  margin: 0 calc(-1 * max(16px, env(safe-area-inset-right))) 14px calc(-1 * max(16px, env(safe-area-inset-left)));
+  box-shadow: 0 1px 0 rgba(60, 45, 10, .08), 0 -1px 0 rgba(60, 45, 10, .08);
+  touch-action: pan-y; /* القرص بالإصبعين للتكبير يُدار في mushaf.js */
 }
 .mu-page { overflow-x: auto; }
 .mu-page.busy { display: grid; place-items: center; min-height: 40vh; color: var(--muted); }
@@ -37,7 +39,7 @@
   background: linear-gradient(180deg, #f6edd6, #efe2c2); border: 1px solid #d8c79a; }
 .mu-band span { font-family: var(--f-ar); font-size: .95em; font-weight: 700; color: #7a5c20; }
 .mu-bsml { text-align: center; font-family: var(--f-q); font-size: 1em; line-height: 2.2; color: #11213f; }
-.mu-foot { position: absolute; inset-inline: 0; bottom: 8px; text-align: center; font-family: var(--f-ar);
+.mu-foot { position: absolute; inset-inline: 0; bottom: 6px; text-align: center; font-family: var(--f-ar);
   font-size: .9rem; color: #9a8551; }
 .mu-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 2px 10px; padding: 10px 14px; border-radius: 14px;
   background: var(--gold-soft); color: var(--gold-ink); font-size: .9rem; line-height: 1.7; }
@@ -81,11 +83,11 @@
 @media (max-width: 480px) {
   .mu-reps { grid-template-columns: 1fr; }
   .mu-bar .btn.primary { width: 100%; }
-  .mu-page { padding: 18px 10px 30px; }
+  .mu-page { padding: 10px 8px 24px; }
 }
 @media print {
   .mu-top, .mu-nav, .mu-bar, .mu-note { display: none !important; }
-  .mu-page { box-shadow: none; background: #fff; }
+  .mu-page { box-shadow: none; background: #fff; margin: 0; }
 }
 
 /* زرّا فتح وجهي اليوم في بطاقة «الحفظ الجديد» بخطة اليوم */
