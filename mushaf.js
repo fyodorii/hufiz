@@ -122,26 +122,16 @@ const Mushaf = (() => {
   /* إطار اسم السورة: رسمٌ واحد بألوان مطابع المصحف المعروفة، يختار القارئ منها */
   const BANDS = [
     { id: 'hafs', name: 'حفص', frame: '#1f6b4f', edge: '#14432f', leaf: '#2f8a66', flower: '#e9c6d2', gold: '#d8c79a', ink: '#14432f' },
-    { id: 'plain', name: 'الافتراضي', frame: '#fdf6e3', edge: '#b08f4f', leaf: '#f6edd6', flower: '#efe0bd', gold: '#b08f4f', ink: '#8a6d3b' },
-    { id: 'madinah', name: 'مصحف المدينة · الكبير', frame: '#2f7fb5', edge: '#174b70', leaf: '#4f9fd0', flower: '#f3e2c0', gold: '#dbe9f4', ink: '#174b70' },
-    { id: 'mumtaz', name: 'مصحف المدينة · الممتاز', frame: '#3f8a63', edge: '#1d4f38', leaf: '#59a87c', flower: '#e8b45a', gold: '#f0dfb4', ink: '#1d4f38' },
-    { id: 'qaloon', name: 'قالون', frame: '#1f3f73', edge: '#122749', leaf: '#3a5e99', flower: '#e8c2d4', gold: '#cdd9ee', ink: '#122749' },
-    { id: 'duri', name: 'الدوري', frame: '#4b2f23', edge: '#2b1a12', leaf: '#6d4a36', flower: '#9ec6de', gold: '#c9a66b', ink: '#2b1a12' },
-    { id: 'sousi', name: 'السوسي', frame: '#17306b', edge: '#0d1c42', leaf: '#2c4a90', flower: '#dfc6a8', gold: '#b9c6e4', ink: '#0d1c42' },
-    { id: 'shuba', name: 'شعبة', frame: '#8c2232', edge: '#57101c', leaf: '#ab3c4b', flower: '#f0d7a6', gold: '#e3b9a0', ink: '#57101c' },
     { id: 'warsh', name: 'ورش', frame: '#c98ba4', edge: '#7d4257', leaf: '#dba8bc', flower: '#9ec6de', gold: '#f2dce6', ink: '#7d4257' },
   ];
   const band = () => BANDS.find(t => t.id === S.band) || BANDS[0];
 
-  /* لون ورق الوجه. في الألوان الداكنة تُقلب ألوان السطور وحدها، فيضيء الحرف ويبقى
-     بند السورة ورقم الوجه على ألوانهما. */
+  /* لون ورق الوجه */
   const PAPERS = [
     { id: 'cream', name: 'كريمي', bg: '#fdf6e3', ink: '#111c33' },
     { id: 'white', name: 'أبيض', bg: '#fffdf8', ink: '#111c33' },
     { id: 'sand', name: 'رملي', bg: '#f1e4ca', ink: '#2b2317' },
     { id: 'mint', name: 'أخضر فاتح', bg: '#e9f1ea', ink: '#13261c' },
-    { id: 'grey', name: 'رمادي داكن', bg: '#2b2f33', ink: '#ece7da', dark: true },
-    { id: 'night', name: 'ليلي', bg: '#15171a', ink: '#ece7da', dark: true },
   ];
   const paper = () => PAPERS.find(t => t.id === S.paper) || PAPERS[0];
 
@@ -260,7 +250,6 @@ const Mushaf = (() => {
         scr.style.setProperty('--paper', w.bg);
         scr.style.setProperty('--mink', w.ink);
       }
-      document.body.classList.toggle('mu-dark', !!w.dark);
       document.body.style.background = w.bg;
       view.querySelectorAll('.mu-band').forEach(n => {
         n.querySelector('svg')?.remove();
@@ -311,7 +300,7 @@ const Mushaf = (() => {
           <div class="mu-meta"><span>${names.join(' · ')}</span><span>الجزء ${ORD[meta.j] || toAr(meta.j || '')}، الحزب ${toAr(meta.h || '')}</span></div>
           ${ok ? '' : `<p class="mu-note">${ico('alert')} خط هذا الوجه لم يصل بعد؛ يحتاج اتصالاً مرة واحدة ثم يبقى على جهازك.</p>`}
           ${ok === 'plain' && S.tajweed ? `<p class="mu-note">${ico('info')} ألوان التجويد لهذا الوجه لم تصل بعد؛ يُعرض بالخط العادي.</p>` : ''}
-          <div class="mu-page${S.scale > 1.01 ? ' zoomed' : ''}" style="--mu-scale:${S.scale}">
+          <div class="mu-page" style="--mu-scale:1">
             <div class="mu-sheet" style="font-family:${family(page)}">${sheet(rows)}</div>
           </div>
           <div class="mu-foot ${page % 2 ? 'right' : 'left'}">
@@ -321,7 +310,9 @@ const Mushaf = (() => {
         ${bars()}`;
       dress();
       paint();
+      /* يُقاس الوجه أولاً وهو بحجمه، ثم يُطبَّق التكبير المحفوظ عليه */
       fit();
+      zoom(S.scale);
       document.fonts?.ready?.then(refit);
       setTimeout(refit, 400);
     };
@@ -354,7 +345,7 @@ const Mushaf = (() => {
     /* التكبير بالقرص بإصبعين (التطبيق يمنع تكبير المتصفح نفسه، فنكبّر نحن)،
        والسحب أفقياً يقلّب الأوجه */
     const zoom = (v, tell) => {
-      const n = Math.round(Math.max(0.8, Math.min(4, v)) * 100) / 100;
+      const n = Math.round(Math.max(0.8, Math.min(2.5, v)) * 100) / 100;
       const moved = n !== S.scale;
       S.scale = n;
       const box = view.querySelector('.mu-page');
@@ -482,7 +473,7 @@ const Mushaf = (() => {
       destroy() {
         watch = null;
         stop();
-        document.body.classList.remove('mu-read', 'mu-hide', 'mu-dark');
+        document.body.classList.remove('mu-read', 'mu-hide');
         document.body.style.background = '';
         removeEventListener('resize', refit);
         document.fonts?.removeEventListener?.('loadingdone', refit);
