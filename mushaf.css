@@ -1,96 +1,99 @@
 /* =====================================================================
-   المصحف: الوجه كما يُطبع — إطار الصفحة، وسطورها ممدودة كسطور المصحف،
-   وبند السورة والبسملة، وشريط التلاوة والتكرار. (mushaf.js)
+   المصحف: الشاشة كلها وجهٌ من مصحف المدينة — سطر الجزء والحزب في أعلاه،
+   وبند السورة المزخرف، وسطوره كسطور المصحف، ورقم الوجه في إطاره أسفله.
+   وأدوات القراءة تظهر وتختفي بلمسة على الوجه. (mushaf.js)
    ===================================================================== */
-.mu-wrap { padding-bottom: 28px; }
 
-/* ---------- الشريط العلوي ---------- */
-.mu-top { display: flex; align-items: center; gap: 10px; padding: 14px 0 12px; }
-.mu-top .icon-btn { width: 42px; height: 42px; flex: none; }
-.mu-top .icon-btn.on { background: var(--emerald); border-color: var(--emerald); color: #fff; }
-.mu-title { flex: 1; min-width: 0; text-align: center; line-height: 1.35; }
-.mu-title b { display: block; font-family: var(--f-ar); font-size: 1.4rem; color: var(--emerald-dark); }
-.mu-title small { display: block; color: var(--muted); font-weight: 700; font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mu-tools { display: flex; gap: 6px; flex: none; }
-.mu-tools .icon-btn { font-weight: 900; }
+/* أثناء القراءة: الشاشة للمصحف وحده — لا شريط التطبيق ولا شريط الأقسام */
+body.mu-read .appbar, body.mu-read .tabbar, body.mu-read footer.site { display: none !important; }
+body.mu-read { padding-bottom: 0 !important; background: #fdf6e3; }
+body.mu-read::before { display: none !important; }
+body.mu-read .view { padding-bottom: 0; }
 
-/* ---------- الوجه ---------- */
-/* الوجه بلا إطار، يملأ عرض الشاشة كصفحة المصحف */
-.mu-page {
-  position: relative; padding: 12px 10px 26px; background: #fffdf7; overflow: hidden;
-  margin: 0 calc(-1 * max(16px, env(safe-area-inset-right))) 14px calc(-1 * max(16px, env(safe-area-inset-left)));
-  box-shadow: 0 1px 0 rgba(60, 45, 10, .08), 0 -1px 0 rgba(60, 45, 10, .08);
-  touch-action: pan-y; /* القرص بالإصبعين للتكبير يُدار في mushaf.js */
+.mu-screen {
+  --paper: #fdf6e3;
+  --mink: #111c33;
+  /* الشاشة بقدر الجهاز تماماً، فيكون ما بقي للوجه معلوماً ويُقاس عليه حجم الخط */
+  position: relative; height: 100vh; height: 100dvh; overflow: hidden; background: var(--paper); color: var(--mink);
+  display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 8px) max(8px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(8px, env(safe-area-inset-left));
+  touch-action: pan-y;
 }
-.mu-page { overflow-x: auto; }
-.mu-page.busy { display: grid; place-items: center; min-height: 40vh; color: var(--muted); }
-/* السطر يُمدّ إلى عرض الوجه كما في المصحف المطبوع */
-/* الحجم: عرض الشاشة أساساً، ثم يصغّره --mu-fit ليظهر الوجه كاملاً بلا تمرير، ويكبّره زرّا التكبير */
-.mu-sheet { font-size: calc(26px * var(--mu-fit, 1) * var(--mu-scale, 1)); color: #11213f; font-weight: 400; font-synthesis: none; }
-/* السطر سطرٌ واحد أبداً: لو انكسر لركب على ما تحته. وحجم الخط يُضبط في mushaf.js
-   ليتّسع أعرضُ سطر في الوجه. والهوامش الرأسية لهذه الخطوط واسعة، فهذا أقلّ ارتفاع لا تتلامس عنده. */
-.mu-line { display: block; white-space: nowrap; height: 2.75em; line-height: 2.75em; text-align: justify; text-align-last: justify; word-spacing: 0; letter-spacing: 0; }
+
+/* سطر أعلى الوجه: السورة يميناً، والجزء والحزب يساراً، كما في المصحف */
+.mu-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-family: var(--f-ar); font-size: .95rem; color: #6b5a33; padding: 2px 6px 6px; }
+
+/* الوجه */
+/* min-height: 0 ليكون ارتفاع الصندوق هو المتاح فعلاً، فيُقاس عليه حجم الخط */
+.mu-page { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 2px 4px; }
+.mu-page.busy { align-items: center; justify-content: center; color: #8a7a52; }
+.mu-sheet { font-size: calc(26px * var(--mu-fit, 1) * var(--mu-scale, 1)); font-weight: 400; font-synthesis: none; }
+/* السطر سطرٌ واحد أبداً: لو انكسر لركب على ما تحته؛ وحجمه يُضبط في mushaf.js ليتّسع أعرضُ سطر */
+.mu-line { display: block; white-space: nowrap; height: 2.75em; line-height: 2.75em;
+  text-align: justify; text-align-last: justify; word-spacing: 0; letter-spacing: 0; }
 .mu-line:last-of-type { text-align-last: center; }
-.mu-ayah { cursor: pointer; border-radius: 6px; transition: background .15s, color .15s; }
-.mu-ayah.sel { background: rgba(184, 151, 90, .22); }
-.mu-ayah.now { background: rgba(63, 122, 106, .18); box-shadow: 0 0 0 2px rgba(63, 122, 106, .3); }
-/* بند اسم السورة والبسملة */
-.mu-band { margin: 6px 0 2px; padding: 6px 10px; border-radius: 10px; text-align: center;
-  background: linear-gradient(180deg, #f6edd6, #efe2c2); border: 1px solid #d8c79a; }
-.mu-band span { font-family: var(--f-ar); font-size: .95em; font-weight: 700; color: #7a5c20; }
-.mu-bsml { text-align: center; font-family: var(--f-q); font-size: 1em; line-height: 2.2; color: #11213f; }
-.mu-foot { position: absolute; inset-inline: 0; bottom: 6px; text-align: center; font-family: var(--f-ar);
-  font-size: .9rem; color: #9a8551; }
-.mu-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 2px 10px; padding: 10px 14px; border-radius: 14px;
-  background: var(--gold-soft); color: var(--gold-ink); font-size: .9rem; line-height: 1.7; }
+.mu-ayah { cursor: pointer; border-radius: 6px; transition: background .15s; }
+.mu-ayah.sel { background: rgba(176, 144, 79, .22); }
+.mu-ayah.now { background: rgba(31, 107, 79, .16); box-shadow: 0 0 0 2px rgba(31, 107, 79, .25); }
+
+/* بند السورة: إطار مزخرف كما في المصحف */
+.mu-band { position: relative; margin: .3em auto .2em; width: 100%; height: 2.5em; display: grid; place-items: center; }
+.mu-band svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mu-band span { position: relative; font-family: var(--f-ar); font-size: 1.05em; font-weight: 700; color: #14432f; line-height: 1; }
+.mu-bsml { text-align: center; font-family: var(--f-q); font-size: 1em; line-height: 2.2; color: var(--mink); }
+
+/* رقم الوجه في إطاره */
+.mu-badge { position: relative; width: 108px; height: 30px; margin: 4px auto 0; display: grid; place-items: center; }
+.mu-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mu-badge b { position: relative; font-family: var(--f-ar); font-size: .95rem; font-weight: 400; color: #14432f; }
+
+.mu-note { display: flex; align-items: flex-start; gap: 8px; margin: 6px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(176, 144, 79, .14); color: #6b5a33; font-size: .9rem; line-height: 1.7; }
 .mu-note .ico { flex: none; margin-top: .2em; }
-.mu-err { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 26px 18px; }
-.mu-err .ico { width: 34px; height: 34px; color: var(--gold); }
+.mu-err { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 30px 18px; color: #6b5a33; }
+.mu-err .ico { width: 34px; height: 34px; }
+.mu-err .mu-btn { width: auto; padding: 0 18px; height: 44px; }
 
-/* ---------- التنقل بين الأوجه ---------- */
-.mu-nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; margin-bottom: 16px; }
-.mu-nav .btn { min-width: 0; }
-.mu-nav .btn:first-child .ico { transform: scaleX(-1); }
-.mu-jump { display: flex; gap: 6px; }
-.mu-jump input { width: 4.6ch; text-align: center; font-family: var(--f-ar); font-size: 1.15rem; font-weight: 700;
-  color: var(--emerald-dark); background: rgba(255, 255, 255, .75); border: 1px solid var(--border); border-radius: 12px; padding: 0 6px; }
-.mu-jump .btn { flex: none; padding: 9px 12px; }
-
-/* ---------- التلاوة والتكرار ---------- */
-.mu-bar { padding: 14px 16px; }
-.mu-bar-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.mu-rec { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 170px; line-height: 1.35; }
-.mu-rec .ico { width: 1.5em; height: 1.5em; color: var(--emerald); flex: none; }
-.mu-rec b { display: block; font-size: .98rem; }
-.mu-rec small { display: block; color: var(--muted); font-size: .82rem; }
-.mu-bar .btn.primary { min-width: 160px; }
-.mu-bar .btn.primary.on { background: linear-gradient(180deg, #c3a467, #a8873f); color: #2d2208; }
-.mu-reps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-.mu-rep { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px;
-  border-radius: 14px; background: rgba(255, 255, 255, .6); border: 1px solid var(--border); font-weight: 700; font-size: .9rem; }
-.mu-step { display: inline-flex; align-items: center; gap: 2px; background: var(--mint); border-radius: 12px; padding: 2px; }
-.mu-step button { width: 30px; height: 30px; border: 0; border-radius: 9px; background: #fff; color: var(--emerald-dark);
-  font-size: 1.05rem; font-weight: 900; cursor: pointer; }
-.mu-step b { min-width: 26px; text-align: center; font-size: .95rem; }
-.mu-sel { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+/* ---------- الأدوات: تظهر وتختفي بلمسة على الوجه ---------- */
+.mu-bar { position: fixed; inset-inline: 0; z-index: 60; display: flex; align-items: center; gap: 8px;
+  padding: 10px max(10px, env(safe-area-inset-right)) 10px max(10px, env(safe-area-inset-left));
+  background: rgba(253, 246, 227, .97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: transform .25s ease, opacity .25s ease; }
+.mu-bar.top { top: 0; padding-top: calc(env(safe-area-inset-top) + 8px); box-shadow: 0 1px 0 rgba(107, 90, 51, .16); }
+.mu-bar.bottom { bottom: 0; padding-bottom: calc(env(safe-area-inset-bottom) + 8px); box-shadow: 0 -1px 0 rgba(107, 90, 51, .16); flex-wrap: wrap; justify-content: center; }
+body.mu-hide .mu-bar.top { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+body.mu-hide .mu-bar.bottom { transform: translateY(100%); opacity: 0; pointer-events: none; }
+.mu-bar .mu-name { flex: 1; min-width: 0; text-align: center; font-family: var(--f-ar); font-size: 1.15rem; color: #14432f;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-btn { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 13px;
+  background: rgba(31, 107, 79, .1); color: #14432f; font-weight: 800; font-size: .95rem; cursor: pointer; }
+.mu-btn.on { background: #1f6b4f; color: #fdf6e3; }
+.mu-btn.wide { width: auto; padding: 0 14px; gap: 7px; display: inline-flex; align-items: center; }
+.mu-btn:disabled { opacity: .35; }
+.mu-btn .ico { width: 20px; height: 20px; }
+.mu-prev .ico { transform: scaleX(-1); }
+.mu-jump { display: flex; gap: 6px; align-items: center; }
+.mu-jump input { width: 4.4ch; height: 42px; text-align: center; font-family: var(--f-ar); font-size: 1.05rem; font-weight: 700;
+  color: #14432f; background: rgba(31, 107, 79, .08); border: 0; border-radius: 13px; }
+.mu-reps { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+  font-size: .84rem; color: #6b5a33; }
+.mu-rep { display: inline-flex; align-items: center; gap: 6px; }
+.mu-step { display: inline-flex; align-items: center; gap: 2px; background: rgba(31, 107, 79, .08); border-radius: 10px; padding: 2px; }
+.mu-step button { width: 26px; height: 26px; border: 0; border-radius: 8px; background: #fdf6e3; color: #14432f;
+  font-size: 1rem; font-weight: 900; cursor: pointer; }
+.mu-step b { min-width: 22px; text-align: center; font-size: .88rem; color: #14432f; }
+.mu-sel { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  font-size: .84rem; color: #6b5a33; }
 .mu-sel:empty { display: none; }
-.mu-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
-  background: var(--gold-soft); color: var(--gold-ink); font-weight: 800; font-size: .86rem; }
-.mu-chip .ico { width: 1.05em; height: 1.05em; }
-.mu-hint { display: flex; align-items: flex-start; gap: 7px; margin-top: 12px; color: var(--muted); font-size: .85rem; line-height: 1.7; }
-.mu-hint .ico { flex: none; margin-top: .2em; }
-
-@media (max-width: 480px) {
-  .mu-reps { grid-template-columns: 1fr; }
-  .mu-bar .btn.primary { width: 100%; }
-  .mu-page { padding: 10px 8px 24px; }
-}
-@media print {
-  .mu-top, .mu-nav, .mu-bar, .mu-note { display: none !important; }
-  .mu-page { box-shadow: none; background: #fff; margin: 0; }
-}
+.mu-sel b { color: #14432f; }
 
 /* زرّا فتح وجهي اليوم في بطاقة «الحفظ الجديد» بخطة اليوم */
 .t-open { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .t-open-l { flex-basis: 100%; font-size: .82rem; font-weight: 800; color: var(--muted); }
 .t-open .btn { flex: 1 1 110px; white-space: nowrap; }
+
+@media print {
+  .mu-bar { display: none !important; }
+  .mu-screen { background: #fff; min-height: 0; }
+}

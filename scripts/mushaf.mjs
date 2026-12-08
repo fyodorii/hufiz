@@ -5,7 +5,7 @@
 //   node scripts/mushaf.mjs            # all the pages
 //   node scripts/mushaf.mjs 1 10       # a range, while trying
 //
-// Each page is a list of its lines, in order:
+// Each page is { j: juz, h: hizb, s: surah of its first line, l: its lines }, and a line is:
 //   ["s", surah]  a surah's name band        ["b"]  the basmala
 //   ["t", [[verse, codes], …]]  a line, in the pieces of the verses it holds ("2:255"), so a
 //                               verse can be lit while it is recited and repeated on its own
@@ -77,8 +77,11 @@ function lines(verses) {
 
 const pages = {};
 for (let n = from; n <= to; n++) {
-  pages[n] = lines(await page(n));
-  if (!pages[n].length) throw new Error(`page ${n} came back empty`);
+  const verses = await page(n);
+  const last = verses[verses.length - 1];
+  // The juz and the hizb the page ends in, as the printed mushaf heads its pages.
+  pages[n] = { j: last.juz_number, h: last.hizb_number, s: Number(verses[0].verse_key.split(':')[0]), l: lines(verses) };
+  if (!pages[n].l.length) throw new Error(`page ${n} came back empty`);
   if (n % 25 === 0 || n === to) process.stdout.write(`\r${n} / ${to}`);
   await sleep(120); // easy on the API
 }
