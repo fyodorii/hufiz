@@ -41,7 +41,7 @@ body.mu-read .view { padding-bottom: 0; }
 .mu-page.busy { align-items: center; justify-content: center; color: #8a7a52; }
 .mu-sheet { font-size: calc(26px * var(--mu-fit, 1) * var(--mu-scale, 1)); font-weight: 400; font-synthesis: none; }
 /* السطر سطرٌ واحد أبداً: لو انكسر لركب على ما تحته؛ وحجمه يُضبط في mushaf.js ليتّسع أعرضُ سطر */
-.mu-line { display: block; white-space: nowrap; height: 2.75em; line-height: 2.75em;
+.mu-line { display: block; white-space: nowrap; height: 2.1em; line-height: 2.1em;
   text-align: justify; text-align-last: justify; word-spacing: 0; letter-spacing: 0; }
 .mu-line:last-of-type { text-align-last: center; }
 .mu-ayah { cursor: pointer; border-radius: 6px; transition: background .15s; }
