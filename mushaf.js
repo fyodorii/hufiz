@@ -228,27 +228,39 @@ const Mushaf = (() => {
       </div>`;
       paint();
       fit();
+      /* ومرة بعد استقرار الخطوط، فمقاسات الحروف تتغيّر عند وصول خط الوجه */
+      document.fonts?.ready?.then(refit);
+      setTimeout(refit, 400);
     };
 
-    /* الوجه كاملاً في الشاشة: يُصغَّر الخط بقدر ما يلزم، ويبقى التكبير فوق ذلك بيد القارئ */
+    /* الوجه كاملاً في الشاشة: يُصغَّر الخط حتى يتّسع أعرضُ سطر في عرض الوجه (وإلا انكسر السطر
+       وركب على ما تحته)، ثم حتى يتّسع طول الوجه في الشاشة. والتكبير فوق ذلك بيد القارئ. */
     const fit = () => {
       const box = view.querySelector('.mu-page');
       const sh = view.querySelector('.mu-sheet');
-      if (!box || !sh) return;
+      if (!box || !sh || !sh.clientWidth) return;
       box.style.setProperty('--mu-fit', 1);
+      /* العرض: أعرض سطر (السطر لا ينكسر، فعرضه الحقيقي scrollWidth) */
+      let widest = 0;
+      for (const l of sh.querySelectorAll('.mu-line')) widest = Math.max(widest, l.scrollWidth);
+      let f = widest ? Math.min(1, sh.clientWidth / widest) : 1;
+      box.style.setProperty('--mu-fit', f.toFixed(4));
+      /* الطول: هوامش الوجه لا تصغر مع الخط، فنقيس مرتين ليستقرّ المقاس */
       const bar = document.querySelector('.tabbar');
       const under = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().height : 0;
       const room = innerHeight - box.getBoundingClientRect().top - under - 16;
-      if (room < 160 || !sh.getBoundingClientRect().height) return;
-      /* هوامش الوجه لا تصغر مع الخط، فنقيس مرتين ليستقرّ المقاس */
+      if (room < 160) return;
       for (let i = 0; i < 2; i++) {
         const h = box.getBoundingClientRect().height;
         if (h <= room) break;
-        const now = Number(box.style.getPropertyValue('--mu-fit')) || 1;
-        box.style.setProperty('--mu-fit', Math.max(0.45, now * (room / h)).toFixed(3));
+        f = Math.max(0.3, f * (room / h));
+        box.style.setProperty('--mu-fit', f.toFixed(4));
       }
     };
-    addEventListener('resize', fit);
+    /* الخط يصل بعد الرسم أحياناً فتتغيّر مقاسات السطور، فيُعاد الضبط حينئذ */
+    const refit = () => { if (view.isConnected) fit(); };
+    addEventListener('resize', refit);
+    document.fonts?.addEventListener?.('loadingdone', refit);
 
     const go = n => {
       const p = Math.max(1, Math.min(PAGES, n));
@@ -319,7 +331,8 @@ const Mushaf = (() => {
       destroy() {
         watch = null;
         stop();
-        removeEventListener('resize', fit);
+        removeEventListener('resize', refit);
+        document.fonts?.removeEventListener?.('loadingdone', refit);
         view.onclick = view.onsubmit = null;
       },
     };
