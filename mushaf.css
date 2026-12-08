@@ -47,8 +47,8 @@ body.mu-read .view { padding-bottom: 0; }
 .mu-ayah { cursor: pointer; }
 /* لا يُظلَّل على الآية بصندوق — فالصندوق يركب السطور ويشوّه الوجه —
    وإنما يُعلَّم المتلوُّ منها بخطٍّ رفيق تحته، والتلاوة تمضي معها آيةً آيةً */
-.mu-ayah.now { text-decoration: underline; text-decoration-color: rgba(31, 107, 79, .5);
-  text-decoration-thickness: .05em; text-underline-offset: .3em; }
+.mu-ayah.now { text-decoration: underline; text-decoration-color: rgba(31, 107, 79, .55);
+  text-decoration-thickness: 1.5px; text-underline-offset: .35em; text-decoration-skip-ink: none; }
 
 /* بند السورة: إطار مزخرف كما في المصحف */
 .mu-band { position: relative; margin: .3em auto .2em; width: 100%; height: 2.5em; display: grid; place-items: center; }
