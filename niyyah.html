@@ -497,7 +497,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
   addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
-      .then(reg => { reg.update().catch(() => {}); })
+      .then(reg => {
+        const look = () => { reg.update().catch(() => {}); };
+        look();
+        /* التطبيق يبقى مفتوحاً في الجوال أياماً، فيُتفقَّد التحديث كلما رجع القارئ إليه */
+        let last = Date.now();
+        const again = () => {
+          if (document.visibilityState !== 'visible' || Date.now() - last < 30000) return;
+          last = Date.now();
+          look();
+        };
+        document.addEventListener('visibilitychange', again);
+        addEventListener('focus', again);
+        setInterval(again, 60000);
+      })
       .catch(() => {});
   });
 }
