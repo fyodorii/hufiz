@@ -491,6 +491,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mushaf.css">
 </head>
 <body>
 
@@ -833,6 +834,11 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 </section>
 
 <!-- =====================================================================
+     المصحف — وجه كامل بخط المجمع مع التجويد والتلاوة (mushaf.js)
+     ===================================================================== -->
+<section class="view" id="v-mushaf" data-title="المصحف"></section>
+
+<!-- =====================================================================
      المصادر
      ===================================================================== -->
 <section class="view" id="v-sources" data-title="المصادر">
@@ -911,6 +917,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 <div class="toast" id="toast" role="status"></div>
 <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
 
+<script src="mushaf.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -1187,7 +1194,8 @@ const Plan = (() => {
     let h = '<div class="tasks-grid">';
     if (e.wajhFrom) {
       h += `<div class="t-card surah"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg></span><span class="t-title">السورة</span></div><div class="t-body">${e.surah}</div><div class="t-sub">الوجه ${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div></div>`;
-      h += `<div class="t-card hifz"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg></span><span class="t-title">الحفظ الجديد</span></div><div class="t-body">${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div><span class="t-count tc-green">جديد</span><div class="t-sub">سماع · تفسير · تسجيل · تكرار</div></div>`;
+      h += `<div class="t-card hifz"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg></span><span class="t-title">الحفظ الجديد</span></div><div class="t-body">${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div><span class="t-count tc-green">جديد</span><div class="t-sub">سماع · تفسير · تسجيل · تكرار</div>
+        <div class="t-open"><span class="t-open-l">افتح في المصحف:</span>${[...new Set([e.wajhFrom, e.wajhTo])].map(p => `<a class="btn primary sm" href="#/mushaf/${p}">${Shell.icon('mushaf')} الوجه ${toAr(p)}</a>`).join('')}</div></div>`;
     }
     if (e.repeatYesterday) {
       const yd = PLAN[d - 2];
@@ -1280,7 +1288,9 @@ const Plan = (() => {
     const tasks = applicableKeys(d).map(key => ({ k: key.slice(key.indexOf('-') + 1), done: !!(state.checks[key] && state.checks[key].done) }));
     return { day: d, total: PLAN.length, surah: e.surah, done: doneCount(), entry: e, prev: PLAN[d - 2] || null, tasks, memo: memorized(d) };
   };
-  return { init, tab, summary };
+  /* اسم السورة برقمها — يستعمله المصحف في بند السورة */
+  const surahName = n => (SURAHS[n - 1] || [])[2] || '';
+  return { init, tab, summary, surahName };
 })();
 
 /* =====================================================================
@@ -1708,14 +1718,16 @@ const Home = (() => {
    التوجيه بين الصفحات
    ===================================================================== */
 const Router = (() => {
-  const VIEWS = ['home', 'plan', 'takrar', 'sources'];
+  const VIEWS = ['home', 'plan', 'takrar', 'sources', 'mushaf'];
   let cur = null;
+  let page = null; /* شاشة المصحف المفتوحة، لإغلاق تلاوتها عند الخروج */
   function go() {
     let [view, sub] = location.hash.replace(/^#\/?/, '').split('/');
     /* صفحة النية أصبحت ملفًّا مستقلًّا؛ نحوّل الروابط القديمة إليها */
     if (view === 'mind') { location.replace('niyyah.html'); return; }
     if (!VIEWS.includes(view)) view = 'home';
     if (cur === 'takrar' && view !== 'takrar') Takrar.onLeave();
+    if (cur === 'mushaf' && view !== 'mushaf') { page?.destroy?.(); page = null; }
     const changed = view !== cur;
     cur = view;
     VIEWS.forEach(v => $('v-' + v).classList.toggle('active', v === view));
@@ -1724,6 +1736,7 @@ const Router = (() => {
     if (view === 'plan') Plan.tab(sub || 'today');
     if (view === 'home') Home.render();
     if (view === 'sources') Sources.build();
+    if (view === 'mushaf') { page?.destroy?.(); page = Mushaf.render($('v-mushaf'), sub); }
     const t = $('v-' + view).dataset.title;
     document.title = view === 'home' ? t : t + ' · حفظ القرآن الكريم';
     if (changed) scrollTo({ top: 0 });
