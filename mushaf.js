@@ -196,7 +196,8 @@ const Mushaf = (() => {
     const chosen = () => {
       const all = ayat(rows);
       if (!sel.length) return all;
-      if (!sel[1]) return [sel[0]];
+      /* آيةٌ واحدةٌ مختارة: تمضي التلاوة منها إلى آخر الوجه، لا تقف عندها */
+      if (!sel[1]) { const i = all.indexOf(sel[0]); return i < 0 ? [sel[0]] : all.slice(i); }
       const a = order(sel[0]), b = order(sel[1]);
       return all.slice(Math.min(a, b), Math.max(a, b) + 1);
     };
@@ -212,10 +213,6 @@ const Mushaf = (() => {
       <div class="mu-sel" data-sel></div>
       <div class="mu-bar bottom">
         <span class="mu-at"><b>${toAr(page)}</b><small>الصفحة</small></span>
-        <span class="mu-zoom">
-          <button data-z="1" aria-label="تكبير">+</button>
-          <button data-z="-1" aria-label="تصغير">−</button>
-        </span>
         <span class="mu-at end"><b>${surahName(meta.s || 1)}</b><small>الجزء ${toAr(meta.j || '')}</small></span>
       </div>
       <div class="mu-pick" data-tools-sheet hidden>
@@ -277,11 +274,24 @@ const Mushaf = (() => {
       if (bt) bt.innerHTML = bandSvg(t, 'b');
     };
 
+    let lit = '';
     const paint = () => {
       view.querySelectorAll('.mu-ayah').forEach(n => {
         n.classList.toggle('now', n.dataset.a === A.key);
         n.classList.toggle('sel', inSel(n.dataset.a));
       });
+      /* مكبَّراً لا يسع الوجهُ الشاشةَ، فيسير معه الوجه كلما انتقلت التلاوة إلى آية */
+      if (A.key && A.key !== lit) {
+        lit = A.key;
+        const box = view.querySelector('.mu-page.zoomed');
+        const at = box && view.querySelector(`.mu-ayah[data-a="${A.key}"]`);
+        if (at) {
+          const r = at.getBoundingClientRect(), b = box.getBoundingClientRect();
+          if (r.top < b.top + 8 || r.bottom > b.bottom - 8)
+            box.scrollTop += r.top - b.top - b.height / 3;
+        }
+      }
+      if (!A.key) lit = '';
       const b = el('[data-tools-sheet] [data-play]');
       if (b) b.innerHTML = `${ico(A.playing ? 'pause' : 'play')}<span>${A.playing ? 'إيقاف' : sel[1] ? 'المقطع' : sel.length ? 'الآية' : 'استمع'}</span>`;
       const box = el('[data-sel]');
@@ -336,6 +346,7 @@ const Mushaf = (() => {
       setTimeout(refit, 400);
     };
 
+    const LEAD = 2.1, LEAD_MAX = 2.6;
     /* الوجه كاملاً في الشاشة: يُصغَّر الخط حتى يتّسع أعرضُ سطر عرضاً، ثم حتى يتّسع الوجه طولاً */
     const fit = () => {
       const box = view.querySelector('.mu-page');
@@ -350,6 +361,11 @@ const Mushaf = (() => {
       box.style.setProperty('--mu-fit', f.toFixed(4));
       const room = box.clientHeight;
       if (!room) return;
+      /* ما بين السطور كالمصحف المطبوع، ويتّسع قليلاً ليملأ الوجه الشاشة فلا يبقى بياض */
+      box.style.setProperty('--mu-lead', LEAD);
+      const tall = sh.getBoundingClientRect().height;
+      if (tall && tall < room)
+        box.style.setProperty('--mu-lead', Math.min(LEAD_MAX, LEAD * room / tall).toFixed(3));
       for (let i = 0; i < 2; i++) {
         const h = sh.getBoundingClientRect().height;
         if (h <= room) break;
@@ -373,7 +389,9 @@ const Mushaf = (() => {
         /* مكبَّراً لا يتّسع الوجه للشاشة، فيُسحب بالإصبع في الجهتين بدل أن يُقَصّ */
         const was = box.classList.contains('zoomed');
         box.classList.toggle('zoomed', n > 1.01);
-        if (was && n <= 1.01) { box.scrollTop = 0; fit(); }
+        /* كبّر أو صغّر، يبدأ الوجه من أوله: لا يبقى القارئ في وسط ما كان يقرؤه */
+        box.scrollTop = 0;
+        if (was && n <= 1.01) fit();
       }
       if (tell && moved && typeof UI !== 'undefined') UI.toast(`حجم الوجه ${toAr(Math.round(n * 100))}٪`);
     };
@@ -418,8 +436,6 @@ const Mushaf = (() => {
     watch = () => { if (view.isConnected) paint(); };
 
     view.onclick = e => {
-      const z = e.target.closest('[data-z]');
-      if (z) { zoom(S.scale + Number(z.dataset.z) * 0.1, true); keep(); return; }
       if (e.target.closest('[data-tj]')) { S.tajweed = !S.tajweed; keep(); return draw(); }
       /* الورقتان: المظهر، والتلاوة والانتقال */
       if (e.target.closest('[data-pick]')) { el('[data-sheet]').hidden = false; return; }
@@ -469,7 +485,7 @@ const Mushaf = (() => {
         /* اختيار آية يُظهر الأدوات، ففيها التلاوة والتكرار واسم المختار */
         document.body.classList.remove('mu-hide');
         paint();
-        if (sel.length === 1) play([sel[0]], S.each, 1);
+        if (sel.length === 1) play(chosen(), S.each, 1);
         else if (sel.length === 2) play(chosen(), S.each, S.rounds);
         else stop();
         return;
