@@ -20,12 +20,14 @@
   box-shadow: 0 0 0 1px #d8c79a, 0 0 0 6px #fffdf7, 0 0 0 7px #c9b37a, 0 16px 34px -20px rgba(60, 45, 10, .5);
   margin: 4px 2px 18px; overflow: hidden;
 }
+.mu-page { overflow-x: auto; }
 .mu-page.busy { display: grid; place-items: center; min-height: 40vh; color: var(--muted); }
 /* السطر يُمدّ إلى عرض الوجه كما في المصحف المطبوع */
 /* الحجم: عرض الشاشة أساساً، ثم يصغّره --mu-fit ليظهر الوجه كاملاً بلا تمرير، ويكبّره زرّا التكبير */
-.mu-sheet { font-size: calc(min(5.6vw, 30px) * var(--mu-fit, 1) * var(--mu-scale, 1)); color: #11213f; font-weight: 400; font-synthesis: none; }
-/* خطوط المصحف ذات هوامش رأسية واسعة؛ هذا أقل ارتفاع لا تتلامس عنده السطور */
-.mu-line { display: block; height: 2.75em; line-height: 2.75em; text-align: justify; text-align-last: justify; word-spacing: 0; letter-spacing: 0; }
+.mu-sheet { font-size: calc(26px * var(--mu-fit, 1) * var(--mu-scale, 1)); color: #11213f; font-weight: 400; font-synthesis: none; }
+/* السطر سطرٌ واحد أبداً: لو انكسر لركب على ما تحته. وحجم الخط يُضبط في mushaf.js
+   ليتّسع أعرضُ سطر في الوجه. والهوامش الرأسية لهذه الخطوط واسعة، فهذا أقلّ ارتفاع لا تتلامس عنده. */
+.mu-line { display: block; white-space: nowrap; height: 2.75em; line-height: 2.75em; text-align: justify; text-align-last: justify; word-spacing: 0; letter-spacing: 0; }
 .mu-line:last-of-type { text-align-last: center; }
 .mu-ayah { cursor: pointer; border-radius: 6px; transition: background .15s, color .15s; }
 .mu-ayah.sel { background: rgba(184, 151, 90, .22); }
