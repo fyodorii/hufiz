@@ -27,9 +27,13 @@ body.mu-read .view { padding-bottom: 0; }
 /* الوجه */
 /* min-height: 0 ليكون ارتفاع الصندوق هو المتاح فعلاً، فيُقاس عليه حجم الخط */
 .mu-page { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 2px 4px; }
-/* مكبَّراً: الوجه أكبر من الشاشة، فيُسحب بالإصبع في الجهتين بدل أن يُقَصّ */
-.mu-page.zoomed { overflow: auto; justify-content: flex-start; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-.mu-page.zoomed .mu-sheet { min-width: max-content; }
+/* مكبَّراً: يكبر الخط وينزل الوجه طولاً — السطر الطويل ينعطف ولا يخرج عن عرض الشاشة،
+   فلا يُسحب إلا إلى أسفل، كما في تطبيق الأذكار */
+.mu-page.zoomed { overflow-y: auto; overflow-x: hidden; justify-content: flex-start;
+  touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.mu-page.zoomed .mu-line { white-space: normal; height: auto; min-height: 0; line-height: 2.1;
+  margin-bottom: .35em; text-align-last: right; }
+.mu-page.zoomed .mu-bsml { line-height: 2.1; margin-bottom: .35em; }
 .mu-page.busy { align-items: center; justify-content: center; color: #8a7a52; }
 .mu-sheet { font-size: calc(26px * var(--mu-fit, 1) * var(--mu-scale, 1)); font-weight: 400; font-synthesis: none; }
 /* السطر سطرٌ واحد أبداً: لو انكسر لركب على ما تحته؛ وحجمه يُضبط في mushaf.js ليتّسع أعرضُ سطر */
@@ -53,14 +57,14 @@ body.mu-read .view { padding-bottom: 0; }
 /* يمين الشاشة ويسارها بالمعنى الحسّي، لا بمعنى اتجاه الكتابة */
 .mu-foot.right { justify-content: right; }
 .mu-foot.left { justify-content: left; }
-.mu-badge { position: relative; width: 140px; height: 49px; }
+.mu-badge { position: relative; width: 126px; height: 40px; }
 .mu-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* اللوحة في الرسم على اليسار والزخرفة عن يمينها، فتُقلب كلها في الوجه الفرد */
 .mu-foot.right .mu-badge svg { transform: scaleX(-1); }
 /* الرقم فوق اللوحة بالضبط: مواضع الرسم أفقية لا تتبع اتجاه الكتابة، فتُكتب left */
-.mu-badge b { position: absolute; top: 50%; left: 29.4%; transform: translate(-50%, -50%);
+.mu-badge b { position: absolute; top: 50%; left: 62.1%; transform: translate(-50%, -50%);
   font-family: var(--f-ar); font-size: 1rem; font-weight: 400; color: var(--mu-band-ink, #14432f); }
-.mu-foot.right .mu-badge b { left: 70.6%; }
+.mu-foot.right .mu-badge b { left: 37.9%; }
 
 .mu-note { display: flex; align-items: flex-start; gap: 8px; margin: 6px; padding: 10px 14px; border-radius: 12px;
   background: rgba(176, 144, 79, .14); color: #6b5a33; font-size: .9rem; line-height: 1.7; }
@@ -132,3 +136,28 @@ body.mu-hide .mu-bar.bottom { transform: translateY(100%); opacity: 0; pointer-e
 .mu-pick-opt.on small { color: #14432f; font-weight: 700; }
 .mu-pick-prev { display: block; width: 100%; }
 .mu-pick-prev svg { width: 100%; height: 30px; display: block; }
+
+/* ---------- لون صفحة الوجه ---------- */
+.mu-pick-lbl { margin: 4px 2px 8px; font-family: var(--f-ar); font-size: .9rem; font-weight: 700; color: #6b5a33; }
+.mu-pick-papers { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.mu-paper { width: 46px; height: 46px; border-radius: 13px; border: 2px solid rgba(107, 90, 51, .3); cursor: pointer; }
+.mu-paper.on { border-color: #8a6d3b; box-shadow: 0 0 0 3px rgba(176, 144, 79, .3); }
+
+/* الورق الداكن: تُقلب ألوان السطور وحدها فيضيء الحرف، ويبقى البند والرقم على لونهما */
+body.mu-dark .mu-line, body.mu-dark .mu-bsml { filter: invert(1) hue-rotate(180deg); }
+body.mu-dark .mu-meta { color: #b9b1a0; }
+body.mu-dark .mu-bar { background: rgba(26, 29, 32, .97); box-shadow: 0 1px 0 rgba(255, 255, 255, .12); }
+body.mu-dark .mu-bar.bottom { box-shadow: 0 -1px 0 rgba(255, 255, 255, .12); }
+body.mu-dark .mu-btn { background: rgba(255, 255, 255, .12); color: #ece7da; }
+body.mu-dark .mu-btn.on { background: #2f8a66; color: #10140f; }
+body.mu-dark .mu-name, body.mu-dark .mu-step b, body.mu-dark .mu-sel b { color: #ece7da; }
+body.mu-dark .mu-reps, body.mu-dark .mu-sel { color: #b9b1a0; }
+body.mu-dark .mu-step { background: rgba(255, 255, 255, .1); }
+body.mu-dark .mu-step button { background: #2b2f33; color: #ece7da; }
+body.mu-dark .mu-jump input { background: rgba(255, 255, 255, .12); color: #ece7da; }
+body.mu-dark .mu-pick-box { background: #22262a; }
+body.mu-dark .mu-pick-head b, body.mu-dark .mu-pick-opt.on small { color: #ece7da; }
+body.mu-dark .mu-pick-lbl, body.mu-dark .mu-pick-opt small { color: #b9b1a0; }
+body.mu-dark .mu-pick-opt { background: rgba(255, 255, 255, .07); }
+body.mu-dark .mu-pick-opt.on { background: rgba(255, 255, 255, .14); border-color: #d8c79a; }
+body.mu-dark .mu-ayah.sel { background: rgba(216, 199, 154, .25); }
