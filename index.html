@@ -1772,7 +1772,22 @@ Router.init();
 
 /* العمل دون اتصال: يُفعَّل على الموقع المنشور (https) وعلى الخادم المحلي فقط */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
+  /* نسخة جديدة من التطبيق: الصفحة الحالية قد حمّلت ملفاتها من النسخة القديمة،
+     فإذا تولّى العامل الجديد الأمر نُحدّث الصفحة مرة واحدة لتظهر التعديلات فورًا
+     ولا تبقى النسخة القديمة حتى يُغلق التطبيق ويُفتح. */
+  let served = !!navigator.serviceWorker.controller, reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    /* أول تسجيل لا يعني نسخة جديدة، فلا نحدّث الصفحة عنده */
+    if (!served) { served = true; return; }
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  });
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(reg => { reg.update().catch(() => {}); })
+      .catch(() => {});
+  });
 }
 </script>
 <script src="gsync.js"></script>
