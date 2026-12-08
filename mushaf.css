@@ -41,12 +41,14 @@ body.mu-read .view { padding-bottom: 0; }
 .mu-page.busy { align-items: center; justify-content: center; color: #8a7a52; }
 .mu-sheet { font-size: calc(26px * var(--mu-fit, 1) * var(--mu-scale, 1)); font-weight: 400; font-synthesis: none; }
 /* السطر سطرٌ واحد أبداً: لو انكسر لركب على ما تحته؛ وحجمه يُضبط في mushaf.js ليتّسع أعرضُ سطر */
-.mu-line { display: block; white-space: nowrap; height: 2.1em; line-height: 2.1em;
+.mu-line { display: block; white-space: nowrap; height: calc(var(--mu-lead, 2.1) * 1em); line-height: calc(var(--mu-lead, 2.1) * 1em);
   text-align: justify; text-align-last: justify; word-spacing: 0; letter-spacing: 0; }
 .mu-line:last-of-type { text-align-last: center; }
-.mu-ayah { cursor: pointer; border-radius: 6px; transition: background .15s; }
-.mu-ayah.sel { background: rgba(176, 144, 79, .22); }
-.mu-ayah.now { background: rgba(31, 107, 79, .16); box-shadow: 0 0 0 2px rgba(31, 107, 79, .25); }
+.mu-ayah { cursor: pointer; }
+/* لا يُظلَّل على الآية بصندوق — فالصندوق يركب السطور ويشوّه الوجه —
+   وإنما يُعلَّم المتلوُّ منها بخطٍّ رفيق تحته، والتلاوة تمضي معها آيةً آيةً */
+.mu-ayah.now { text-decoration: underline; text-decoration-color: rgba(31, 107, 79, .5);
+  text-decoration-thickness: .05em; text-underline-offset: .3em; }
 
 /* بند السورة: إطار مزخرف كما في المصحف */
 .mu-band { position: relative; margin: .3em auto .2em; width: 100%; height: 2.5em; display: grid; place-items: center; }
@@ -119,9 +121,6 @@ body.mu-hide .mu-sel { transform: translateY(140%); opacity: 0; pointer-events: 
 .mu-at { display: grid; justify-items: center; line-height: 1.25; min-width: 72px; }
 .mu-at b { font-family: var(--f-ar); font-size: 1.02rem; font-weight: 700; color: #14432f; }
 .mu-at small { font-size: .74rem; color: #8a7a52; }
-.mu-zoom { display: inline-flex; align-items: center; gap: 10px; }
-.mu-zoom button { width: 42px; height: 42px; border: 1.5px solid rgba(107, 90, 51, .35); border-radius: 50%;
-  background: transparent; color: #8a6d3b; font-size: 1.35rem; font-weight: 400; line-height: 1; cursor: pointer; }
 .mu-more { font-size: 1.1rem; letter-spacing: 1px; }
 .mu-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
 .mu-row .mu-btn.wide { flex: 1; height: 46px; justify-content: center; }
