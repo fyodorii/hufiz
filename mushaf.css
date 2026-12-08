@@ -31,9 +31,12 @@ body.mu-read .view { padding-bottom: 0; }
    فلا يُسحب إلا إلى أسفل، كما في تطبيق الأذكار */
 .mu-page.zoomed { overflow-y: auto; overflow-x: hidden; justify-content: flex-start;
   touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-.mu-page.zoomed .mu-line { white-space: normal; height: auto; min-height: 0; line-height: 2.1;
-  margin-bottom: .35em; text-align-last: right; }
-.mu-page.zoomed .mu-bsml { line-height: 2.1; margin-bottom: .35em; }
+.mu-page.zoomed .mu-sheet { text-align: justify; line-height: 2.05; }
+/* السطور تتصل كنصٍّ واحد، فلا يبقى آخرُ سطرٍ وحده في سطر ولا فراغ بين السطور */
+.mu-page.zoomed .mu-line { display: inline; white-space: normal; height: auto; line-height: inherit; }
+.mu-page.zoomed .mu-line::after { content: '\0020'; }
+.mu-page.zoomed .mu-line:last-of-type { text-align-last: initial; }
+.mu-page.zoomed .mu-bsml { line-height: 2.05; }
 .mu-page.busy { align-items: center; justify-content: center; color: #8a7a52; }
 .mu-sheet { font-size: calc(26px * var(--mu-fit, 1) * var(--mu-scale, 1)); font-weight: 400; font-synthesis: none; }
 /* السطر سطرٌ واحد أبداً: لو انكسر لركب على ما تحته؛ وحجمه يُضبط في mushaf.js ليتّسع أعرضُ سطر */
@@ -143,21 +146,3 @@ body.mu-hide .mu-bar.bottom { transform: translateY(100%); opacity: 0; pointer-e
 .mu-paper { width: 46px; height: 46px; border-radius: 13px; border: 2px solid rgba(107, 90, 51, .3); cursor: pointer; }
 .mu-paper.on { border-color: #8a6d3b; box-shadow: 0 0 0 3px rgba(176, 144, 79, .3); }
 
-/* الورق الداكن: تُقلب ألوان السطور وحدها فيضيء الحرف، ويبقى البند والرقم على لونهما */
-body.mu-dark .mu-line, body.mu-dark .mu-bsml { filter: invert(1) hue-rotate(180deg); }
-body.mu-dark .mu-meta { color: #b9b1a0; }
-body.mu-dark .mu-bar { background: rgba(26, 29, 32, .97); box-shadow: 0 1px 0 rgba(255, 255, 255, .12); }
-body.mu-dark .mu-bar.bottom { box-shadow: 0 -1px 0 rgba(255, 255, 255, .12); }
-body.mu-dark .mu-btn { background: rgba(255, 255, 255, .12); color: #ece7da; }
-body.mu-dark .mu-btn.on { background: #2f8a66; color: #10140f; }
-body.mu-dark .mu-name, body.mu-dark .mu-step b, body.mu-dark .mu-sel b { color: #ece7da; }
-body.mu-dark .mu-reps, body.mu-dark .mu-sel { color: #b9b1a0; }
-body.mu-dark .mu-step { background: rgba(255, 255, 255, .1); }
-body.mu-dark .mu-step button { background: #2b2f33; color: #ece7da; }
-body.mu-dark .mu-jump input { background: rgba(255, 255, 255, .12); color: #ece7da; }
-body.mu-dark .mu-pick-box { background: #22262a; }
-body.mu-dark .mu-pick-head b, body.mu-dark .mu-pick-opt.on small { color: #ece7da; }
-body.mu-dark .mu-pick-lbl, body.mu-dark .mu-pick-opt small { color: #b9b1a0; }
-body.mu-dark .mu-pick-opt { background: rgba(255, 255, 255, .07); }
-body.mu-dark .mu-pick-opt.on { background: rgba(255, 255, 255, .14); border-color: #d8c79a; }
-body.mu-dark .mu-ayah.sel { background: rgba(216, 199, 154, .25); }
