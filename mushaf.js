@@ -206,23 +206,39 @@ const Mushaf = (() => {
         <a class="mu-btn" href="#/plan/today" aria-label="رجوع إلى خطة اليوم">${ico('chev')}</a>
         <span class="mu-name">الوجه ${toAr(page)}</span>
         <button class="mu-btn${S.tajweed ? ' on' : ''}" data-tj aria-pressed="${S.tajweed}" aria-label="ألوان التجويد">${ico('pen')}</button>
-        <button class="mu-btn mu-bandbtn" data-pick aria-label="إطار اسم السورة">${bandSvg(band(), 'b')}</button>
-        <button class="mu-btn" data-z="-1" aria-label="تصغير">أ−</button>
-        <button class="mu-btn" data-z="1" aria-label="تكبير">أ+</button>
+        <button class="mu-btn mu-bandbtn" data-pick aria-label="المظهر">${bandSvg(band(), 'b')}</button>
+        <button class="mu-btn mu-more" data-tools aria-label="التلاوة والانتقال">···</button>
       </div>
+      <div class="mu-sel" data-sel></div>
       <div class="mu-bar bottom">
-        <button class="mu-btn mu-prev" data-go="-1" aria-label="الوجه السابق" ${page <= 1 ? 'disabled' : ''}>${ico('chev')}</button>
-        <form class="mu-jump" data-jump><input type="text" inputmode="numeric" value="${toAr(page)}" aria-label="رقم الوجه"></form>
-        <button class="mu-btn" data-go="1" aria-label="الوجه التالي" ${page >= PAGES ? 'disabled' : ''}>${ico('chev')}</button>
-        <button class="mu-btn wide" data-play>${ico(A.playing ? 'pause' : 'play')}<span>استمع</span></button>
-        <div class="mu-reps">
-          <span class="mu-rep">تكرار الآية
-            <span class="mu-step"><button data-rep="each" data-d="-1" aria-label="إنقاص">−</button><b data-v="each">${toAr(S.each)}</b><button data-rep="each" data-d="1" aria-label="زيادة">+</button></span></span>
-          <span class="mu-rep">إعادة المقطع
-            <span class="mu-step"><button data-rep="rounds" data-d="-1" aria-label="إنقاص">−</button><b data-v="rounds">${toAr(S.rounds)}</b><button data-rep="rounds" data-d="1" aria-label="زيادة">+</button></span></span>
-          <span class="mu-rep">${RECITER}</span>
+        <span class="mu-at"><b>${toAr(page)}</b><small>الصفحة</small></span>
+        <span class="mu-zoom">
+          <button data-z="1" aria-label="تكبير">+</button>
+          <button data-z="-1" aria-label="تصغير">−</button>
+        </span>
+        <span class="mu-at end"><b>${surahName(meta.s || 1)}</b><small>الجزء ${toAr(meta.j || '')}</small></span>
+      </div>
+      <div class="mu-pick" data-tools-sheet hidden>
+        <div class="mu-pick-box" role="dialog" aria-modal="true" aria-label="التلاوة والانتقال">
+          <div class="mu-pick-head"><b>التلاوة والانتقال</b>
+            <button class="mu-btn" data-pick-close aria-label="إغلاق">${ico('chev')}</button></div>
+          <p class="mu-pick-lbl">الانتقال</p>
+          <div class="mu-row">
+            <button class="mu-btn mu-prev" data-go="-1" aria-label="الوجه السابق" ${page <= 1 ? 'disabled' : ''}>${ico('chev')}</button>
+            <form class="mu-jump" data-jump><input type="text" inputmode="numeric" value="${toAr(page)}" aria-label="رقم الوجه"></form>
+            <button class="mu-btn" data-go="1" aria-label="الوجه التالي" ${page >= PAGES ? 'disabled' : ''}>${ico('chev')}</button>
+          </div>
+          <p class="mu-pick-lbl">التلاوة — ${RECITER}</p>
+          <div class="mu-row">
+            <button class="mu-btn wide" data-play>${ico(A.playing ? 'pause' : 'play')}<span>استمع</span></button>
+          </div>
+          <div class="mu-reps">
+            <span class="mu-rep">تكرار الآية
+              <span class="mu-step"><button data-rep="each" data-d="-1" aria-label="إنقاص">−</button><b data-v="each">${toAr(S.each)}</b><button data-rep="each" data-d="1" aria-label="زيادة">+</button></span></span>
+            <span class="mu-rep">إعادة المقطع
+              <span class="mu-step"><button data-rep="rounds" data-d="-1" aria-label="إنقاص">−</button><b data-v="rounds">${toAr(S.rounds)}</b><button data-rep="rounds" data-d="1" aria-label="زيادة">+</button></span></span>
+          </div>
         </div>
-        <div class="mu-sel" data-sel></div>
       </div>
       <div class="mu-pick" data-sheet hidden>
         <div class="mu-pick-box" role="dialog" aria-modal="true" aria-label="إطار اسم السورة">
@@ -266,12 +282,15 @@ const Mushaf = (() => {
         n.classList.toggle('now', n.dataset.a === A.key);
         n.classList.toggle('sel', inSel(n.dataset.a));
       });
-      const b = el('[data-play]');
+      const b = el('[data-tools-sheet] [data-play]');
       if (b) b.innerHTML = `${ico(A.playing ? 'pause' : 'play')}<span>${A.playing ? 'إيقاف' : sel[1] ? 'المقطع' : sel.length ? 'الآية' : 'استمع'}</span>`;
       const box = el('[data-sel]');
       if (box) box.innerHTML = !sel.length ? ''
-        : sel[1] ? `المقطع: <b>${ayahName(sel[0])}</b> ← <b>${ayahName(sel[1])}</b> <button class="mu-btn wide" data-clear>إلغاء</button>`
-          : `<b>${ayahName(sel[0])}</b> · اختر آية أخرى لتحديد مقطع <button class="mu-btn wide" data-clear>إلغاء</button>`;
+        : `<button class="mu-btn" data-play aria-label="${A.playing ? 'إيقاف' : 'استماع'}">${ico(A.playing ? 'pause' : 'play')}</button>
+           <span class="mu-selt">${sel[1]
+             ? `المقطع: <b>${ayahName(sel[0])}</b> ← <b>${ayahName(sel[1])}</b>`
+             : `<b>${ayahName(sel[0])}</b> · اختر آية أخرى لتحديد مقطع`}</span>
+           <button class="mu-btn wide" data-clear>إلغاء</button>`;
     };
 
     const draw = async () => {
@@ -402,10 +421,11 @@ const Mushaf = (() => {
       const z = e.target.closest('[data-z]');
       if (z) { zoom(S.scale + Number(z.dataset.z) * 0.1, true); keep(); return; }
       if (e.target.closest('[data-tj]')) { S.tajweed = !S.tajweed; keep(); return draw(); }
-      /* اختيار إطار اسم السورة: يُبدَّل في مكانه، فلا يُعاد فتح الوجه */
+      /* الورقتان: المظهر، والتلاوة والانتقال */
       if (e.target.closest('[data-pick]')) { el('[data-sheet]').hidden = false; return; }
-      if (e.target.closest('[data-pick-close]') || e.target.matches('[data-sheet]')) {
-        el('[data-sheet]').hidden = true;
+      if (e.target.closest('[data-tools]')) { el('[data-tools-sheet]').hidden = false; return; }
+      if (e.target.closest('[data-pick-close]') || e.target.matches('.mu-pick')) {
+        view.querySelectorAll('.mu-pick').forEach(n => { n.hidden = true; });
         return;
       }
       const pr = e.target.closest('[data-paper]');
