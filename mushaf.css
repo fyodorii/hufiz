@@ -100,13 +100,6 @@ body.mu-hide .mu-bar.bottom { transform: translateY(100%); opacity: 0; pointer-e
 .mu-jump { display: flex; gap: 6px; align-items: center; }
 .mu-jump input { width: 4.4ch; height: 42px; text-align: center; font-family: var(--f-ar); font-size: 1.05rem; font-weight: 700;
   color: #14432f; background: rgba(31, 107, 79, .08); border: 0; border-radius: 13px; }
-.mu-reps { display: flex; margin-bottom: 6px; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
-  font-size: .84rem; color: #6b5a33; }
-.mu-rep { display: inline-flex; align-items: center; gap: 6px; }
-.mu-step { display: inline-flex; align-items: center; gap: 2px; background: rgba(31, 107, 79, .08); border-radius: 10px; padding: 2px; }
-.mu-step button { width: 26px; height: 26px; border: 0; border-radius: 8px; background: #fdf6e3; color: #14432f;
-  font-size: 1rem; font-weight: 900; cursor: pointer; }
-.mu-step b { min-width: 22px; text-align: center; font-size: .88rem; color: #14432f; }
 /* الآية المختارة: شريطٌ صغير يطفو فوق الشريط السفلي، فيه زرّ الاستماع */
 .mu-sel { position: fixed; z-index: 61; inset-inline: 10px; bottom: calc(env(safe-area-inset-bottom) + 78px);
   display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 16px;
@@ -162,3 +155,36 @@ body.mu-hide .mu-sel { transform: translateY(140%); opacity: 0; pointer-events: 
 .mu-paper { width: 46px; height: 46px; border-radius: 13px; border: 2px solid rgba(107, 90, 51, .3); cursor: pointer; }
 .mu-paper.on { border-color: #8a6d3b; box-shadow: 0 0 0 3px rgba(176, 144, 79, .3); }
 
+
+/* ---------- لوحة الاستماع ---------- */
+.mu-player { display: grid; gap: 12px; }
+.mu-pl-top { display: flex; align-items: center; gap: 10px; }
+.mu-pl-now { flex: 1; text-align: center; font-family: var(--f-ar); font-size: .98rem; color: #6b5a33; }
+.mu-x { width: 38px; height: 38px; border: 0; background: transparent; color: #6b5a33; border-radius: 50%; cursor: pointer; }
+.mu-x .ico { width: 20px; height: 20px; }
+.mu-pl-keys { display: inline-flex; align-items: center; gap: 8px; }
+.mu-round { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 1.5px solid rgba(107, 90, 51, .35); background: transparent; color: #6b5a33; cursor: pointer; }
+.mu-round.big { width: 52px; height: 52px; border: 0; background: #1f6b4f; color: #fdf6e3; }
+.mu-round .ico { width: 20px; height: 20px; }
+/* سهم الرجوع مرسومٌ إلى جهةٍ واحدة، فيُقلب للآية التالية */
+.mu-round.flip .ico { transform: scaleX(-1); }
+.mu-field { position: relative; display: flex; align-items: center; gap: 6px;
+  border: 1.5px solid rgba(107, 90, 51, .3); border-radius: 14px; padding: 8px 12px; background: #fffdf8; }
+.mu-field small { color: #8a7a52; font-size: .8rem; white-space: nowrap; }
+.mu-field select { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit;
+  font-family: var(--f-ar); color: #14432f; text-align: center; cursor: pointer; }
+.mu-field.wide select { text-align: right; }
+.mu-fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.mu-range[hidden] { display: none; }
+.mu-range { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+.mu-range label { display: flex; align-items: center; gap: 6px; border: 1.5px solid rgba(107, 90, 51, .3);
+  border-radius: 14px; padding: 8px 12px; background: #fffdf8; }
+.mu-range input { width: 100%; min-width: 0; border: 0; background: transparent; font: inherit;
+  font-family: var(--f-ar); color: #14432f; text-align: center; }
+.mu-range-note { grid-column: 1 / -1; color: #8a7a52; font-size: .82rem; text-align: center; }
+.mu-pl-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: var(--f-ar); color: #14432f; }
+.mu-dots { display: inline-flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.mu-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(107, 90, 51, .4); }
+.mu-dots i.on { background: #1f6b4f; border-color: #1f6b4f; }

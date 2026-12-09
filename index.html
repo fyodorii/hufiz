@@ -505,16 +505,38 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 <!-- =====================================================================
      الرئيسية
      ===================================================================== -->
-<section class="view" id="v-home" data-title="حفظ القرآن الكريم">
-  <header class="hero home-hero">
+<!-- =====================================================================
+     منهاج الحفظ
+     ===================================================================== -->
+<section class="view" id="v-plan" data-title="حفظ القرآن الكريم">
+  <header class="hero sm">
     <div class="halo" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="none" stroke="#e8d6a4" stroke-width="1"><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z"/><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="88"/></g></svg></div>
-    <div class="ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</div>
-    <h1>حفظ <em>القرآن الكريم</em></h1>
+    <div class="ayah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h1>منهاجُ <em>الحفظ</em></h1>
     <div class="rule">◆</div>
-    <p>وجهان كل يوم — ختمة كاملة في ٣٠٠ يوم، ثم ٢٠ يومًا للتثبيت</p>
+    <p>وجهان جديدان يوميًّا — ٣٠٠ يوم للحفظ ثم ٢٠ يومًا للتثبيت والمراجعة</p>
+    <div class="hero-pills">
+      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg> ختمة كاملة في ١٠ أشهر</span>
+      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>وجهان يوميًّا</span>
+      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>حفظٌ وربطٌ ومراجعة</span>
+    </div>
   </header>
-
   <div class="wrap">
+    <div class="stats-grid" id="p-stats"></div>
+    <div class="card tight progress-card">
+      <div class="progress-head"><span class="t">التقدّم الإجمالي في الخطة</span><span class="p" id="p-pct"></span></div>
+      <div class="bar"><i id="p-bar"></i></div>
+    </div>
+    <nav class="subtabs" id="p-tabs">
+      <a href="#/plan/home" data-sub="home"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>الرئيسية</a>
+      <a href="#/plan/today" data-sub="today"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>خطة اليوم</a>
+      <a href="#/plan/steps" data-sub="steps"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>الخطوات</a>
+      <a href="#/plan/log" data-sub="log"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>الخطة الكاملة</a>
+      <a href="#/plan/progress" data-sub="progress"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-done"/></svg>سجل الإنجاز</a>
+    </nav>
+
+    <!-- الرئيسية -->
+    <div class="panel" data-panel="home">
     <!-- ورد اليوم -->
     <article class="today" id="h-today" aria-labelledby="h-todayTitle"></article>
 
@@ -567,36 +589,6 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       </div>
     </section>
   </div>
-</section>
-
-<!-- =====================================================================
-     منهاج الحفظ
-     ===================================================================== -->
-<section class="view" id="v-plan" data-title="منهاج الحفظ — وجهان يوميًّا">
-  <header class="hero sm">
-    <div class="halo" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="none" stroke="#e8d6a4" stroke-width="1"><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z"/><path d="M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="88"/></g></svg></div>
-    <div class="ayah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <h1>منهاجُ <em>الحفظ</em></h1>
-    <div class="rule">◆</div>
-    <p>وجهان جديدان يوميًّا — ٣٠٠ يوم للحفظ ثم ٢٠ يومًا للتثبيت والمراجعة</p>
-    <div class="hero-pills">
-      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg> ختمة كاملة في ١٠ أشهر</span>
-      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>وجهان يوميًّا</span>
-      <span class="hero-pill"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>حفظٌ وربطٌ ومراجعة</span>
-    </div>
-  </header>
-  <div class="wrap">
-    <div class="stats-grid" id="p-stats"></div>
-    <div class="card tight progress-card">
-      <div class="progress-head"><span class="t">التقدّم الإجمالي في الخطة</span><span class="p" id="p-pct"></span></div>
-      <div class="bar"><i id="p-bar"></i></div>
-    </div>
-    <nav class="subtabs" id="p-tabs">
-      <a href="#/plan/today" data-sub="today"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>خطة اليوم</a>
-      <a href="#/plan/steps" data-sub="steps"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>الخطوات</a>
-      <a href="#/plan/log" data-sub="log"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>الخطة الكاملة</a>
-      <a href="#/plan/progress" data-sub="progress"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-done"/></svg>سجل الإنجاز</a>
-    </nav>
 
     <!-- خطة اليوم -->
     <div class="panel" data-panel="today">
@@ -1265,7 +1257,7 @@ const Plan = (() => {
   function render() { renderStats(); renderToday(); renderProgress(); }
 
   function tab(sub) {
-    if (!$$('#v-plan .panel').some(p => p.dataset.panel === sub)) sub = 'today';
+    if (!$$('#v-plan .panel').some(p => p.dataset.panel === sub)) sub = 'home';
     $$('#v-plan .panel').forEach(p => p.classList.toggle('active', p.dataset.panel === sub));
     $$('#p-tabs a').forEach(a => a.classList.toggle('active', a.dataset.sub === sub));
   }
@@ -1718,14 +1710,15 @@ const Home = (() => {
    التوجيه بين الصفحات
    ===================================================================== */
 const Router = (() => {
-  const VIEWS = ['home', 'plan', 'takrar', 'sources', 'mushaf'];
+  const VIEWS = ['plan', 'takrar', 'sources', 'mushaf'];
   let cur = null;
   let page = null; /* شاشة المصحف المفتوحة، لإغلاق تلاوتها عند الخروج */
   function go() {
     let [view, sub] = location.hash.replace(/^#\/?/, '').split('/');
     /* صفحة النية أصبحت ملفًّا مستقلًّا؛ نحوّل الروابط القديمة إليها */
     if (view === 'mind') { location.replace('niyyah.html'); return; }
-    if (!VIEWS.includes(view)) view = 'home';
+    /* الرئيسية وخطة الحفظ قسمٌ واحد: #/home يفتح وجهه الأول */
+    if (view === 'home' || !VIEWS.includes(view)) { view = 'plan'; sub = sub || 'home'; }
     if (cur === 'takrar' && view !== 'takrar') Takrar.onLeave();
     if (cur === 'mushaf' && view !== 'mushaf') { page?.destroy?.(); page = null; }
     const changed = view !== cur;
@@ -1733,12 +1726,11 @@ const Router = (() => {
     VIEWS.forEach(v => $('v-' + v).classList.toggle('active', v === view));
     Shell.setActive(view);
     if (view === 'plan' && sub === 'settings') { location.replace('#/plan/today'); Shell.open(); return; }
-    if (view === 'plan') Plan.tab(sub || 'today');
-    if (view === 'home') Home.render();
+    if (view === 'plan') { Plan.tab(sub || 'home'); if ((sub || 'home') === 'home') Home.render(); }
     if (view === 'sources') Sources.build();
     if (view === 'mushaf') { page?.destroy?.(); page = Mushaf.render($('v-mushaf'), sub); }
     const t = $('v-' + view).dataset.title;
-    document.title = view === 'home' ? t : t + ' · حفظ القرآن الكريم';
+    document.title = view === 'plan' ? t : t + ' · حفظ القرآن الكريم';
     if (changed) scrollTo({ top: 0 });
     else if (sub) document.querySelector('#v-' + view + ' .subtabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
