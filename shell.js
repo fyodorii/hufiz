@@ -202,7 +202,7 @@ const Shell = (() => {
   const navIco = v => icon(v) + icon(v + 'F').replace('class="ico"', 'class="ico on"');
   const topNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}" title="${n.title}">${navIco(n.v)}<span class="nl">${n.short}</span></a>`).join('');
   const tabNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}">${navIco(n.v)}<span>${n.short}</span></a>`).join('');
-  const drNav = NAV.concat(MIND).map(n => `<a href="${n.href}" data-view="${n.v}"><span class="di">${navIco(n.v)}</span><span class="dt"><b>${n.title}</b><small>${n.sub}</small></span>${icon('chev').replace('class="ico"', 'class="ico chev"')}</a>`).join('');
+  const drNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}"><span class="di">${navIco(n.v)}</span><span class="dt"><b>${n.title}</b><small>${n.sub}</small></span>${icon('chev').replace('class="ico"', 'class="ico chev"')}</a>`).join('');
 
   const fontOpts = (list, kind) => list.map(f => `
     <button type="button" class="opt" role="radio" data-kind="${kind}" data-id="${f.id}" aria-checked="false">
