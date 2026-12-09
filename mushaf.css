@@ -22,8 +22,9 @@ body.mu-read .view { padding-bottom: 0; }
 }
 
 /* سطر أعلى الوجه: الحزب وحده بخطٍّ دقيق، وما سواه في الشريط السفلي */
-.mu-meta { display: flex; justify-content: center; align-items: baseline;
-  font-family: var(--f-ar); font-size: .72rem; color: #9b8b63; padding: 0 6px 2px; }
+/* يسار الشاشة بالمعنى الحسّي، لا بمعنى اتجاه الكتابة */
+.mu-meta { display: flex; justify-content: left; align-items: baseline;
+  font-family: var(--f-ar); font-size: .68rem; font-weight: 400; color: #b3a582; padding: 0 4px 1px; }
 
 /* الوجه */
 /* min-height: 0 ليكون ارتفاع الصندوق هو المتاح فعلاً، فيُقاس عليه حجم الخط */
@@ -61,7 +62,7 @@ body.mu-read .view { padding-bottom: 0; }
   font-synthesis: none; white-space: nowrap; word-spacing: .5em; }
 
 /* رقم الوجه في إطاره على حافة الوجه: يميناً في الوجه الفرد، ويساراً في الزوج */
-.mu-foot { display: flex; margin-top: 1px; }
+.mu-foot { display: flex; margin: 0 0 -4px; }
 /* يمين الشاشة ويسارها بالمعنى الحسّي، لا بمعنى اتجاه الكتابة */
 .mu-foot.right { justify-content: right; }
 .mu-foot.left { justify-content: left; }

@@ -117,6 +117,16 @@ const Mushaf = (() => {
     audio.play().catch(() => {});
     tell();
   }
+  /* الإيقاف يقف عند موضع الآية فيتابع منه، والإلغاء وحده يرفع المقطع كلّه */
+  function pause() {
+    audio.pause();
+    tell();
+  }
+  function resume() {
+    if (!A.key) return false;
+    audio.play().catch(() => {});
+    return true;
+  }
   function stop() {
     audio.pause();
     Object.assign(A, { list: [], key: '', playing: false });
@@ -403,7 +413,7 @@ const Mushaf = (() => {
       setTimeout(refit, 400);
     };
 
-    const LEAD = 2.1, LEAD_MAX = 2.6;
+    const LEAD = 2.05, LEAD_MAX = 2.42;
     /* الوجه كاملاً في الشاشة: يُصغَّر الخط حتى يتّسع أعرضُ سطر عرضاً، ثم حتى يتّسع الوجه طولاً */
     const fit = () => {
       const box = view.querySelector('.mu-page');
@@ -530,7 +540,8 @@ const Mushaf = (() => {
       if (e.target.closest('[data-retry]')) return draw();
       if (e.target.closest('[data-clear]')) { sel = []; stop(); return paint(); }
       if (e.target.closest('[data-play]')) {
-        if (A.playing) return stop();
+        if (A.playing) return pause();
+        if (resume()) return;
         return play(chosen(), S.each, sel[1] ? S.rounds : 1);
       }
       const a = e.target.closest('.mu-ayah');
