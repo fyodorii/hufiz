@@ -380,10 +380,9 @@ const Mushaf = (() => {
       if (!view.isConnected) return;
       /* البسملة بخط الوجه الأول: يُجلب معه إن كان في الوجه سورةٌ تبدأ */
       if (rows.some(r => r[0] === 'b')) { declare(BSML_PAGE); fontReady(BSML_PAGE).then(refit); }
-      const names = [...new Set(rows.filter(r => r[0] === 't').flatMap(r => r[1].map(x => surahName(+x[0].split(':')[0]))))];
       view.innerHTML = `
         <div class="mu-screen" style="--mu-band-ink:${band().ink};--paper:${paper().bg};--mink:${paper().ink}">
-          <div class="mu-meta"><span>${names.join(' · ')}</span><span>الجزء ${ORD[meta.j] || toAr(meta.j || '')}، الحزب ${toAr(meta.h || '')}</span></div>
+          <div class="mu-meta"><span>الحزب ${toAr(meta.h || '')}</span></div>
           ${ok ? '' : `<p class="mu-note">${ico('alert')} خط هذا الوجه لم يصل بعد؛ يحتاج اتصالاً مرة واحدة ثم يبقى على جهازك.</p>`}
           ${ok === 'plain' && S.tajweed ? `<p class="mu-note">${ico('info')} ألوان التجويد لهذا الوجه لم تصل بعد؛ يُعرض بالخط العادي.</p>` : ''}
           <div class="mu-page" style="--mu-scale:1">
