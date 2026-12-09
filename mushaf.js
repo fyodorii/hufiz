@@ -16,12 +16,26 @@ const Mushaf = (() => {
   /* خط الوجه من مجمع الملك فهد عبر quran.com: ٢ عادي، و٤ ملوَّن بالتجويد */
   const FONT2 = p => `https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p${p}.woff2`;
   const FONT4 = p => `https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p${p}.woff2`;
-  /* الحصري المجوّد آيةً آية؛ والثاني احتياط إن تعذّر الأول */
-  const AUDIO = [
-    (s, a) => `https://mirrors.quranicaudio.com/everyayah/Husary_128kbps_Mujawwad/${pad(s)}${pad(a)}.mp3`,
-    (s, a) => `https://everyayah.com/data/Husary_128kbps_Mujawwad/${pad(s)}${pad(a)}.mp3`,
+  /* القرّاء آيةً آية من everyayah: الأول من المرآة إن كانت تحمله، وإلا فمن الأصل، والآخر احتياط */
+  const RECITERS = [
+    { id: 'husary', name: 'محمود خليل الحصري — مجوّد', dir: 'Husary_128kbps_Mujawwad', mirror: true },
+    { id: 'minshawy', name: 'محمد صديق المنشاوي — مجوّد', dir: 'Minshawy_Mujawwad_192kbps', mirror: true },
+    { id: 'akhdar', name: 'إبراهيم الأخضر — مرتّل', dir: 'Ibrahim_Akhdar_32kbps', mirror: false },
   ];
-  const RECITER = 'الحصري — مجوّد';
+  const reciter = () => RECITERS.find(r => r.id === S.reciter) || RECITERS[0];
+  const srcs = (s, a) => {
+    const r = reciter(), f = `${pad(s)}${pad(a)}.mp3`;
+    const two = [`https://mirrors.quranicaudio.com/everyayah/${r.dir}/${f}`, `https://everyayah.com/data/${r.dir}/${f}`];
+    return r.mirror ? two : two.reverse();
+  };
+  /* عدد آي كل سورة، ليُعرف آخر السورة في «للنهاية» و«من–إلى» */
+  const AYAT = [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135,
+    112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37,
+    35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28,
+    28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8,
+    8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6];
+  const SCOPES = [{ id: 'page', name: 'الصفحة' }, { id: 'end', name: 'للنهاية' }, { id: 'range', name: 'من–إلى' }];
+  const RATES = [0.75, 1, 1.25, 1.5];
   /* البسملة برسم المجمع: حروفها في خط الوجه الأول (الفاتحة ١:١)، إذ لا يحمل خطُّ وجهٍ
      إلا كلمات وجهه — فتُرسم بخط الوجه الأول حيثما وقعت، فتوافق سطور المصحف. */
   const BSML = 'ﱁ ﱂ ﱃ ﱄ';
@@ -36,7 +50,8 @@ const Mushaf = (() => {
 
   const KEY = 'hufiz-mushaf';
   /* يُقرأ المحفوظ عند أول فتح، لا عند تحميل الملف (فهو يسبق السكربت الرئيسي) */
-  const S = { tajweed: true, scale: 1, each: 3, rounds: 3, band: 'hafs', paper: 'cream' };
+  const S = { tajweed: true, scale: 1, each: 3, rounds: 3, band: 'hafs', paper: 'cream',
+    reciter: 'husary', scope: 'page', from: 1, to: 0, rate: 1 };
   let read = false;
   const prefs = () => {
     if (!read) { Object.assign(S, store.get(KEY, {}) || {}); read = true; }
@@ -95,7 +110,8 @@ const Mushaf = (() => {
   }
   function sound() {
     const [s, a] = A.key.split(':').map(Number);
-    audio.src = AUDIO[A.src](s, a);
+    audio.src = srcs(s, a)[A.src] || srcs(s, a)[0];
+    audio.playbackRate = S.rate || 1;
     audio.play().catch(() => {});
     tell();
   }
@@ -111,7 +127,7 @@ const Mushaf = (() => {
     stop();
   });
   audio.addEventListener('error', () => {
-    if (A.key && A.src + 1 < AUDIO.length) { A.src++; return sound(); }
+    if (A.key && A.src < 1) { A.src++; return sound(); }
     A.playing = false;
     tell();
   });
@@ -193,14 +209,66 @@ const Mushaf = (() => {
       const i = order(k), a = order(sel[0]), b = order(sel[1]);
       return i >= Math.min(a, b) && i <= Math.max(a, b);
     };
+    const keys = (s, f, t) => { const out = []; for (let a = f; a <= t; a++) out.push(`${s}:${a}`); return out; };
+    const surahHere = () => Number((sel[0] || ayat(rows)[0] || `${meta.s || 1}:1`).split(':')[0]);
+    /* ما يُتلى: مقطعٌ مختار، أو مدى القارئ — الصفحة، أو إلى آخر السورة، أو من آيةٍ إلى آية */
     const chosen = () => {
       const all = ayat(rows);
-      if (!sel.length) return all;
-      /* آيةٌ واحدةٌ مختارة: تمضي التلاوة منها إلى آخر الوجه، لا تقف عندها */
-      if (!sel[1]) { const i = all.indexOf(sel[0]); return i < 0 ? [sel[0]] : all.slice(i); }
-      const a = order(sel[0]), b = order(sel[1]);
-      return all.slice(Math.min(a, b), Math.max(a, b) + 1);
+      if (sel[1]) {
+        const a = order(sel[0]), b = order(sel[1]);
+        return all.slice(Math.min(a, b), Math.max(a, b) + 1);
+      }
+      const sr = surahHere(), max = AYAT[sr - 1] || 1;
+      if (S.scope === 'range') {
+        const f = Math.max(1, Math.min(max, S.from || 1));
+        return keys(sr, f, Math.max(f, Math.min(max, S.to || max)));
+      }
+      const start = sel[0] || all[0] || `${sr}:1`;
+      if (S.scope === 'end') {
+        const [s2, a2] = start.split(':').map(Number);
+        return keys(s2, a2, AYAT[s2 - 1] || a2);
+      }
+      const i = all.indexOf(start);
+      return i < 0 ? all : all.slice(i);
     };
+
+    const opts = (list, now, label = v => v) =>
+      list.map(v => `<option value="${v}"${String(v) === String(now) ? ' selected' : ''}>${label(v)}</option>`).join('');
+    const upto = n => Array.from({ length: n }, (_, i) => i + 1);
+    /* لوحة الاستماع: القارئ، وتكرار الآية والكل، والسرعة، ومدى التلاوة */
+    const player = () => `
+      <div class="mu-pick" data-listen-sheet hidden>
+        <div class="mu-pick-box mu-player" role="dialog" aria-modal="true" aria-label="الاستماع">
+          <div class="mu-pl-top">
+            <button class="mu-x" data-pick-close aria-label="إغلاق">${ico('close')}</button>
+            <span class="mu-pl-now" data-now></span>
+            <span class="mu-pl-keys">
+              <button class="mu-round" data-step="-1" aria-label="الآية السابقة">${ico('chev')}</button>
+              <button class="mu-round big" data-play aria-label="تشغيل">${ico(A.playing ? 'pause' : 'play')}</button>
+              <button class="mu-round flip" data-step="1" aria-label="الآية التالية">${ico('chev')}</button>
+            </span>
+          </div>
+          <label class="mu-field wide">
+            <select data-reciter aria-label="القارئ">${opts(RECITERS.map(r => r.id), S.reciter, v => RECITERS.find(r => r.id === v).name)}</select>
+          </label>
+          <div class="mu-fields">
+            <label class="mu-field"><small>الآية</small>
+              <select data-rep="each" aria-label="تكرار الآية">${opts(upto(20), S.each, v => `${toAr(v)}×`)}</select></label>
+            <label class="mu-field"><small>الكل</small>
+              <select data-rep="rounds" aria-label="إعادة الكل">${opts(upto(20), S.rounds, v => `${toAr(v)}×`)}</select></label>
+            <label class="mu-field"><small>السرعة</small>
+              <select data-rate aria-label="سرعة التلاوة">${opts(RATES, S.rate, v => `${toAr(v)}×`)}</select></label>
+            <label class="mu-field"><small>المدى</small>
+              <select data-scope aria-label="مدى التلاوة">${opts(SCOPES.map(c => c.id), S.scope, v => SCOPES.find(c => c.id === v).name)}</select></label>
+          </div>
+          <div class="mu-range" data-range ${S.scope === 'range' ? '' : 'hidden'}>
+            <label><small>من الآية</small><input type="text" inputmode="numeric" data-from value="${toAr(S.from || 1)}"></label>
+            <label><small>إلى الآية</small><input type="text" inputmode="numeric" data-to value="${toAr(S.to || '')}"></label>
+            <small class="mu-range-note" data-surah></small>
+          </div>
+          <div class="mu-pl-foot"><b data-left>الاستماع</b><span class="mu-dots" data-dots></span></div>
+        </div>
+      </div>`;
 
     const bars = () => `
       <div class="mu-bar top">
@@ -208,7 +276,8 @@ const Mushaf = (() => {
         <span class="mu-name">الوجه ${toAr(page)}</span>
         <button class="mu-btn${S.tajweed ? ' on' : ''}" data-tj aria-pressed="${S.tajweed}" aria-label="ألوان التجويد">${ico('pen')}</button>
         <button class="mu-btn mu-bandbtn" data-pick aria-label="المظهر">${bandSvg(band(), 'b')}</button>
-        <button class="mu-btn mu-more" data-tools aria-label="التلاوة والانتقال">···</button>
+        <button class="mu-btn" data-listen aria-label="الاستماع">${ico('listen')}</button>
+        <button class="mu-btn mu-more" data-tools aria-label="الانتقال">···</button>
       </div>
       <div class="mu-sel" data-sel></div>
       <div class="mu-bar bottom">
@@ -216,8 +285,8 @@ const Mushaf = (() => {
         <span class="mu-at end"><b>${surahName(meta.s || 1)}</b><small>الجزء ${toAr(meta.j || '')}</small></span>
       </div>
       <div class="mu-pick" data-tools-sheet hidden>
-        <div class="mu-pick-box" role="dialog" aria-modal="true" aria-label="التلاوة والانتقال">
-          <div class="mu-pick-head"><b>التلاوة والانتقال</b>
+        <div class="mu-pick-box" role="dialog" aria-modal="true" aria-label="الانتقال">
+          <div class="mu-pick-head"><b>الانتقال</b>
             <button class="mu-btn" data-pick-close aria-label="إغلاق">${ico('chev')}</button></div>
           <p class="mu-pick-lbl">الانتقال</p>
           <div class="mu-row">
@@ -225,18 +294,9 @@ const Mushaf = (() => {
             <form class="mu-jump" data-jump><input type="text" inputmode="numeric" value="${toAr(page)}" aria-label="رقم الوجه"></form>
             <button class="mu-btn" data-go="1" aria-label="الوجه التالي" ${page >= PAGES ? 'disabled' : ''}>${ico('chev')}</button>
           </div>
-          <p class="mu-pick-lbl">التلاوة — ${RECITER}</p>
-          <div class="mu-row">
-            <button class="mu-btn wide" data-play>${ico(A.playing ? 'pause' : 'play')}<span>استمع</span></button>
-          </div>
-          <div class="mu-reps">
-            <span class="mu-rep">تكرار الآية
-              <span class="mu-step"><button data-rep="each" data-d="-1" aria-label="إنقاص">−</button><b data-v="each">${toAr(S.each)}</b><button data-rep="each" data-d="1" aria-label="زيادة">+</button></span></span>
-            <span class="mu-rep">إعادة المقطع
-              <span class="mu-step"><button data-rep="rounds" data-d="-1" aria-label="إنقاص">−</button><b data-v="rounds">${toAr(S.rounds)}</b><button data-rep="rounds" data-d="1" aria-label="زيادة">+</button></span></span>
-          </div>
         </div>
       </div>
+      ${player()}
       <div class="mu-pick" data-sheet hidden>
         <div class="mu-pick-box" role="dialog" aria-modal="true" aria-label="إطار اسم السورة">
           <div class="mu-pick-head"><b>المظهر</b>
@@ -294,6 +354,24 @@ const Mushaf = (() => {
       if (!A.key) lit = '';
       const b = el('[data-tools-sheet] [data-play]');
       if (b) b.innerHTML = `${ico(A.playing ? 'pause' : 'play')}<span>${A.playing ? 'إيقاف' : sel[1] ? 'المقطع' : sel.length ? 'الآية' : 'استمع'}</span>`;
+      /* لوحة الاستماع: الآية الجارية، وعدد ما تكرّر منها، وما بقي من المدى */
+      const now = el('[data-now]');
+      if (now) {
+        const a = A.key ? A.key.split(':')[1] : '';
+        now.innerHTML = A.key
+          ? `<b>الآية ${toAr(a)}</b> · التكرار ${toAr(Math.min(A.done + 1, A.each))} من ${toAr(A.each)}`
+          : 'لم تبدأ التلاوة';
+        const left = A.list.length ? A.list.length - A.i - 1 : 0;
+        const lf = el('[data-left]');
+        if (lf) lf.textContent = A.list.length ? `الاستماع · باقٍ ${toAr(left)}` : 'الاستماع';
+        const dots = el('[data-dots]');
+        if (dots) dots.innerHTML = Array.from({ length: A.each || 1 },
+          (_, i) => `<i${i < A.done ? ' class="on"' : ''}></i>`).join('');
+        const pb = el('[data-listen-sheet] [data-play]');
+        if (pb) pb.innerHTML = ico(A.playing ? 'pause' : 'play');
+        const sn = el('[data-surah]');
+        if (sn) { const sr = surahHere(); sn.textContent = `من سورة ${surahName(sr)} (آياتها ${toAr(AYAT[sr - 1] || 0)})`; }
+      }
       const box = el('[data-sel]');
       if (box) box.innerHTML = !sel.length ? ''
         : `<button class="mu-btn" data-play aria-label="${A.playing ? 'إيقاف' : 'استماع'}">${ico(A.playing ? 'pause' : 'play')}</button>
@@ -440,6 +518,14 @@ const Mushaf = (() => {
       /* الورقتان: المظهر، والتلاوة والانتقال */
       if (e.target.closest('[data-pick]')) { el('[data-sheet]').hidden = false; return; }
       if (e.target.closest('[data-tools]')) { el('[data-tools-sheet]').hidden = false; return; }
+      if (e.target.closest('[data-listen]')) { el('[data-listen-sheet]').hidden = false; paint(); return; }
+      const st = e.target.closest('[data-step]');
+      if (st) {
+        const d = Number(st.dataset.step);
+        if (!A.list.length) play(chosen(), S.each, sel[1] ? S.rounds : 1);
+        else { A.i = Math.max(0, Math.min(A.list.length - 1, A.i + d)); current(); }
+        return;
+      }
       if (e.target.closest('[data-pick-close]') || e.target.matches('.mu-pick')) {
         view.querySelectorAll('.mu-pick').forEach(n => { n.hidden = true; });
         return;
@@ -463,14 +549,6 @@ const Mushaf = (() => {
       const g = e.target.closest('[data-go]');
       if (g) return go(page + Number(g.dataset.go));
       if (e.target.closest('[data-retry]')) return draw();
-      const r = e.target.closest('[data-rep]');
-      if (r) {
-        const k = r.dataset.rep;
-        S[k] = Math.max(1, Math.min(20, S[k] + Number(r.dataset.d)));
-        keep();
-        el(`[data-v="${k}"]`).textContent = toAr(S[k]);
-        return;
-      }
       if (e.target.closest('[data-clear]')) { sel = []; stop(); return paint(); }
       if (e.target.closest('[data-play]')) {
         if (A.playing) return stop();
@@ -492,6 +570,30 @@ const Mushaf = (() => {
       }
       /* لمسة على الوجه نفسه: تُظهر الأدوات أو تخفيها */
       if (!e.target.closest('.mu-bar')) document.body.classList.toggle('mu-hide');
+    };
+
+    view.onchange = e => {
+      const t = e.target;
+      if (t.matches('[data-reciter]')) { S.reciter = t.value; keep(); if (A.key) sound(); return; }
+      if (t.matches('[data-rate]')) { S.rate = Number(t.value); keep(); audio.playbackRate = S.rate; return; }
+      if (t.matches('[data-rep]')) {
+        S[t.dataset.rep] = Number(t.value); keep();
+        if (t.dataset.rep === 'each' && A.list.length) A.each = S.each;
+        return paint();
+      }
+      if (t.matches('[data-scope]')) {
+        S.scope = t.value; keep();
+        const r = el('[data-range]'); if (r) r.hidden = S.scope !== 'range';
+        return paint();
+      }
+      if (t.matches('[data-from]') || t.matches('[data-to]')) {
+        const sr = surahHere(), max = AYAT[sr - 1] || 1;
+        const v = Math.max(1, Math.min(max, parseNum(t.value) || 1));
+        S[t.matches('[data-from]') ? 'from' : 'to'] = v;
+        t.value = toAr(v);
+        keep();
+        return;
+      }
     };
 
     view.onsubmit = e => {
