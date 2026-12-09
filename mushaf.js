@@ -182,6 +182,12 @@ const Mushaf = (() => {
   const surahName = n => (typeof Plan !== 'undefined' && Plan.surahName ? Plan.surahName(n) : '');
   const ico = n => (typeof Shell !== 'undefined' ? Shell.icon(n) : '');
   const ayat = rows => [...new Set(rows.filter(r => r[0] === 't').flatMap(r => r[1].map(x => x[0])))];
+  /* «بقي من المدى ثلاثُ آيات» — العدد بالعربية على وجهه، لا رقمٌ مجرّد */
+  const ayahCount = n => n === 0 ? 'آخر آية'
+    : n === 1 ? 'آيةٌ واحدة'
+    : n === 2 ? 'آيتان'
+    : n <= 10 ? `${toAr(n)} آيات`
+    : `${toAr(n)} آية`;
   const ayahName = k => { const [s, a] = k.split(':'); return `${surahName(+s)} ${toAr(a)}`; };
 
   const sheet = rows => rows.map(r => {
@@ -363,7 +369,7 @@ const Mushaf = (() => {
           : 'لم تبدأ التلاوة';
         const left = A.list.length ? A.list.length - A.i - 1 : 0;
         const lf = el('[data-left]');
-        if (lf) lf.textContent = A.list.length ? `الاستماع · باقٍ ${toAr(left)}` : 'الاستماع';
+        if (lf) lf.textContent = A.list.length ? `بقي من المدى ${ayahCount(left)}` : 'الاستماع';
         const dots = el('[data-dots]');
         if (dots) dots.innerHTML = Array.from({ length: A.each || 1 },
           (_, i) => `<i${i < A.done ? ' class="on"' : ''}></i>`).join('');
