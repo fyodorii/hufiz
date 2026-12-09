@@ -95,7 +95,7 @@ const GSync = (() => {
     ['gsSave', 'gsRestore'].forEach(id => { $(id).hidden = !linked; $(id).disabled = busy; });
     $('gsAutoRow').hidden = !linked; $('gsAuto').checked = meta.auto !== false;
     $('gsOut').hidden = !linked;
-    const btn = document.getElementById('settingsBtn');
+    const btn = document.getElementById('menuBtn');
     if (btn) btn.classList.toggle('gs-dirty', linked && meta.auto !== false && !!meta.dirty);
   }
 

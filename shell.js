@@ -114,13 +114,14 @@ const Shell = (() => {
   const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
 
   /* ---------- القائمة ---------- */
+  /* الرئيسية وخطة الحفظ قسمٌ واحد، والنيّة في شريط الأعلى */
   const NAV = [
-    { v: 'home',    href: base + '#/home',    short: 'الرئيسية',   title: 'الرئيسية',        sub: 'وِردُ اليوم وتقدّمك في الختمة' },
-    { v: 'plan',    href: base + '#/plan',    short: 'خطة الحفظ',  title: 'خطة الحفظ',       sub: 'وجهان كل يوم — ٣٢٠ يومًا' },
+    { v: 'plan',    href: base + '#/home',    short: 'الرئيسية',   title: 'الرئيسية وخطة الحفظ', sub: 'وِردُ اليوم وخطة الـ٣٢٠ يومًا' },
     { v: 'takrar',  href: base + '#/takrar',  short: 'التكرار',    title: 'عدّاد التكرار',    sub: 'كرّر الوجه بعدّاد ومؤقّت' },
-    { v: 'mind',    href: 'niyyah.html',      short: 'النية',      title: 'صياغة النية',     sub: 'اكتب رسالة نيّتك وكرّرها' },
     { v: 'sources', href: base + '#/sources', short: 'المصادر',    title: 'المصادر الأصلية', sub: 'صور الخطوات وأسئلة التكرار' }
   ];
+  /* النيّة صفحةٌ مستقلّة، تُفتح من شريط الأعلى */
+  const MIND = { v: 'mind', href: 'niyyah.html', short: 'النية', title: 'صياغة النية', sub: 'اكتب رسالة نيّتك وكرّرها' };
 
   /* ---------- الخطوط (على نمط تطبيقات الأذكار) ---------- */
   const TEXT_FONTS = [
@@ -201,7 +202,7 @@ const Shell = (() => {
   const navIco = v => icon(v) + icon(v + 'F').replace('class="ico"', 'class="ico on"');
   const topNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}" title="${n.title}">${navIco(n.v)}<span class="nl">${n.short}</span></a>`).join('');
   const tabNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}">${navIco(n.v)}<span>${n.short}</span></a>`).join('');
-  const drNav = NAV.map(n => `<a href="${n.href}" data-view="${n.v}"><span class="di">${navIco(n.v)}</span><span class="dt"><b>${n.title}</b><small>${n.sub}</small></span>${icon('chev').replace('class="ico"', 'class="ico chev"')}</a>`).join('');
+  const drNav = NAV.concat(MIND).map(n => `<a href="${n.href}" data-view="${n.v}"><span class="di">${navIco(n.v)}</span><span class="dt"><b>${n.title}</b><small>${n.sub}</small></span>${icon('chev').replace('class="ico"', 'class="ico chev"')}</a>`).join('');
 
   const fontOpts = (list, kind) => list.map(f => `
     <button type="button" class="opt" role="radio" data-kind="${kind}" data-id="${f.id}" aria-checked="false">
@@ -215,7 +216,7 @@ const Shell = (() => {
     ${brand}
     <nav class="mainnav" aria-label="التنقل الرئيسي">${topNav}</nav>
     <div class="tools">
-      <button type="button" class="icon-btn" id="settingsBtn" title="الإعدادات" aria-label="الإعدادات" aria-haspopup="dialog" aria-controls="settingsPanel">${icon('settings')}</button>
+      <a class="icon-btn" id="mindBtn" href="${MIND.href}" data-view="mind" title="${MIND.title}" aria-label="${MIND.title}">${icon('mind')}</a>
       <button type="button" class="icon-btn" id="menuBtn" title="القائمة" aria-label="فتح القائمة" aria-haspopup="dialog" aria-controls="menuPanel" aria-expanded="false">${icon('menu')}</button>
     </div>
   </div>
@@ -353,7 +354,6 @@ const Shell = (() => {
   }
 
   menuBtn.onclick = () => show(menu, menuBtn);
-  $('settingsBtn').onclick = () => show(sets, $('settingsBtn'));
   $('drSettings').onclick = () => show(sets, menuBtn);
   $('printBtn').onclick = () => { hide(false); setTimeout(() => print(), 320); };
   scrim.onclick = () => hide();
