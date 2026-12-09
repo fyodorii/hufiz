@@ -16,14 +16,14 @@ body.mu-read .view { padding-bottom: 0; }
   /* الشاشة بقدر الجهاز تماماً، فيكون ما بقي للوجه معلوماً ويُقاس عليه حجم الخط */
   position: relative; height: 100vh; height: 100dvh; overflow: hidden; background: var(--paper); color: var(--mink);
   display: flex; flex-direction: column;
-  /* يُترك للشريطين موضعهما دائماً، فلا يغطّيان الوجه ولا يتغيّر مقاس الخط عند إظهارهما */
-  padding: calc(env(safe-area-inset-top) + 52px) max(8px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 50px) max(8px, env(safe-area-inset-left));
+  /* الوجه يملأ الشاشة، والشريطان يطفوان فوقه حين يُظهَران، فلا يبقى بياضٌ في الأطراف */
+  padding: calc(env(safe-area-inset-top) + 6px) max(8px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(8px, env(safe-area-inset-left));
   touch-action: pan-y;
 }
 
-/* سطر أعلى الوجه: السورة يميناً، والجزء والحزب يساراً، كما في المصحف */
-.mu-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
-  font-family: var(--f-ar); font-size: .95rem; color: #6b5a33; padding: 2px 6px 6px; }
+/* سطر أعلى الوجه: الحزب وحده بخطٍّ دقيق، وما سواه في الشريط السفلي */
+.mu-meta { display: flex; justify-content: center; align-items: baseline;
+  font-family: var(--f-ar); font-size: .72rem; color: #9b8b63; padding: 0 6px 2px; }
 
 /* الوجه */
 /* min-height: 0 ليكون ارتفاع الصندوق هو المتاح فعلاً، فيُقاس عليه حجم الخط */
@@ -61,17 +61,17 @@ body.mu-read .view { padding-bottom: 0; }
   font-synthesis: none; white-space: nowrap; word-spacing: .5em; }
 
 /* رقم الوجه في إطاره على حافة الوجه: يميناً في الوجه الفرد، ويساراً في الزوج */
-.mu-foot { display: flex; margin-top: 2px; }
+.mu-foot { display: flex; margin-top: 1px; }
 /* يمين الشاشة ويسارها بالمعنى الحسّي، لا بمعنى اتجاه الكتابة */
 .mu-foot.right { justify-content: right; }
 .mu-foot.left { justify-content: left; }
-.mu-badge { position: relative; width: 126px; height: 40px; }
+.mu-badge { position: relative; width: 92px; height: 29px; }
 .mu-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* اللوحة في الرسم على اليسار والزخرفة عن يمينها، فتُقلب كلها في الوجه الفرد */
 .mu-foot.right .mu-badge svg { transform: scaleX(-1); }
 /* الرقم فوق اللوحة بالضبط: مواضع الرسم أفقية لا تتبع اتجاه الكتابة، فتُكتب left */
 .mu-badge b { position: absolute; top: 50%; left: 62.1%; transform: translate(-50%, -50%);
-  font-family: var(--f-ar); font-size: 1rem; font-weight: 400; color: var(--mu-band-ink, #14432f); }
+  font-family: var(--f-ar); font-size: .82rem; font-weight: 400; color: var(--mu-band-ink, #14432f); }
 .mu-foot.right .mu-badge b { left: 37.9%; }
 
 .mu-note { display: flex; align-items: flex-start; gap: 8px; margin: 6px; padding: 10px 14px; border-radius: 12px;
