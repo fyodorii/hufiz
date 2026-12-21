@@ -417,7 +417,7 @@ const Mushaf = (() => {
       setTimeout(refit, 400);
     };
 
-    const LEAD = 2.05, LEAD_MAX = 2.42;
+    const LEAD = 2.05, LEAD_MAX = 2.42, FIT_MAX = 2.2;
     /* الوجه كاملاً في الشاشة: يُصغَّر الخط حتى يتّسع أعرضُ سطر عرضاً، ثم حتى يتّسع الوجه طولاً */
     const fit = () => {
       const box = view.querySelector('.mu-page');
@@ -425,10 +425,13 @@ const Mushaf = (() => {
       if (!box || !sh || !sh.clientWidth) return;
       /* مكبَّراً تنعطف السطور، فقياسها لا يدل على مقاس الوجه: يبقى المقاس الذي ضُبط عليه */
       if (box.classList.contains('zoomed')) return;
+      /* يُقاس أعرض سطرٍ على طبيعته بلا ضبط، ثم يُكبَّر الخط أو يُصغَّر حتى يملأ الشاشة */
       box.style.setProperty('--mu-fit', 1);
-      let widest = 0;
-      for (const l of sh.querySelectorAll('.mu-line')) widest = Math.max(widest, l.scrollWidth);
-      let f = widest ? Math.min(1, sh.clientWidth / widest) : 1;
+      sh.style.width = 'max-content';
+      const natural = sh.getBoundingClientRect().width;
+      const across = sh.parentElement.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) * 2;
+      sh.style.width = '';
+      let f = natural ? Math.min(FIT_MAX, across / natural) : 1;
       box.style.setProperty('--mu-fit', f.toFixed(4));
       const room = box.clientHeight;
       if (!room) return;
@@ -442,6 +445,15 @@ const Mushaf = (() => {
         if (h <= room) break;
         f = Math.max(0.3, f * (room / h));
         box.style.setProperty('--mu-fit', f.toFixed(4));
+      }
+      /* على الشاشة العريضة يبقى الوجه بعرض سطره المطبوع، فلا تتباعد الكلمات */
+      if (!natural) return;
+      const wide = Math.min(across, Math.ceil(natural * f) + 2);
+      sh.style.width = `${wide}px`;
+      /* الحزب أعلاه ورقم الوجه أسفله عند حافتَي الوجه، لا عند حافتَي الشاشة */
+      for (const n of view.querySelectorAll('.mu-meta, .mu-foot')) {
+        n.style.width = `${Math.min(across, wide + 24)}px`;
+        n.style.alignSelf = 'center';
       }
     };
     /* البسملة سطرٌ واحد لا ينعطف، فإن ضاق عنه العرض صُغِّرت حتى تتّسع */
