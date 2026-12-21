@@ -398,7 +398,17 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .plan-table tbody tr:nth-child(odd){background:var(--card-2)}
 .plan-table tbody tr:hover{background:#eef4f1}
 .plan-table tr.current{background:#f3ead6!important;font-weight:800}
-.c-date{background:#64748b}.c-repeaty{background:#166534}.c-surah{background:#9a6a35}.c-wajh{background:#4d7c0f}.c-listen{background:#15803d}.c-tafsir{background:#ea580c}.c-record{background:#0284c7}.c-repeat{background:#0369a1}.c-link{background:#3b82f6}.c-review{background:#ca8a04}.c-round{background:#64748b}
+/* عمود اليوم ثابتٌ عند حافة الجدول، فلا يضيع الصفُّ حين يُسحب الجدول عرضًا */
+.plan-table th:first-child,.plan-table td:first-child{position:sticky;inset-inline-start:0;z-index:1}
+.plan-table tbody td:first-child{background:#fff}
+.plan-table tbody tr:nth-child(odd) td:first-child{background:var(--card-2)}
+.plan-table tr.current td:first-child{background:#f3ead6}
+.plan-table thead th:first-child{z-index:3}
+.table-hint{display:none}
+@media(max-width:760px){.table-hint{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.86rem;margin-bottom:10px}}
+/* رؤوس الجدول بألوان التطبيق: اليوم والجولة، ثم السورة والأوجه، ثم الحفظ الجديد، ثم تثبيت ما سبق */
+.c-date,.c-round{background:#4a5a55}.c-surah,.c-wajh{background:#7f6435}.c-listen,.c-tafsir,.c-record,.c-repeat{background:#2f5f53}.c-repeaty,.c-link,.c-review{background:#1f4239}
+.flipx{transform:scaleX(-1)}
 td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08rem}
 .tick{display:inline-block;background:#dcebe4;color:#3f7a6a;border-radius:8px;padding:2px 12px;font-weight:900;font-size:.88rem}
 .empty{text-align:center;color:var(--muted);padding:34px 0;font-size:1.05rem}
@@ -626,15 +636,15 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
             <div class="day-big">
               <span class="lbl">اليوم</span>
               <div class="num" id="p-dayBig">١</div>
-              <input class="day-input" id="p-dayInput" type="number" min="1" max="320" value="1" aria-label="رقم اليوم">
+              <input class="day-input" id="p-dayInput" type="text" inputmode="numeric" value="١" aria-label="رقم اليوم">
             </div>
             <div class="day-meta">
               <h3 id="p-title"></h3>
               <div class="day-pills" id="p-pills"></div>
             </div>
             <div class="day-nav">
-              <button class="btn outline" id="p-prev">› السابق</button>
-              <button class="btn outline" id="p-next">التالي ‹</button>
+              <button class="btn outline" id="p-prev"><svg class="ico ie flipx" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg>السابق</button>
+              <button class="btn outline" id="p-next">التالي<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
             </div>
           </div>
         </div>
@@ -744,6 +754,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       <div class="card">
         <h2 class="sec-title">الخطة الكاملة — ٣٢٠ يومًا</h2>
         <div class="row no-print" style="margin-bottom:14px"><button class="btn outline sm" id="p-goCurrent"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target"/></svg>الانتقال إلى يومي الحالي</button><span class="small">اضغط أي صف لفتح ذلك اليوم.</span></div>
+        <span class="table-hint">اسحب الجدول يمينًا ويسارًا لرؤية بقية الأعمدة.</span>
         <div class="plan-table-wrap">
           <table class="plan-table">
             <thead><tr>
@@ -765,6 +776,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
         <h2 class="sec-title">سجل الإنجاز الفعلي</h2>
         <p class="small" style="margin-bottom:12px">يعرض تاريخ إنجازك الفعلي لكل مهمة بحسب تفاعلك اليومي، لا الخطة النظرية.</p>
         <div class="row no-print" style="margin-bottom:14px"><button class="btn outline sm" id="p-csv">⬇️ تصدير CSV</button></div>
+        <span class="table-hint">اسحب الجدول يمينًا ويسارًا لرؤية بقية الأعمدة.</span>
         <div class="plan-table-wrap">
           <table class="plan-table" style="min-width:760px">
             <thead><tr>
@@ -813,7 +825,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 
     <div id="tk-tracker" class="hidden">
       <div class="tracker-top">
-        <button class="back-btn" id="tk-back" type="button" aria-label="العودة إلى قائمة الأوجه">›</button>
+        <button class="back-btn" id="tk-back" type="button" aria-label="العودة إلى قائمة الأوجه"><svg class="ico flipx" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
         <h3 id="tk-name">الوجه</h3>
         <span class="session-badge" id="tk-status">جلسة ١</span>
       </div>
@@ -1156,8 +1168,10 @@ const Plan = (() => {
   }
 
   /* رقم غير صالح لا يُرجع المستخدم إلى اليوم الأول؛ نُبقي يومه الحالي كما هو */
+  /* يقبل الرقم عربيًّا كان أو لاتينيًّا، فحقل اليوم يُكتب بالأرقام العربية */
+  const parseNum = v => parseInt(String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10);
   function setDay(d) {
-    const n = parseInt(d);
+    const n = parseNum(d);
     if (!Number.isFinite(n)) { renderToday(); return false; }
     state.currentDay = Math.max(1, Math.min(PLAN.length, n));
     save(); render(); updateCurrentRow();
@@ -1203,7 +1217,9 @@ const Plan = (() => {
   function renderToday() {
     const d = state.currentDay, e = PLAN[d - 1], pre = 'd' + d + '-';
     $('p-dayBig').textContent = toAr(d);
-    $('p-dayInput').value = d;
+    $('p-prev').disabled = d <= 1;
+    $('p-next').disabled = d >= PLAN.length;
+    $('p-dayInput').value = toAr(d);
     $('p-title').innerHTML = e.wajhFrom
       ? `سورة <span class="surah">${e.surah}</span> <span style="color:var(--muted);font-size:1.05rem">— الوجه ${toAr(e.wajhFrom)} إلى ${toAr(e.wajhTo)}</span>`
       : '<span class="surah"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>مرحلة التثبيت والمراجعة</span>';
@@ -1277,7 +1293,8 @@ const Plan = (() => {
       const c = state.checks[key]; if (!c || !c.done) return;
       const m = key.match(/^d(\d+)-(.+)$/); if (!m) return;
       const e = PLAN[parseInt(m[1]) - 1];
-      csv += m[1] + ',"' + (e ? e.surah : '') + '",' + (L[m[2]] || m[2]) + ',' + fmtDate(c.date) + '\n';
+      const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      csv += [m[1], q(e ? e.surah : ''), q(L[m[2]] || m[2]), q(fmtDate(c.date))].join(',') + '\n';
     });
     download('progress-log.csv', csv, 'text/csv');
   }
@@ -1455,7 +1472,7 @@ const Takrar = (() => {
     $('tk-progress').style.width = Math.min(100, count / goal * 100) + '%';
     $('tk-reminder').textContent = `${lim.typeLabel}: ${lim.rangeLabel}. ${p.path === 'new' ? 'مسار حفظ جديد: ٤٠ تكرارًا.' : 'مسار إتقان: ٣٠ تكرارًا.'}`;
     $('tk-limit').textContent = `الحد لـ${lim.typeLabel}: ${lim.rangeLabel}.`;
-    $('tk-time').textContent = fmtTime(S.secs);
+    $('tk-time').textContent = toAr(fmtTime(S.secs));
     const s1 = $('tk-s1'), s2 = $('tk-s2');
     s1.setAttribute('aria-pressed', String(p.session === 1));
     s2.setAttribute('aria-pressed', String(p.session === 2));
@@ -1502,7 +1519,7 @@ const Takrar = (() => {
     if (!S.running || S.startedAt === null) return;
     const p = getPage(); if (!p) return;
     S.secs = Math.floor((Date.now() - S.startedAt) / 1000);
-    $('tk-time').textContent = fmtTime(S.secs);
+    $('tk-time').textContent = toAr(fmtTime(S.secs));
     if (S.secs >= limitOf(p).max) hitLimit();
   }
   function startTimer() {
@@ -1523,14 +1540,14 @@ const Takrar = (() => {
   }
   function resetTimer(silent = false) {
     stopTimer(true); S.secs = 0;
-    $('tk-timerBox').classList.remove('limit'); $('tk-time').textContent = fmtTime(0);
+    $('tk-timerBox').classList.remove('limit'); $('tk-time').textContent = toAr(fmtTime(0));
     if (!silent) { sound('click'); UI.announce('تمت إعادة ضبط المؤقت.'); }
   }
   function hitLimit() {
     const p = getPage(); if (!p) return;
     const lim = limitOf(p);
     S.secs = lim.max; stopTimer(true);
-    $('tk-time').textContent = fmtTime(S.secs);
+    $('tk-time').textContent = toAr(fmtTime(S.secs));
     $('tk-timerBox').classList.add('limit'); UI.fx($('tk-timerBox'), 'fx-shake'); sound('warning');
     UI.alert(`تم بلوغ الحد الأقصى: ${lim.rangeLabel}. أُوقِف المؤقت؛ يمكنك تسجيل التكرار الآن أو إعادة ضبط الوقت.`);
   }

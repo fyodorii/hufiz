@@ -95,13 +95,13 @@ const Mushaf = (() => {
   /* ---------- التلاوة ---------- */
   const audio = new Audio();
   audio.preload = 'auto';
-  const A = { list: [], i: 0, each: 1, rounds: 1, done: 0, key: '', playing: false, src: 0 };
+  const A = { list: [], i: 0, each: 1, rounds: 1, done: 0, key: '', playing: false, src: 0, err: false };
   let watch = null;
   const tell = () => watch?.();
 
   function play(list, each = 1, rounds = 1) {
     if (!list.length) return;
-    Object.assign(A, { list, i: 0, each, rounds, done: 0, src: 0 });
+    Object.assign(A, { list, i: 0, each, rounds, done: 0, src: 0, err: false });
     current();
   }
   function current() {
@@ -129,7 +129,7 @@ const Mushaf = (() => {
   }
   function stop() {
     audio.pause();
-    Object.assign(A, { list: [], key: '', playing: false });
+    Object.assign(A, { list: [], key: '', playing: false, err: false });
     tell();
   }
   audio.addEventListener('ended', () => {
@@ -138,12 +138,14 @@ const Mushaf = (() => {
     if (--A.rounds > 0) { A.i = 0; return current(); }
     stop();
   });
+  /* إن سقط المصدران معًا فالتلاوة لم تصل؛ يُقال ذلك ولا تُترك اللوحة صامتة */
   audio.addEventListener('error', () => {
     if (A.key && A.src < 1) { A.src++; return sound(); }
     A.playing = false;
+    A.err = !!A.key;
     tell();
   });
-  audio.addEventListener('play', () => { A.playing = true; tell(); });
+  audio.addEventListener('play', () => { A.playing = true; A.err = false; tell(); });
   audio.addEventListener('pause', () => { A.playing = false; tell(); });
 
   /* ---------- الزخرفة ---------- */
@@ -247,9 +249,9 @@ const Mushaf = (() => {
             <button class="mu-x" data-pick-close aria-label="إغلاق">${ico('close')}</button>
             <span class="mu-pl-now" data-now></span>
             <span class="mu-pl-keys">
-              <button class="mu-round" data-step="-1" aria-label="الآية السابقة">${ico('chev')}</button>
+              <button class="mu-round flip" data-step="-1" aria-label="الآية السابقة">${ico('chev')}</button>
               <button class="mu-round big" data-play aria-label="تشغيل">${ico(A.playing ? 'pause' : 'play')}</button>
-              <button class="mu-round flip" data-step="1" aria-label="الآية التالية">${ico('chev')}</button>
+              <button class="mu-round" data-step="1" aria-label="الآية التالية">${ico('chev')}</button>
             </span>
           </div>
           <label class="mu-field wide">
@@ -276,7 +278,7 @@ const Mushaf = (() => {
 
     const bars = () => `
       <div class="mu-bar top">
-        <a class="mu-btn" href="#/plan/today" aria-label="رجوع إلى خطة اليوم">${ico('chev')}</a>
+        <a class="mu-btn mu-back" href="#/plan/today" aria-label="رجوع إلى خطة اليوم">${ico('chev')}</a>
         <span class="mu-name">الوجه ${toAr(page)}</span>
         <span class="mu-tools">
           <button class="mu-btn${S.tajweed ? ' on' : ''}" data-tj aria-pressed="${S.tajweed}" aria-label="ألوان التجويد">${ico('pen')}</button>
@@ -284,10 +286,8 @@ const Mushaf = (() => {
           <button class="mu-btn mu-more" data-tools aria-label="أدوات الوجه">${ico('menu')}</button>
         </span>
       </div>
-      <div class="mu-bar bottom">
+      <div class="mu-bar bottom" hidden>
         <div class="mu-sel" data-sel></div>
-        <span class="mu-at"><b>${toAr(page)}</b><small>الصفحة</small></span>
-        <span class="mu-at end"><b>${surahName(meta.s || 1)}</b><small>الجزء ${toAr(meta.j || '')}</small></span>
       </div>
       <div class="mu-pick" data-tools-sheet hidden>
         <div class="mu-pick-box" role="dialog" aria-modal="true" aria-label="أدوات الوجه">
@@ -352,7 +352,9 @@ const Mushaf = (() => {
           : 'لم تبدأ التلاوة';
         const left = A.list.length ? A.list.length - A.i - 1 : 0;
         const lf = el('[data-left]');
-        if (lf) lf.textContent = A.list.length ? `بقي من المدى ${ayahCount(left)}` : 'الاستماع';
+        if (lf) lf.textContent = A.err ? 'تعذّر جلب التلاوة — تحقّق من الاتصال'
+          : A.list.length ? `بقي من المدى ${ayahCount(left)}` : 'الاستماع';
+        if (lf) lf.classList.toggle('bad', A.err);
         const dots = el('[data-dots]');
         if (dots) dots.innerHTML = Array.from({ length: A.each || 1 },
           (_, i) => `<i${i < A.done ? ' class="on"' : ''}></i>`).join('');
@@ -361,6 +363,8 @@ const Mushaf = (() => {
         const sn = el('[data-surah]');
         if (sn) { const sr = surahHere(); sn.textContent = `من سورة ${surahName(sr)} (آياتها ${toAr(AYAT[sr - 1] || 0)})`; }
       }
+      const bottom = el('.mu-bar.bottom');
+      if (bottom) bottom.hidden = !sel.length;
       const box = el('[data-sel]');
       if (box) box.innerHTML = !sel.length ? ''
         : `<button class="mu-btn" data-play aria-label="${A.playing ? 'إيقاف' : 'استماع'}">${ico(A.playing ? 'pause' : 'play')}</button>
@@ -568,7 +572,7 @@ const Mushaf = (() => {
       if (t.matches('[data-rate]')) { S.rate = Number(t.value); keep(); audio.playbackRate = S.rate; return; }
       if (t.matches('[data-rep]')) {
         S[t.dataset.rep] = Number(t.value); keep();
-        if (t.dataset.rep === 'each' && A.list.length) A.each = S.each;
+        if (A.list.length) A[t.dataset.rep] = S[t.dataset.rep];
         return paint();
       }
       if (t.matches('[data-scope]')) {
