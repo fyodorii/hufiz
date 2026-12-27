@@ -98,6 +98,28 @@ body.mu-read .view { padding-bottom: 0; }
 body.mu-hide .mu-bar.top { transform: translateY(-100%); opacity: 0; visibility: hidden; pointer-events: none; }
 body.mu-hide .mu-dock { transform: translateY(100%); opacity: 0; visibility: hidden; pointer-events: none; }
 
+/* ---------- التغطية للتسميع ---------- */
+/* الكلمة المغطّاة يختفي رسمها ويبقى مكانها شريطٌ بطولها؛ وvisibility لا color، فخطّ التجويد ملوّنٌ من داخله */
+.mu-w { position: relative; }
+.mu-w.hid { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mu-w.hid > span { visibility: hidden; }
+.mu-w.hid::after { content: ''; position: absolute; inset-inline: .06em; top: 50%; height: .62em; transform: translateY(-50%);
+  border-radius: .2em; background: #1f6b4f; opacity: .17; }
+/* الشريط ثابتٌ ما دام الوجه مغطّى، والوجه يُقاس دونه فلا يستر منه سطراً */
+.mu-cover { position: fixed; inset-inline: 0; bottom: 0; z-index: 61; display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: calc(54px + env(safe-area-inset-bottom)); padding: 0 max(10px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px, env(safe-area-inset-left));
+  background: rgba(253, 246, 227, .97); box-shadow: 0 -1px 0 rgba(107, 90, 51, .16); }
+.mu-cover[hidden] { display: none; }
+.mu-cover .mu-btn { height: 42px; min-width: 58px; justify-content: center; }
+.mu-cover .mu-x { flex: none; height: 42px; }
+.mu-cover-n { flex: 0 1 220px; min-width: 0; display: flex; align-items: baseline; gap: 8px; color: #14432f; }
+.mu-cover-n i { font-style: normal; }
+.mu-cover-n small { font-size: .84rem; color: #6b5a33; white-space: nowrap; }
+body.mu-covered .mu-screen { padding-bottom: calc(env(safe-area-inset-bottom) + 58px); }
+body.mu-covered .mu-dock { bottom: calc(54px + env(safe-area-inset-bottom)); }
+body.mu-covered .mu-slide { margin-bottom: 4px; }
+@media (max-width: 360px) { .mu-cover { gap: 6px; } .mu-cover .mu-btn { min-width: 50px; padding: 0 10px; } .mu-cover-n { gap: 5px; } .mu-cover-n i { display: none; } }
+
 /* ---------- شريط الانتقال بين الأوجه: يطفو أسفل الوجه، وتحته شريط الآية المختارة ---------- */
 .mu-dock { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; pointer-events: none;
   transition: transform .25s ease, opacity .25s ease, visibility .25s; }
@@ -157,7 +179,7 @@ body.mu-hide .mu-dock { transform: translateY(100%); opacity: 0; visibility: hid
 .t-open .btn { flex: 1 1 110px; white-space: nowrap; }
 
 @media print {
-  .mu-bar, .mu-dock, .mu-pick { display: none !important; }
+  .mu-bar, .mu-dock, .mu-pick, .mu-cover { display: none !important; }
   .mu-screen { background: #fff; min-height: 0; }
 }
 
