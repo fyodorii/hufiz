@@ -6,7 +6,8 @@
      https://fyodorii.github.io/hufiz/
    - الدخول الدائم: خادم تطبيق الأذكار (PUSH_URL) يحفظ «رمز التجديد» ويعطي التطبيق
      إذنًا جديدًا كلما انتهت الساعة، فيبقى الحفظ التلقائي دائمًا. الجهاز يحفظ مفتاحًا
-     عشوائيًّا فقط (gkey). إن لم يكن الخادم جاهزًا يكون الدخول لساعة ثم يُطلب من جديد.
+     عشوائيًّا فقط (gkey). إن لم يكن الخادم جاهزًا، أو كان لا يقبل عنوان هذا التطبيق، يكون
+     الدخول لساعة ثم يُطلب من جديد.
    - البيانات في ملف واحد داخل مجلد التطبيق المخفي في Drive (appDataFolder)،
      واسمه مختلف عن ملف الأذكار فلا يختلطان.
    التقاط الرجوع من Google يتم في shell.js قبل أن يقرأ التطبيق العنوان.
@@ -103,12 +104,22 @@ const GSync = (() => {
   let serverReady = null;
   async function lastingReady() {
     if (serverReady !== null) return serverReady;
-    try { serverReady = !!(PUSH_URL && (await (await fetch(`${PUSH_URL}/google/ready`)).json()).ready); }
-    catch (e) { serverReady = false; }
+    try {
+      serverReady = !!(PUSH_URL && (await (await fetch(`${PUSH_URL}/google/ready`)).json()).ready);
+      /* والخادم قد يكون جاهزًا ولا يقبل عنوان رجوعنا (يقبل عنوان تطبيق الأذكار وحده): يُسأل
+         برمزٍ فارغ، فإن ردّ 'code' فقد ردّ العنوان، وإلا فقد قبله وسأل Google عن الرمز */
+      if (serverReady) await server('exchange', { code: '', redirect_uri: redirectUri() }).catch(e => { if (e.message === 'code' || e.message === 'net') serverReady = false; });
+    } catch (e) { serverReady = false; }
     return serverReady;
   }
-  async function server(path, body) {
-    const res = await fetch(`${PUSH_URL}/google/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  async function server(path, body, tries = 1) {
+    let res;
+    for (let i = 1; ; i++) {
+      try { res = await fetch(`${PUSH_URL}/google/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); break; }
+      catch (e) { if (i >= tries) throw new Error('net'); }
+      /* الآيفون يقطع الاتصال أحيانًا لحظة الرجوع إلى التطبيق */
+      await new Promise(r => setTimeout(r, 1200 * i));
+    }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw Object.assign(new Error(data.error || 'server'), { status: res.status });
     return data;
@@ -130,8 +141,9 @@ const GSync = (() => {
   /* ---------- الدخول: الانتقال إلى Google ثم الرجوع ---------- */
   /* عنوان الرجوع ثابت: مجلد الموقع (https://fyodorii.github.io/hufiz/) */
   const redirectUri = () => location.origin + location.pathname.replace(/[^/]*$/, '');
-  async function signIn(after) {
-    const lasting = await lastingReady();
+  /* hour: دخولٌ لساعة لا يمرّ بالخادم، إن تعذّر الدخول الدائم */
+  async function signIn(after, hour = false) {
+    const lasting = !hour && await lastingReady();
     const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
     const file = location.pathname.split('/').pop();
     ls.set(STATE, JSON.stringify({ nonce, file: file === 'niyyah.html' ? file : '', hash: location.hash, after, first: !meta.email }));
@@ -154,7 +166,9 @@ const GSync = (() => {
     busy = true; render();
     try {
       if (r.code) {
-        const t = await server('exchange', { code: r.code, redirect_uri: redirectUri() });
+        let t;
+        try { t = await server('exchange', { code: r.code, redirect_uri: redirectUri() }, 3); }
+        catch (e) { busy = false; render(); exchangeFailed(e, st.after); return; }
         keep({ token: t.access_token, expires: Date.now() + t.expires_in * 1000, gkey: t.key || meta.gkey || '' });
       } else if (r.access_token) {
         keep({ token: r.access_token, expires: Date.now() + Number(r.expires_in || 3600) * 1000 });
@@ -170,6 +184,18 @@ const GSync = (() => {
     if (st.after === 'save') return act(() => saveNow(false));
     if (st.after === 'restore') return act(restoreAsk);
     return act(() => afterConnect(st.first));
+  }
+
+  /* الدخول تمّ عند Google ولم يُكمله الخادم: يُذكر السبب، ويُعرض دخولٌ لساعة لا يحتاج إليه */
+  function exchangeFailed(e, after) {
+    const why = e.message;
+    if (why === 'invalid_grant') { alertBox('انتهت صلاحية رمز الدخول قبل إكماله. افتح الإعدادات واضغط «الدخول بحساب Google» مرة أخرى.', 'Google'); return; }
+    confirmBox({
+      title: 'لم يكتمل الدخول الدائم', okLabel: 'دخول لساعة',
+      message: (why === 'net' ? 'لم يصل التطبيق إلى خادم الدخول. تحقّق من الاتصال، ومن أي مانع إعلانات أو VPN.' : `خادم الدخول ردّ بخطأ (${String(why).replace(/[^\w .-]/g, '').slice(0, 40)}).`)
+        + ' يمكنك الدخول لساعة واحدة لحفظ بياناتك أو استعادتها الآن.',
+      onConfirm: () => signIn(after, true)
+    });
   }
 
   async function call(path, opts = {}) {
@@ -392,5 +418,5 @@ const GSync = (() => {
   render();
   finishSignIn();
   if (meta.dirty) setTimeout(autoSave, 1500);   /* تغييرات لم تُرفع من جلسة سابقة */
-  return { saveNow: () => needToken('save', () => saveNow(false)), status: () => ({ email: meta.email, lastSave: meta.lastSave, lasting: !!meta.gkey, live: hasToken() }) };
+  return { busy: () => busy, saveNow: () => needToken('save', () => saveNow(false)), status: () => ({ email: meta.email, lastSave: meta.lastSave, lasting: !!meta.gkey, live: hasToken() }) };
 })();

@@ -493,7 +493,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (!served) { served = true; return; }
     if (reloading) return;
     reloading = true;
-    location.reload();
+    /* لا يُقطع دخول Google أو حفظٌ جارٍ: يُنتظر حتى يكتمل */
+    const go = () => (typeof GSync !== 'undefined' && GSync.busy?.() ? setTimeout(go, 800) : location.reload());
+    go();
   });
   addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
