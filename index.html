@@ -253,7 +253,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
   .today-tasks{grid-template-columns:1fr 1fr;padding:14px 16px;gap:8px}
   .tk-chip{padding:8px 9px;gap:8px}.tk-chip .ci{width:30px;height:30px}.tk-chip .ci .ico{width:17px;height:17px}
   .today-foot{padding:14px 16px 18px}
-  .today-foot .acts{width:100%}.today-foot .acts .btn{flex:1}
+  .today-foot .acts{width:100%}.today-foot .acts .btn{flex:1 1 auto;padding-inline:12px;white-space:nowrap}
   .today-done{margin:0 16px 14px}
 }
 @media(max-width:400px){.today-tasks{grid-template-columns:1fr}}
@@ -527,6 +527,14 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 .lb-btn:hover{background:#fff;color:var(--emerald-deep)}
 .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px 16px}
 .lb-stage{overflow:hidden}
+/* لمسةٌ على الصورة تعرضها بحجمها الكامل، فتُسحب في الجهات كلها؛ ولمسةٌ تعيدها */
+.lb-stage img{cursor:zoom-in}
+.lb-stage.big{display:block;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:84px}
+.lb-stage.big img{display:block;width:max(100%,min(230vw,var(--full,1000px)));max-width:none;max-height:none;border-radius:0;cursor:zoom-out}
+.lb-stage.big .lb-btn{position:fixed;bottom:20px;background:rgba(8,20,16,.8)}
+.lb-stage.big .lb-prev{right:20px}.lb-stage.big .lb-next{left:20px}
+/* ما خلف النافذة لا يتحرك */
+body:has(.modal.open,.lightbox.open){overflow:hidden}
 .lb-stage img{min-width:0;max-width:min(calc(100% - 120px),1000px);max-height:calc(100vh - 92px);object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 @media(max-width:640px){.lb-stage img{max-width:100%;max-height:calc(100vh - 150px)}.lb-stage .lb-btn{position:absolute;bottom:20px}.lb-stage .lb-prev{right:20px}.lb-stage .lb-next{left:20px}}
 
@@ -594,7 +602,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
       <div class="tiles">
         <a class="tile" href="#/plan/log"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg></span><h3>الخطة الكاملة</h3><p>جدول الأيام الـ٣٢٠: الأوجه والسور والربط والمراجعة والجولات.</p><span class="go">افتح الجدول ←</span></a>
         <a class="tile" href="#/takrar"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg></span><h3>برنامج التكرار</h3><p>عدّاد بمؤقّت لكل وجه: ٤٠ للحفظ الجديد و٣٠ للإتقان، بجلسة أو جلستين.</p><span class="go">ابدأ التكرار ←</span></a>
-        <a class="tile" href="#/itqan"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span><h3>منهجية ٩-٣٠</h3><p>احفظ الصفحة بـ٩ تكرارات وأتقنها بـ٣٠، مع ورقة متابعة لكل صفحة.</p><span class="go">افتح المنهجية ←</span></a>
+        <a class="tile" href="#/itqan"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span><h3>منهجية ٩-٣٠</h3><p>احفظ الصفحة بـ٩ تكرارات وأتقنها بـ٣٠، مع ورقة متابعة لكل صفحة وسجل لأيامك.</p><span class="go">افتح المنهجية ←</span></a>
         <a class="tile" href="niyyah.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mind"/></svg></span><h3>النية</h3><p>الشروط الخمسة لصياغة رسالة النية، وأداة تحوّل هدفك إلى رسالة.</p><span class="go">صُغ نيّتك ←</span></a>
         <a class="tile" href="#/sources"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sources"/></svg></span><h3>المصادر</h3><p>الصور الأصلية لخطوات الحفظ وأسئلة التكرار.</p><span class="go">تصفّح المصادر ←</span></a>
       </div>
@@ -889,7 +897,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
      ===================================================================== -->
 <section class="view" id="v-sources" data-title="المصادر">
   <div class="wrap">
-    <div class="page-head"><h2>المصادر</h2><p>الصور الأصلية التي بُنيت عليها البرامج — اضغط أي صورة لتصفّحها بحجمها الكامل.</p></div>
+    <div class="page-head"><h2>المصادر</h2><p>الصور الأصلية التي بُنيت عليها البرامج — اضغط أي صورة لعرضها، ثم اضغطها لتكبيرها.</p></div>
     <nav class="src-nav" aria-label="أقسام المصادر">
       <a href="#src-step"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"/></svg>خطوات الحفظ <b>٨</b></a>
       <a href="#src-ifq"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-question"/></svg>أسئلة التكرار <b>١١</b></a>
@@ -975,6 +983,8 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 /* يكتب الرقم بنوع الأرقام الذي اختاره المستخدم (عربية ١٢٣ أو لاتينية 123) — انظر Digits أدناه */
 /* سورة، أو سورتا، أو سور: بحسب عدد الأسماء */
 const surahWord = names => ['سورة', 'سورتا'][names.split('،').length - 1] || 'سور';
+/* تمييز العدد: وجه، وجهان، ٣ أوجه، ١١ وجهًا، ١٠٠ وجه */
+const wujuh = n => { const r = n % 100; return n === 1 ? 'وجه واحد' : n === 2 ? 'وجهان' : `${toAr(n)} ${r >= 3 && r <= 10 ? 'أوجه' : r > 10 ? 'وجهًا' : 'وجه'}`; };
 const toAr = n => (n === null || n === undefined) ? '' : Digits.fmt(String(n));
 const fmtA = v => (v === null || v === undefined) ? '—' : toAr(v);
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -996,7 +1006,9 @@ const store = {
 const Digits = (() => {
   const AR = '٠١٢٣٤٥٦٧٨٩', KEY = 'hufiz-digits', ATTRS = ['placeholder', 'title', 'aria-label'];
   let latn = store.raw(KEY) === 'latn';
-  const conv = s => latn ? s.replace(/[٠-٩]/g, d => AR.indexOf(d)) : s.replace(/[0-9]/g, d => AR[d]);
+  /* ما اتصل بحرفٍ لاتيني (بريد أو عنوان موقع) تبقى أرقامه كما كُتبت */
+  const conv = s => latn ? s.replace(/[٠-٩]/g, d => AR.indexOf(d))
+    : s.replace(/[\w@.+-]*[A-Za-z][\w@.+-]*|[0-9]/g, m => /^[0-9]$/.test(m) ? AR[m] : m);
   const kept = el => !el || !!el.closest('script,style,[data-keep-digits]');
   function text(t) {
     if (kept(t.parentElement)) return;
@@ -1012,6 +1024,8 @@ const Digits = (() => {
       if (kept(el)) return;
       ATTRS.forEach(a => { const v = el.getAttribute(a); if (v) { const nv = conv(v); if (nv !== v) el.setAttribute(a, nv); } });
     });
+    /* وما كُتب في حقول الأرقام */
+    root.querySelectorAll('input[inputmode=numeric]').forEach(el => { const nv = conv(el.value); if (nv !== el.value) el.value = nv; });
   }
   const mo = new MutationObserver(ms => {
     if (!latn) return;
@@ -1079,12 +1093,12 @@ const UI = (() => {
 
   function trap(e) {
     if (e.key !== 'Tab') return;
-    const f = $$('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea', e.currentTarget).filter(n => !n.closest('.hidden') && !n.classList.contains('hidden'));
+    const f = $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea', e.currentTarget).filter(n => !n.closest('.hidden') && !n.classList.contains('hidden'));
     if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   }
-  $$('.modal').forEach(m => m.addEventListener('keydown', trap));
+  $$('.modal, .lightbox').forEach(m => m.addEventListener('keydown', trap));
 
   let toastT;
   function toast(msg) {
@@ -1201,6 +1215,8 @@ const Plan = (() => {
     const cur = state.checks[key];
     state.checks[key] = (cur && cur.done) ? { done: false, date: null } : { done: true, date: new Date().toISOString() };
     save(); render();
+    /* أُعيد رسم القائمة: يبقى التركيز على المهمة نفسها لمن يتنقّل بلوحة المفاتيح أو VoiceOver */
+    $('p-checks').querySelector(`[data-key="${key}"]`)?.focus({ preventScroll: true });
   }
   function fmtDate(iso) {
     if (!iso) return '';
@@ -1228,7 +1244,7 @@ const Plan = (() => {
     $('p-bar').style.width = pct + '%';
     $('p-stats').innerHTML =
       `<div class="stat"><div class="ic">${Shell.icon('calendar')}</div><div class="num">${toAr(d)} <span style="font-size:1rem;color:var(--muted)">/ ${toAr(PLAN.length)}</span></div><div class="lbl">اليوم الحالي</div></div>`
-      + `<div class="stat amb"><div class="ic">${Shell.icon('plan')}</div><div class="num">${toAr(memorized(d))}</div><div class="lbl">وجهًا محفوظًا</div></div>`
+      + `<div class="stat amb"><div class="ic">${Shell.icon('plan')}</div><div class="num">${toAr(memorized(d))}</div><div class="lbl">الأوجه المحفوظة</div></div>`
       + `<div class="stat red"><div class="ic">${Shell.icon('round')}</div><div class="num">${fmtA(e.roundNum)}</div><div class="lbl">الجولة</div></div>`
       + `<div class="stat gold"><div class="ic">${Shell.icon('trophy')}</div><div class="num">${toAr(doneCount())}</div><div class="lbl">مهمة منجزة</div></div>`;
   }
@@ -1248,13 +1264,13 @@ const Plan = (() => {
     if (e.wajhFrom) {
       h += `<div class="t-card surah"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg></span><span class="t-title">السورة</span></div><div class="t-body">${e.surah}</div><div class="t-sub">الوجه ${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div></div>`;
       h += `<div class="t-card hifz"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg></span><span class="t-title">الحفظ الجديد</span></div><div class="t-body">${toAr(e.wajhFrom)} – ${toAr(e.wajhTo)}</div><span class="t-count tc-green">جديد</span><div class="t-sub">سماع · تفسير · تسجيل · تكرار</div>
-        <div class="t-open"><span class="t-open-l">افتح في المصحف:</span>${[...new Set([e.wajhFrom, e.wajhTo])].map(p => `<a class="btn primary sm" href="#/mushaf/${p}">${Shell.icon('mushaf')} الوجه ${toAr(p)}</a>`).join('')}</div></div>`;
+        <div class="t-open"><span class="t-open-l">افتح في المصحف:</span>${Array.from({ length: e.wajhTo - e.wajhFrom + 1 }, (_, i) => e.wajhFrom + i).map(p => `<a class="btn primary sm" href="#/mushaf/${p}">${Shell.icon('mushaf')} الوجه ${toAr(p)}</a>`).join('')}</div></div>`;
     }
     if (e.repeatYesterday) {
       const yd = PLAN[d - 2];
       h += `<div class="t-card ams"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg></span><span class="t-title">تكرار الأمس</span></div><div class="t-body">الوجه ${toAr(yd.wajhFrom)} – ${toAr(yd.wajhTo)}</div><span class="t-count tc-red">×${toAr(e.repeatYesterday)}</span><div class="t-sub">تثبيتًا لمحفوظ أمس</div></div>`;
     }
-    if (e.linkFrom) h += `<div class="t-card link"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span><span class="t-title">الربط</span></div><div class="t-body">${toAr(e.linkFrom)} – ${toAr(e.linkTo)}</div><span class="t-count tc-blue">×١</span><div class="t-sub">${toAr(e.linkTo - e.linkFrom + 1)} وجهًا — الأفضل في صلاة</div></div>`;
+    if (e.linkFrom) h += `<div class="t-card link"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span><span class="t-title">الربط</span></div><div class="t-body">${toAr(e.linkFrom)} – ${toAr(e.linkTo)}</div><span class="t-count tc-blue">×١</span><div class="t-sub">${wujuh(e.linkTo - e.linkFrom + 1)} — الأفضل في صلاة</div></div>`;
     if (e.reviewFrom) h += `<div class="t-card mur"><div class="t-head"><span class="t-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-review"/></svg></span><span class="t-title">المراجعة</span></div><div class="t-body">${toAr(e.reviewFrom)} – ${toAr(e.reviewTo)}</div><span class="t-count tc-amber">الجولة ${toAr(e.roundNum)}</span><div class="t-sub">شريحة يومية — تُختم كل ٦ أيام</div></div>`;
     h += '</div>';
     if (d === 1) h = '<div class="start-note"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-seed"/></svg>يوم البداية: احفظ الوجهين ١ و ٢ بطريقة الخطوات ١–٧.<a class="btn outline sm" href="#/plan/steps"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>اقرأ الخطوات</a></div>' + h;
@@ -1266,12 +1282,12 @@ const Plan = (() => {
     let c = '';
     if (e.wajhFrom) {
       c += chk(pre + 'listen', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-listen"/></svg>السماع (${toAr(e.listen)} مرات)`);
-      c += chk(pre + 'tafsir', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>قراءة التفسير للوجهين ${toAr(e.wajhFrom)}–${toAr(e.wajhTo)} (مرة واحدة)`);
+      c += chk(pre + 'tafsir', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg>قراءة التفسير ${e.wajhTo - e.wajhFrom === 1 ? 'للوجهين' : 'للأوجه'} ${toAr(e.wajhFrom)}–${toAr(e.wajhTo)} (مرة واحدة)`);
       c += chk(pre + 'record', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-record"/></svg>التسجيل (${toAr(e.record)} مرات)`);
       c += chk(pre + 'repeat', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg>التكرار (${toAr(e.repeat)} مرة)`);
     }
-    if (e.repeatYesterday) { const yd = PLAN[d - 2]; c += chk(pre + 'yesterday', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yesterday"/></svg>تكرار الأمس — الوجهان ${toAr(yd.wajhFrom)}–${toAr(yd.wajhTo)} (${toAr(e.repeatYesterday)} مرات)`); }
-    if (e.linkFrom) c += chk(pre + 'link', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط — من الوجه ${toAr(e.linkFrom)} إلى ${toAr(e.linkTo)} (${toAr(e.linkTo - e.linkFrom + 1)} وجهًا)`);
+    if (e.repeatYesterday) { const yd = PLAN[d - 2]; c += chk(pre + 'yesterday', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-yesterday"/></svg>تكرار الأمس — ${yd.wajhTo - yd.wajhFrom === 1 ? 'الوجهان' : 'الأوجه'} ${toAr(yd.wajhFrom)}–${toAr(yd.wajhTo)} (${toAr(e.repeatYesterday)} مرات)`); }
+    if (e.linkFrom) c += chk(pre + 'link', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>الربط — من الوجه ${toAr(e.linkFrom)} إلى ${toAr(e.linkTo)} (${wujuh(e.linkTo - e.linkFrom + 1)})`);
     if (e.reviewFrom) c += chk(pre + 'review', `<svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-review"/></svg>المراجعة — الجولة ${toAr(e.roundNum)} — الأوجه ${toAr(e.reviewFrom)} إلى ${toAr(e.reviewTo)}`);
     $('p-checks').innerHTML = c || '<div class="empty">لا مهام لهذا اليوم</div>';
 
@@ -1494,7 +1510,7 @@ const Takrar = (() => {
     $('tk-target').textContent = nf(goal);
     $('tk-label').textContent = 'عدد التكرارات — ' + (p.path === 'new' ? 'حفظ جديد' : 'إتقان');
     $('tk-progress').style.width = Math.min(100, count / goal * 100) + '%';
-    $('tk-reminder').textContent = `${lim.typeLabel}: ${lim.rangeLabel}. ${p.path === 'new' ? 'مسار حفظ جديد: ٤٠ تكرارًا.' : 'مسار إتقان: ٣٠ تكرارًا.'}`;
+    $('tk-reminder').textContent = 'التكرار حفظًا والمصحف مغلق. ومن أخطأ ففتح المصحف أُلغيت تلك التكرارة وكُرِّرت بدلها.';
     $('tk-limit').textContent = `الحد لـ${lim.typeLabel}: ${lim.rangeLabel}.`;
     $('tk-time').textContent = toAr(fmtTime(S.secs));
     const s1 = $('tk-s1'), s2 = $('tk-s2');
@@ -1503,7 +1519,7 @@ const Takrar = (() => {
     s1.disabled = done;
     s2.disabled = done || (p.session !== 2 && sessCount(p, 1) < 15);
     s2.title = s2.disabled && !done ? 'أكمل ١٥ تكرارًا في الجلسة الأولى أولًا' : 'الانتقال إلى الجلسة الثانية';
-    ['tk-record', 'tk-resetPage', 'tk-timerToggle'].forEach(id => $(id).disabled = done);
+    ['tk-record', 'tk-resetPage', 'tk-timerToggle', 'tk-timerReset', 'tk-finish'].forEach(id => $(id).disabled = done);
 
     const hist = $('tk-history'); hist.replaceChildren();
     $('tk-histCount').textContent = nf(count);
@@ -1514,7 +1530,7 @@ const Takrar = (() => {
       const d = document.createElement('span');
       d.textContent = `#${nf(idx + 1)} — جلسة ${nf(rep.session)} — المدة ${toAr(fmtTime(rep.duration))} — ${toAr(new Date(rep.timestamp).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }))}`;
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'حذف'; b.disabled = done;
-      b.setAttribute('aria-label', 'حذف التكرار رقم ' + (idx + 1));
+      b.setAttribute('aria-label', 'حذف التكرار رقم ' + nf(idx + 1));
       b.addEventListener('click', () => deleteRep(idx));
       row.append(d, b); hist.append(row);
     });
@@ -1615,7 +1631,7 @@ const Takrar = (() => {
       onConfirm: () => { p.repetitions = []; p.session = 1; p.maxSession = 1; saveData(); resetTimer(true); renderTracker(); } });
   }
   function finish() {
-    const p = getPage(); if (!p) return;
+    const p = getPage(); if (!p || p.status === 'completed') return;
     const goal = goalOf(p), count = p.repetitions.length;
     if (count < goal) { UI.alert(`لم يكتمل العدد المطلوب: ${nf(count)}/${nf(goal)}.`); return; }
     if (shortSession(p)) {
@@ -1692,8 +1708,15 @@ const Sources = (() => {
         `<button type="button" class="shot" data-src="${dir}${f}.png" data-cap="${g.dataset.title} — ${toAr(i + 1)}"><img src="${dir}${f}.png" alt="${g.dataset.title} — صورة ${toAr(i + 1)}" loading="lazy"><span class="cap">صورة ${toAr(i + 1)}<i><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-zoom"/></svg>عرض</i></span></button>`).join('');
     });
   }
+  const big = on => {
+    const st = document.querySelector('.lb-stage'), im = $('lb-img');
+    st.classList.toggle('big', on);
+    if (on) im.style.setProperty('--full', im.naturalWidth + 'px');
+    st.scrollTop = 0; st.scrollLeft = 0; /* أول السطر عن اليمين */
+  };
   function show(i) {
     idx = (i + list.length) % list.length;
+    big(false);
     const b = list[idx];
     $('lb-img').src = b.dataset.src; $('lb-img').alt = b.dataset.cap;
     $('lb-open').href = b.dataset.src;
@@ -1708,6 +1731,7 @@ const Sources = (() => {
       list = $$('.shot', b.parentElement); show(list.indexOf(b));
       lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); $('lb-close').focus();
     });
+    $('lb-img').onclick = () => big(!document.querySelector('.lb-stage').classList.contains('big'));
     $('lb-close').onclick = close;
     $('lb-prev').onclick = () => show(idx - 1);
     $('lb-next').onclick = () => show(idx + 1);
@@ -1759,12 +1783,12 @@ const Home = (() => {
           <h2 id="h-todayTitle">${title}</h2>
           <div class="pages">${pages}</div>
         </div>
-        <div class="ring${full ? ' full' : ''}" style="--p:${pct}" role="img" aria-label="أنجزت ${doneN} من ${all} مهام اليوم"><span><b>${toAr(doneN)}/${toAr(all)}</b><small>مهام اليوم</small></span></div>
+        <div class="ring${full ? ' full' : ''}" style="--p:${pct}" role="img" aria-label="أنجزت ${toAr(doneN)} من ${toAr(all)} مهام اليوم"><span><b>${toAr(doneN)}/${toAr(all)}</b><small>مهام اليوم</small></span></div>
       </div>
       <div class="today-tasks">${p.tasks.map(x => `<div class="tk-chip${x.done ? ' done' : ''}"><span class="ci">${Shell.icon(TASKS[x.k][0])}</span><span class="ct"><b>${TASKS[x.k][1]}</b><small>${detail(x.k, p)}</small></span><span class="st" role="img" aria-label="${x.done ? 'منجزة' : 'لم تُنجز'}"></span></div>`).join('')}</div>
       ${full ? '<div class="today-done">' + Shell.icon('trophy') + ' أتممت ورد اليوم كاملًا — تقبّل الله منك</div>' : ''}
       <div class="today-foot">
-        <div class="khatma"><div class="row"><span>الختمة: ${toAr(memo)} من ٦٠٤ وجهًا</span><span>${toAr(kh)}٪</span></div><div class="bar gold"><i style="width:${kh}%"></i></div></div>
+        <div class="khatma"><div class="row"><span>الختمة: ${toAr(memo)} من ٦٠٤ أوجه</span><span>${toAr(kh)}٪</span></div><div class="bar gold"><i style="width:${kh}%"></i></div></div>
         <div class="acts"><a class="btn gold" href="#/plan/today">${Shell.icon(doneN ? 'done' : 'plan')} ${full ? 'عرض ورد اليوم' : doneN ? 'أكمل ورد اليوم' : 'ابدأ ورد اليوم'}</a><a class="btn outline" href="#/takrar">${Shell.icon('takrar')} التكرار</a></div>
       </div>`;
     $('h-phases').innerHTML = PHASES.map(ph => {

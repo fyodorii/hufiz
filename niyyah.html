@@ -78,7 +78,8 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .hero-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.3rem 1rem;font-size:.9rem;font-weight:700;backdrop-filter:blur(6px)}
 .hero.sm{padding:40px 20px 76px}
 .hero.sm h1{font-size:clamp(1.9rem,5vw,2.7rem);margin-top:10px}
-@media(max-width:640px){html{font-size:18px}.hero{padding:40px 16px 78px}.hero .ayah{font-size:1.05rem;padding:4px 14px}.hero .halo{width:340px;height:340px}}
+@media(max-width:640px){html{font-size:18px}.hero{padding:40px 16px 78px}.hero .ayah{font-size:1.05rem;padding:4px 14px}.hero .halo{width:340px;height:340px}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .page-head{text-align:center;margin:30px 0 22px}
 .page-head h2{font-family:var(--f-ar);color:var(--emerald-dark);font-size:clamp(1.7rem,4vw,2.2rem);display:flex;align-items:center;justify-content:center;gap:16px;line-height:1.5}
@@ -148,6 +149,7 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 /* ---------- نافذة الحوار والتنبيه ---------- */
 .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(16,24,40,.55);backdrop-filter:blur(4px)}
 .modal.open{display:flex}
+body:has(.modal.open){overflow:hidden}
 .modal-box{width:min(100%,540px);max-height:90vh;overflow-y:auto;background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.25);animation:modalIn .2s ease-out}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .modal-box h3{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);margin-bottom:8px}
@@ -175,9 +177,11 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .prose ul,.prose ol{padding-inline-start:22px}
 .prose li{margin-bottom:8px}
 .prose h3{font-family:var(--f-ar);color:var(--emerald-dark);font-size:1.4rem;margin:22px 0 10px}
+.prose h3.sec-title{margin:0 0 20px}
 .num-steps{counter-reset:s;list-style:none;padding:0!important}
 .num-steps li{counter-increment:s;position:relative;padding:12px 56px 12px 14px;background:var(--card-2);border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
 .num-steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2e14;font-weight:800;font-size:.9rem}
+html.latn .num-steps li::before{content:counter(s)}
 .example{background:var(--mint);border-inline-start:4px solid var(--emerald);padding:8px 14px;border-radius:10px;margin-top:8px;color:var(--emerald-dark);font-family:var(--f-ar);font-size:1.12rem}
 .forbidden{display:inline-block;background:#f6e4e1;color:#8f4a42;padding:1px 10px;border-radius:6px;margin:3px;text-decoration:line-through;font-weight:800}
 .tpl{font-family:var(--f-ar);font-size:1.25rem;line-height:2.3;background:var(--card-2);border:1px dashed var(--gold);border-radius:14px;padding:16px 20px}
@@ -296,7 +300,9 @@ const store = {
 const Digits = (() => {
   const AR = '٠١٢٣٤٥٦٧٨٩', KEY = 'hufiz-digits', ATTRS = ['placeholder', 'title', 'aria-label'];
   let latn = store.raw(KEY) === 'latn';
-  const conv = s => latn ? s.replace(/[٠-٩]/g, d => AR.indexOf(d)) : s.replace(/[0-9]/g, d => AR[d]);
+  /* ما اتصل بحرفٍ لاتيني (بريد أو عنوان موقع) تبقى أرقامه كما كُتبت */
+  const conv = s => latn ? s.replace(/[٠-٩]/g, d => AR.indexOf(d))
+    : s.replace(/[\w@.+-]*[A-Za-z][\w@.+-]*|[0-9]/g, m => /^[0-9]$/.test(m) ? AR[m] : m);
   const kept = el => !el || !!el.closest('script,style,[data-keep-digits]');
   function text(t) {
     if (kept(t.parentElement)) return;
@@ -312,6 +318,8 @@ const Digits = (() => {
       if (kept(el)) return;
       ATTRS.forEach(a => { const v = el.getAttribute(a); if (v) { const nv = conv(v); if (nv !== v) el.setAttribute(a, nv); } });
     });
+    /* وما كُتب في حقول الأرقام */
+    root.querySelectorAll('input[inputmode=numeric]').forEach(el => { const nv = conv(el.value); if (nv !== el.value) el.value = nv; });
   }
   const mo = new MutationObserver(ms => {
     if (!latn) return;
@@ -477,7 +485,8 @@ const Mind = (() => {
 /* حجم الخط والطباعة وEsc — يشارك index.html نفس مفتاح حجم الخط */
 (() => {
   /* حجم الخط والخطوط والطباعة صارت في الإعدادات — انظر shell.js */
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('dlg').classList.contains('open')) UI.closeDialog(); });
+  /* في الالتقاط: فلا يغلق Escape لوحةَ الإعدادات مع النافذة التي فوقها (كما في index.html) */
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('dlg').classList.contains('open')) { UI.closeDialog(); e.stopImmediatePropagation(); } }, true);
 })();
 
 Digits.init();

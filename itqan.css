@@ -62,7 +62,6 @@ html.latn .iq-steps li::before{content:counter(s)}
 .iq-top .input{height:46px;text-align:center;font-size:1.05rem;color:var(--ink)}
 .iq-top #iq-page{width:92px}
 .iq-top #iq-date{width:164px;-webkit-appearance:none;appearance:none}
-.iq-top #iq-date:disabled{opacity:.55}
 .iq-top .icon-btn{width:46px;height:46px;flex:none}
 .iq-top .icon-btn:disabled{opacity:.35}
 .iq-where{text-align:center;margin-top:12px;color:var(--muted)}
@@ -96,10 +95,53 @@ html.latn .iq-steps li::before{content:counter(s)}
 .iq-log b,.iq-log small{display:block}
 .iq-log small{color:var(--muted);font-size:.82rem}
 
+/* سجل المتابعة: بطاقةٌ لكل يوم، وفيها صفحاته */
+.iq-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:16px 10px;text-align:center}
+.iq-figs>div+div{border-inline-start:1px solid var(--border)}
+.iq-figs b{display:block;font-family:var(--f-ar);font-size:1.9rem;line-height:1.4;color:var(--emerald-dark)}
+.iq-figs span{display:block;font-size:.84rem;font-weight:700;color:var(--muted);line-height:1.5}
+.iq-day header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.iq-day h2{font-family:var(--f-ar);font-size:calc(1.3rem * var(--ss,1));line-height:1.6;color:var(--emerald-dark)}
+.iq-day header small{grid-row:2;color:var(--muted);font-size:.86rem}
+.iq-day header span{font-weight:700;font-size:.92rem;color:var(--gold-ink);white-space:nowrap}
+.iq-day ul{list-style:none}
+.iq-day li{display:flex;align-items:flex-start;gap:4px}
+.iq-day li+li{border-top:1px solid var(--border-2)}
+.iq-day li:last-child .iq-row{padding-bottom:4px}
+.iq-row{flex:1;min-width:0;display:flex;align-items:flex-start;gap:14px;padding:14px 0;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer;border-radius:12px}
+.iq-pg{flex:none;width:58px;height:44px;display:grid;place-items:center;border-radius:12px;font-family:var(--f-ar);font-size:1.25rem;font-weight:700;line-height:1;
+  color:var(--emerald-dark);background:var(--mint);border:1px solid var(--mint-b)}
+.iq-day .full .iq-pg{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.iq-what{flex:1;min-width:0}
+.iq-what>b{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;font-size:1.02rem;line-height:1.7}
+.iq-what em{font-style:normal;font-size:.88rem;font-weight:700;color:var(--muted)}
+.iq-day .full em{color:var(--emerald)}
+.iq-what em .ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-inline-end:4px}
+.iq-part{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;font-size:.9rem;line-height:1.8;color:var(--muted)}
+.iq-part>span{display:flex;flex-wrap:wrap;gap:0 12px}
+.iq-part b{color:var(--ink);font-weight:700;min-width:3.2em}
+.iq-part i{font-style:normal;white-space:nowrap}
+.iq-part i.full{color:var(--emerald-dark);font-weight:700}
+.iq-del{flex:none;width:44px;height:44px;margin-top:14px;margin-inline-end:-10px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--muted);cursor:pointer}
+.iq-del .ico{width:20px;height:20px}
+.iq-del:hover{color:var(--danger);background:var(--danger-soft)}
+.iq-older{display:flex;width:fit-content;margin:0 auto 16px}
+.iq-empty{text-align:center;padding-block:34px}
+.iq-empty>.ico{width:38px;height:38px;margin:0 auto 8px;color:var(--emerald)}
+.iq-empty h2{font-family:var(--f-ar);font-size:calc(1.5rem * var(--hs,1));color:var(--emerald-dark);line-height:1.6}
+.iq-empty p{max-width:440px;margin:4px auto 18px;color:var(--muted)}
+
 .iq-src{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.92rem;text-align:center}
 .iq-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:8px}
 .iq-links a{padding:6px 0}
 
+/* التبويبات الثلاثة تظهر كلها على الجوال بلا سحب */
+@media(max-width:620px){
+  .iq>.subtabs{display:grid;grid-template-columns:auto auto auto;justify-content:stretch;gap:2px;overflow:visible}
+  .iq>.subtabs a{justify-content:center;padding:.55rem .3rem;font-size:.9rem}
+  .iq>.subtabs .ico{display:none}
+}
+@media(max-width:360px){.iq>.subtabs a{font-size:.8rem;padding-inline:.1rem}}
 @media(max-width:700px){
   .iq-pair{grid-template-columns:1fr}
   .iq-stage,.iq-rev dl>div{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -121,4 +163,4 @@ html.latn .iq-steps li::before{content:counter(s)}
   .iq-groups.five .iq-dots button{width:100%}
   .iq-five{gap:4px}.iq-five span{font-size:.66rem}
 }
-@media print{.iq-start,.iq-src .iq-links,.iq-sheet>[data-clear]{display:none!important}.iq-dots button{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.iq-del,.iq-older,.iq-start,.iq-src .iq-links,.iq-sheet>[data-clear]{display:none!important}.iq-dots button{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

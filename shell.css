@@ -141,7 +141,7 @@ body .toast{z-index:460}
 .gs-who b{display:block;font-size:.92rem;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gs-who small{display:block;color:var(--muted);font-size:.78rem;font-weight:700}
 .gs-btns{display:flex;flex-wrap:wrap;gap:8px}
-.gs-btns button{flex:1 1 130px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:800;color:var(--emerald-dark);cursor:pointer}
+.gs-btns button{flex:1 1 auto;padding-inline:10px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:800;color:var(--emerald-dark);cursor:pointer}
 .gs-btns button .ico{width:19px;height:19px}
 .gs-btns button:hover:not(:disabled){border-color:var(--emerald)}
 .gs-btns .gs-main{flex-basis:100%;background:var(--emerald);border-color:var(--emerald);color:#fff}
