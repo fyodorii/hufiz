@@ -111,8 +111,8 @@ html.latn .iq-steps li::before{content:counter(s)}
   /* المرحلة سطر: اسمها عن اليمين ودوائرها عن اليسار */
   .iq-groups,.iq-groups.five{grid-template-columns:1fr;gap:8px}
   .iq-groups>div{grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;text-align:start;padding:6px 14px 6px 6px}
-  .iq-groups.five .iq-dots{grid-template-columns:repeat(6,40px)}
-  .iq-groups.five .iq-dots button{width:40px}
+  .iq-groups.five .iq-dots{grid-template-columns:repeat(6,38px)}
+  .iq-groups.five .iq-dots button{width:38px}
 }
 /* أصغر الشاشات: اسم الصلاة فوق دوائرها الست */
 @media(max-width:380px){

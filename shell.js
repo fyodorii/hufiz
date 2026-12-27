@@ -375,12 +375,13 @@ const Shell = (() => {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  /* السحب لليسار يغلق اللوحة على الجوال */
-  let sx = null;
+  /* السحب لليسار يغلق اللوحة على الجوال؛ ولا يُحسب منه تحريك مقبض الحجم ولا التمرير المائل */
+  let sx = null, sy = 0;
   [menu, sets].forEach(p => {
-    p.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    p.addEventListener('touchstart', e => { sx = e.touches.length > 1 || e.target.closest('input') ? null : e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     p.addEventListener('touchend', e => {
-      if (sx !== null && sx - e.changedTouches[0].clientX > 70) hide();
+      const t = e.changedTouches[0], dx = sx - t.clientX;
+      if (sx !== null && dx > 70 && dx > Math.abs(t.clientY - sy) * 1.5) hide();
       sx = null;
     }, { passive: true });
   });

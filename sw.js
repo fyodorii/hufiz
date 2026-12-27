@@ -6,7 +6,7 @@
    - كل ما يحتاجه التطبيق يُخزَّن عند التثبيت، فيعمل كاملًا دون إنترنت.
    عند تغيير ملفات الموقع ارفع رقم VERSION ليُستبدل التخزين القديم.
    ===================================================================== */
-const VERSION = 'hufiz-v36';
+const VERSION = 'hufiz-v37';
 const SHELL = [
   './',
   'index.html',
@@ -67,7 +67,7 @@ async function precache() {
   const cache = await caches.open(VERSION);
   /* الأساس: الصفحتان وملفاتهما — بدونها لا يكتمل التثبيت */
   const ok = await Promise.all(SHELL.map(u => put(cache, u)));
-  if (!ok[0] && !ok[1]) throw new Error('shell');
+  if (ok.includes(false)) throw new Error('shell'); /* تبقى النسخة السابقة كاملة، ويُعاد التثبيت لاحقًا */
   /* الخطوط ثم الصور، على دفعات صغيرة كي لا تختنق الشبكة على الجوال */
   const rest = [...await fontFiles(cache), ...IMAGES];
   for (let i = 0; i < rest.length; i += 8) await Promise.all(rest.slice(i, i + 8).map(u => put(cache, u)));

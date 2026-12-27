@@ -32,9 +32,14 @@ const GSync = (() => {
     keys() { try { return Object.keys(localStorage); } catch (e) { return []; } }
   };
   const readJson = k => { try { return JSON.parse(ls.get(k)) || null; } catch (e) { return null; } };
-  /* { email, token, expires, gkey, fileId, lastSave, auto, dirty } */
+  /* { email, token, expires, gkey, fileId, lastSave, auto, dirty, device, remoteTime, hold }
+     device: معرّف عشوائي لهذا الجهاز يُكتب في النسخة، فتُعرف نسخة الجهاز الآخر.
+     remoteTime: تاريخ آخر نسخةٍ في Drive حفظها هذا الجهاز أو استعادها.
+     hold: في الحساب نسخةٌ لم يقرّر صاحبها شأنها (بعد المسح، أو من جهاز آخر)، فلا يُحفظ فوقها
+     شيء تلقائيًّا حتى يختار «حفظ الآن» أو «استعادة». */
   const meta = readJson(META) || {};
   const keep = patch => { Object.assign(meta, patch); ls.set(META, JSON.stringify(meta)); };
+  const within = ms => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? { signal: AbortSignal.timeout(ms) } : {}); /* لا ينتظر اتصالًا معلّقًا */
   const hasToken = () => !!meta.token && meta.expires > Date.now() + 60000;
 
   let busy = false, timer = null, lastSnap = null;
@@ -91,13 +96,14 @@ const GSync = (() => {
     $('gsAcc').hidden = !linked;
     $('gsEmail').textContent = meta.email || '';
     $('gsStatus').textContent = fmt(status || (busy ? 'جارٍ الاتصال…'
+      : meta.hold ? 'الحفظ التلقائي متوقف: في حسابك نسخة أخرى. اختر «استعادة» لتأخذها، أو «حفظ الآن» لتحلّ بيانات هذا الجهاز محلها.'
       : timeAgo(meta.lastSave) + (meta.gkey ? '' : live ? '' : ' · سجّل الدخول للمتابعة')));
     sec.classList.toggle('live', live);
     ['gsSave', 'gsRestore'].forEach(id => { $(id).hidden = !linked; $(id).disabled = busy; });
     $('gsAutoRow').hidden = !linked; $('gsAuto').checked = meta.auto !== false;
     $('gsOut').hidden = !linked;
     const btn = document.getElementById('menuBtn');
-    if (btn) btn.classList.toggle('gs-dirty', linked && meta.auto !== false && !!meta.dirty);
+    if (btn) btn.classList.toggle('gs-dirty', linked && (!!meta.hold || (meta.auto !== false && !!meta.dirty)));
   }
 
   /* ---------- الخادم الذي يُبقي الدخول (خادم تطبيق الأذكار) ---------- */
@@ -105,17 +111,17 @@ const GSync = (() => {
   async function lastingReady() {
     if (serverReady !== null) return serverReady;
     try {
-      serverReady = !!(PUSH_URL && (await (await fetch(`${PUSH_URL}/google/ready`)).json()).ready);
+      serverReady = !!(PUSH_URL && (await (await fetch(`${PUSH_URL}/google/ready`, within(8000))).json()).ready);
       /* والخادم قد يكون جاهزًا ولا يقبل عنوان رجوعنا (يقبل عنوان تطبيق الأذكار وحده): يُسأل
          برمزٍ فارغ، فإن ردّ 'code' فقد ردّ العنوان، وإلا فقد قبله وسأل Google عن الرمز */
-      if (serverReady) await server('exchange', { code: '', redirect_uri: redirectUri() }).catch(e => { if (e.message === 'code' || e.message === 'net') serverReady = false; });
-    } catch (e) { serverReady = false; }
+      if (serverReady) await server('exchange', { code: '', redirect_uri: redirectUri() }).catch(e => { if (e.message === 'net') throw e; if (e.message === 'code') serverReady = false; });
+    } catch (e) { serverReady = null; return false; }   /* لم يصل الجواب: يُسأل في المرة التالية */
     return serverReady;
   }
   async function server(path, body, tries = 1) {
     let res;
     for (let i = 1; ; i++) {
-      try { res = await fetch(`${PUSH_URL}/google/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); break; }
+      try { res = await fetch(`${PUSH_URL}/google/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), ...within(20000) }); break; }
       catch (e) { if (i >= tries) throw new Error('net'); }
       /* الآيفون يقطع الاتصال أحيانًا لحظة الرجوع إلى التطبيق */
       await new Promise(r => setTimeout(r, 1200 * i));
@@ -133,7 +139,8 @@ const GSync = (() => {
       keep({ token: t.access_token, expires: Date.now() + t.expires_in * 1000 });
       return true;
     } catch (e) {
-      if (e.status === 401) keep({ gkey: '' });   /* سُحب الإذن */
+      if (e.status !== 401) throw e;              /* انقطاع: الدخول باقٍ، فلا يُطلب من جديد */
+      keep({ gkey: '' });                         /* سُحب الإذن */
       return false;
     }
   }
@@ -174,13 +181,14 @@ const GSync = (() => {
         keep({ token: r.access_token, expires: Date.now() + Number(r.expires_in || 3600) * 1000 });
       }
       if (!hasToken()) throw new Error('token');
-      if (!meta.email || st.first) {
-        const me = await (await call('/oauth2/v3/userinfo')).json();
-        keep({ email: me.email || 'حساب Google', auto: meta.auto ?? true });
-      }
+      /* قد يدخل بحسابٍ غير السابق، ولذلك الحساب نسخته وحده */
+      const me = await (await call('/oauth2/v3/userinfo')).json(), email = me.email || meta.email || 'حساب Google';
+      if (meta.email && email !== meta.email) { st.first = true; st.after = 'connect'; keep({ fileId: '', lastSave: '', remoteTime: '' }); }
+      keep({ email, auto: meta.auto ?? true, ...(st.first ? { hold: true } : {}) });
     } catch (e) { busy = false; render(); alertBox(errMsg(e), 'Google'); return; }
     busy = false; render();
     Shell.open();
+    setTimeout(() => sec.scrollIntoView({ block: 'start' }), 350);   /* إلى قسم Google، لا إلى أول الإعدادات */
     if (st.after === 'save') return act(() => saveNow(false));
     if (st.after === 'restore') return act(restoreAsk);
     return act(() => afterConnect(st.first));
@@ -199,7 +207,7 @@ const GSync = (() => {
   }
 
   async function call(path, opts = {}) {
-    const res = await fetch(API + path, { ...opts, headers: { Authorization: 'Bearer ' + meta.token, ...(opts.headers || {}) } });
+    const res = await fetch(API + path, { ...within(60000), ...opts, headers: { Authorization: 'Bearer ' + meta.token, ...(opts.headers || {}) } });
     if (res.status === 401) { keep({ token: '', expires: 0 }); throw new Error('expired'); }
     if (!res.ok) throw new Error('http');
     return res;
@@ -214,20 +222,30 @@ const GSync = (() => {
     const id = meta.fileId || (await remoteFile())?.id;
     if (id) {
       try {
-        await call(`/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
+        const kept = await (await call(`/upload/drive/v3/files/${id}?uploadType=media&fields=id,modifiedTime`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body })).json();
+        keep({ remoteTime: kept.modifiedTime || '' });
         return;
       } catch (e) { if (e.message === 'expired') throw e; keep({ fileId: '' }); }   /* حُذف الملف: نصنعه من جديد */
     }
     const b = 'hufiz' + Date.now().toString(36);
     const metaPart = JSON.stringify({ name: FILE, parents: ['appDataFolder'] });
     const parts = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metaPart}\r\n--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${body}\r\n--${b}--`;
-    const made = await (await call('/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body: parts })).json();
-    keep({ fileId: made.id });
+    const made = await (await call('/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body: parts })).json();
+    keep({ fileId: made.id, remoteTime: made.modifiedTime || '' });
   }
-  async function download() {
-    const f = await remoteFile();
+  async function download(f) {
+    f ||= await remoteFile();
     if (!f) return null;
-    return (await call(`/drive/v3/files/${f.id}?alt=media`)).json();
+    const b = await (await call(`/drive/v3/files/${f.id}?alt=media`)).json();
+    b.time = f.modifiedTime || '';
+    return b;
+  }
+  /* هل في الحساب نسخةٌ حفظها جهاز آخر بعد آخر مزامنة لهذا الجهاز؟ */
+  async function foreign() {
+    const f = await remoteFile();
+    if (!f || (meta.remoteTime && f.modifiedTime === meta.remoteTime)) return false;
+    const b = await download(f);
+    return !!b.device && b.device !== meta.device;
   }
 
   /* ---------- العمليات ---------- */
@@ -239,11 +257,14 @@ const GSync = (() => {
   /* ينفّذ عملية تحتاج إذنًا؛ بلا إذن ينتقل إلى الدخول ثم يكملها بعد الرجوع */
   async function needToken(after, fn) {
     if (busy) return;
+    let ok;
     if (navigator.onLine === false) { alertBox(errMsg({}), 'Google Drive'); return; }
     busy = true; render();
-    const ok = await ensureToken();
-    busy = false; render();
-    if (!ok) { signIn(after); return; }
+    try {
+      ok = await ensureToken();
+      if (!ok) { await signIn(after); return; }
+    } catch (e) { alertBox(errMsg(e), 'Google Drive'); return; }
+    finally { busy = false; render(); }
     return act(fn);
   }
   async function act(fn) {
@@ -252,10 +273,23 @@ const GSync = (() => {
     catch (e) { alertBox(errMsg(e), 'Google Drive'); }
     finally { busy = false; render(); }
   }
-  async function saveNow(silent) {
-    const body = JSON.stringify({ app: 'hufiz', version: 1, savedAt: new Date().toISOString(), data: snapshot() });
-    await upload(body);
-    lastSnap = snapStr(); keep({ lastSave: new Date().toISOString(), dirty: false });
+  /* sure: أكّد صاحبها أن تحلّ بيانات هذا الجهاز محلّ النسخة الأخرى */
+  async function saveNow(silent, sure = false) {
+    if (!meta.device) keep({ device: Math.random().toString(36).slice(2, 12) });
+    if (!sure && (meta.hold ? await remoteFile() : await foreign())) {
+      if (!meta.hold && silent) toast('في حسابك نسخة من جهاز آخر. افتح الإعدادات لتختار.');
+      keep({ hold: true });
+      if (!silent) confirmBox({
+        title: 'في حسابك نسخة أخرى', okLabel: 'استبدالها', danger: true,
+        message: 'ستحلّ بيانات هذا الجهاز محلّ النسخة المحفوظة في حسابك، ولا يمكن الرجوع إليها بعد ذلك. هل تريد المتابعة؟',
+        onConfirm: () => act(() => saveNow(false, true))
+      });
+      return;
+    }
+    /* تُلتقط قبل الرفع: ما يتغيّر أثناءه يبقى مغايرًا لها، فيُحفظ في المرة التالية */
+    const snap = snapStr();
+    await upload(JSON.stringify({ app: 'hufiz', version: 1, savedAt: new Date().toISOString(), device: meta.device, data: JSON.parse(snap) }));
+    lastSnap = snap; keep({ lastSave: new Date().toISOString(), dirty: snapStr() !== snap, hold: false });
     if (!silent) toast('حُفظت نسختك في Google Drive');
   }
   function applyBackup(b, fromFile = false) {
@@ -265,7 +299,8 @@ const GSync = (() => {
     Object.entries(data).forEach(([k, v]) => { if (!k.startsWith(META) && PREFIXES.some(p => k.startsWith(p)) && typeof v === 'string') ls.set(k, v); });
     /* من ملف: تختلف البيانات عن نسخة Google، فتُرفع عند الاتصال التالي */
     if (fromFile) { if (meta.email) keep({ dirty: true }); }
-    else keep({ lastSave: b.savedAt || meta.lastSave, dirty: false });
+    else keep({ lastSave: b.savedAt || meta.lastSave, remoteTime: b.time || '', dirty: false, hold: false });
+    lastSnap = snapStr();   /* ما استُعيد ليس تغييرًا جديدًا يُرفع */
     location.reload();
   }
   function askRestore(b) {
@@ -292,8 +327,8 @@ const GSync = (() => {
       });
       return;
     }
-    if (!b || meta.dirty) await saveNow(true);
-    toast(first ? 'تم الدخول بحسابك في Google' : 'تمت المزامنة');
+    if (!b || meta.dirty) await saveNow(true, !b);
+    if (!meta.hold) toast(first ? 'تم الدخول بحسابك في Google' : 'تمت المزامنة');
   }
 
   /* ---------- الحفظ التلقائي ---------- */
@@ -308,7 +343,7 @@ const GSync = (() => {
     timer = setTimeout(autoSave, AUTO_DELAY);
   }
   async function autoSave() {
-    if (!meta.email || meta.auto === false || !meta.dirty || busy || navigator.onLine === false) return;
+    if (!meta.email || meta.auto === false || !meta.dirty || meta.hold || busy || navigator.onLine === false) return;
     busy = true;
     try { if (await ensureToken()) await saveNow(true); } catch (e) { /* تبقى «dirty» وتُحاول لاحقًا */ }
     finally { busy = false; render(); }
@@ -411,7 +446,11 @@ const GSync = (() => {
   $('bkWipe').onclick = () => confirmBox({
     title: 'مسح البيانات', okLabel: 'مسح نهائيًّا', danger: true,
     message: 'سيُمسح من هذا الجهاز: خطة الحفظ وسجل الإنجاز وأوجه التكرار وورقة منهجية ٩-٣٠. الإعدادات والخطوط تبقى. هل أنت متأكد؟',
-    onConfirm: () => { DATA_KEYS.forEach(k => ls.del(k)); if (meta.email) keep({ dirty: true }); location.reload(); }
+    onConfirm: () => {
+      DATA_KEYS.forEach(k => ls.del(k));
+      if (meta.email) keep({ dirty: false, hold: true });   /* وإلا رُفع الفراغ فوق نسخته في Google */
+      lastSnap = snapStr(); location.reload();
+    }
   });
 
   lastSnap = snapStr();
