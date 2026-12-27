@@ -530,6 +530,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="mushaf.css">
+<link rel="stylesheet" href="itqan.css">
 </head>
 <body>
 
@@ -583,6 +584,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
       <div class="tiles">
         <a class="tile" href="#/plan/log"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg></span><h3>الخطة الكاملة</h3><p>جدول الأيام الـ٣٢٠: الأوجه والسور والربط والمراجعة والجولات.</p><span class="go">افتح الجدول ←</span></a>
         <a class="tile" href="#/takrar"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-takrar"/></svg></span><h3>برنامج التكرار</h3><p>عدّاد بمؤقّت لكل وجه: ٤٠ للحفظ الجديد و٣٠ للإتقان، بجلسة أو جلستين.</p><span class="go">ابدأ التكرار ←</span></a>
+        <a class="tile" href="#/itqan"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span><h3>منهجية ٩-٣٠</h3><p>احفظ الصفحة بـ٩ تكرارات وأتقنها بـ٣٠، مع ورقة متابعة لكل صفحة.</p><span class="go">افتح المنهجية ←</span></a>
         <a class="tile" href="niyyah.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mind"/></svg></span><h3>النية</h3><p>الشروط الخمسة لصياغة رسالة النية، وأداة تحوّل هدفك إلى رسالة.</p><span class="go">صُغ نيّتك ←</span></a>
         <a class="tile" href="#/sources"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sources"/></svg></span><h3>المصادر</h3><p>الصور الأصلية لخطوات الحفظ وأسئلة التكرار.</p><span class="go">تصفّح المصادر ←</span></a>
       </div>
@@ -869,6 +871,9 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
      ===================================================================== -->
 <section class="view" id="v-mushaf" data-title="المصحف"></section>
 
+<!-- منهجية ٩-٣٠ للحفظ والإتقان (itqan.js) -->
+<section class="view" id="v-itqan" data-title="منهجية ٩-٣٠"></section>
+
 <!-- =====================================================================
      المصادر
      ===================================================================== -->
@@ -949,6 +954,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold);font-size:1.08
 <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
 
 <script src="mushaf.js"></script>
+<script src="itqan.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -1326,7 +1332,7 @@ const Plan = (() => {
   };
   /* اسم السورة برقمها — يستعمله المصحف في بند السورة */
   const surahName = n => (SURAHS[n - 1] || [])[2] || '';
-  return { init, tab, summary, surahName };
+  return { init, tab, summary, surahName, surahsFor };
 })();
 
 /* =====================================================================
@@ -1749,8 +1755,9 @@ const Home = (() => {
    التوجيه بين الصفحات
    ===================================================================== */
 const Router = (() => {
-  const VIEWS = ['plan', 'takrar', 'sources', 'mushaf'];
+  const VIEWS = ['plan', 'takrar', 'itqan', 'sources', 'mushaf'];
   let cur = null;
+  let from = '';
   let page = null; /* شاشة المصحف المفتوحة، لإغلاق تلاوتها عند الخروج */
   function go() {
     let [view, sub] = location.hash.replace(/^#\/?/, '').split('/');
@@ -1761,13 +1768,16 @@ const Router = (() => {
     if (cur === 'takrar' && view !== 'takrar') Takrar.onLeave();
     if (cur === 'mushaf' && view !== 'mushaf') { page?.destroy?.(); page = null; }
     const changed = view !== cur;
+    /* المصحف يرجع إلى ورقة المتابعة إن فُتح منها */
+    if (view === 'mushaf' && changed) from = cur === 'itqan' ? '#/itqan/sheet' : '';
     cur = view;
     VIEWS.forEach(v => $('v-' + v).classList.toggle('active', v === view));
     Shell.setActive(view);
     if (view === 'plan' && sub === 'settings') { location.replace('#/plan/today'); Shell.open(); return; }
     if (view === 'plan') { Plan.tab(sub || 'home'); if ((sub || 'home') === 'home') Home.render(); }
     if (view === 'sources') Sources.build();
-    if (view === 'mushaf') { page?.destroy?.(); page = Mushaf.render($('v-mushaf'), sub); }
+    if (view === 'mushaf') { page?.destroy?.(); page = Mushaf.render($('v-mushaf'), sub, from); }
+    if (view === 'itqan') Itqan.render($('v-itqan'), sub);
     const t = $('v-' + view).dataset.title;
     document.title = view === 'plan' ? t : t + ' · حفظ القرآن الكريم';
     if (changed) scrollTo({ top: 0 });
