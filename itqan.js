@@ -1,6 +1,7 @@
 /* =====================================================================
    منهجية ٩-٣٠ للحفظ والإتقان (عبدالله عنتر — itqan930.com)
-   صفحةٌ مستقلّة: #/itqan المنهجية، و#/itqan/sheet ورقة المتابعة.
+   صفحةٌ مستقلّة: #/itqan المنهجية، و#/itqan/sheet ورقة المتابعة، و#/itqan/log سجل
+   المتابعة: ما كُرِّر في كل يوم. والسجل إضافةٌ من التطبيق ليست من الملف.
    النصّ من ملف المنهجية كما كتبه صاحبها، والورقة تفاعلية: دوائرها تُلمس
    ويُحفظ تقدّم كل صفحة وحدها في 'hufiz-itqan' (يدخل في النسخة الاحتياطية).
    يُحمَّل قبل السكربت الرئيسي، فلا يمسّ store ولا toAr إلا عند الفتح.
@@ -21,6 +22,7 @@ const Itqan = (() => {
   const ico = n => Shell.icon(n);
   const out = (href, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   const sum = a => a.reduce((x, y) => x + y, 0);
+  const total = e => sum(e.h) + sum(e.i), ALL = 39;
   const num = v => parseInt(String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10);
 
   /* ---------- المحفوظ ---------- */
@@ -28,22 +30,75 @@ const Itqan = (() => {
   const blank = () => ({ d: today(), h: [0, 0, 0], i: [0, 0, 0, 0, 0] });
   const okPage = v => { const n = num(v); return n >= 1 && n <= PAGES ? n : 0; };
   const counts = (a, len, max) => Array.from({ length: len }, (_, k) => Math.max(0, Math.min(max, Math.trunc(Number(a?.[k])) || 0)));
+  const okDate = v => /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v));
+  /* السجل: log[اليوم][الصفحة] = { h, i, f } ما زيد من تكراراتٍ في ذلك اليوم، وf اكتمال الصفحة فيه */
+  const readLog = raw => {
+    const log = {};
+    for (const [d, day] of Object.entries(raw || {})) {
+      if (!okDate(d)) continue;
+      for (const [k, v] of Object.entries(day || {})) {
+        const p = okPage(k); if (!p || !v) continue;
+        const r = { h: counts(v.h, 3, 99), i: counts(v.i, 5, 99) };
+        if (v.f) r.f = 1;
+        if (sum(r.h) + sum(r.i)) (log[d] ||= {})[p] = r;
+      }
+    }
+    return log;
+  };
   /* يُقرأ من المحفوظ كل مرة ويُصلح ما فسد منه، فقد يأتي من نسخةٍ مستعادة */
   function read() {
     const raw = store.get(KEY, null) || {}, pages = {};
     for (const [k, v] of Object.entries(raw.pages || {})) {
       const p = okPage(k);
-      if (p && v) pages[p] = { d: /^\d{4}-\d\d-\d\d$/.test(v.d) ? v.d : today(), h: counts(v.h, 3, PER.h), i: counts(v.i, 5, PER.i) };
+      if (p && v) pages[p] = { d: okDate(v.d) ? v.d : today(), h: counts(v.h, 3, PER.h), i: counts(v.i, 5, PER.i) };
     }
-    return { cur: okPage(raw.cur) || okPage(Plan.summary().entry?.wajhFrom) || 1, pages };
+    const log = readLog(raw.log);
+    /* أول مرةٍ بعد إضافة السجل: يُبنى من الصفحات المحفوظة قبله */
+    if (!raw.log) for (const [p, v] of Object.entries(pages)) {
+      if (sum(v.h) + sum(v.i)) (log[v.d] ||= {})[p] = { h: [...v.h], i: [...v.i], ...(total(v) === ALL ? { f: 1 } : {}) };
+    }
+    return { cur: okPage(raw.cur) || okPage(Plan.summary().entry?.wajhFrom) || 1, pages, log };
   }
   let D = null;
+  /* يومٌ اختاره صاحبه لهذه الصفحة في خانة التاريخ: تُسجَّل فيه تكراراتها ما دامت الورقة مفتوحة عليها */
+  let pick = '';
+  const day = () => pick || today();
+  /* زيادةٌ تُسجَّل في يومها، ونقصٌ يُطرح من آخر يومٍ فيه هذه المرحلة */
+  function note(p, kind, g, diff) {
+    if (diff > 0) {
+      const r = (D.log[day()] ||= {})[p] ||= { h: [0, 0, 0], i: [0, 0, 0, 0, 0] };
+      r[kind][g] += diff;
+    }
+    const days = Object.keys(D.log).filter(d => D.log[d][p]).sort().reverse();
+    for (const d of days) {
+      if (diff >= 0) break;
+      const r = D.log[d][p], cut = Math.min(-diff, r[kind][g]);
+      r[kind][g] -= cut; diff += cut;
+    }
+    tidy();
+  }
+  const tidy = () => {
+    for (const [d, x] of Object.entries(D.log)) {
+      for (const [p, r] of Object.entries(x)) if (!total(r)) delete x[p];
+      if (!Object.keys(x).length) delete D.log[d];
+    }
+  };
+  /* نقل ما سُجّل للصفحة من يومٍ إلى يوم، إذا صُحِّح تاريخها */
+  function shift(p, from, to) {
+    const r = D.log[from]?.[p];
+    if (!r || from === to) return;
+    const x = (D.log[to] ||= {})[p];
+    if (x) { ['h', 'i'].forEach(k => r[k].forEach((n, g) => { x[k][g] += n; })); if (r.f) x.f = 1; }
+    else D.log[to][p] = r;
+    delete D.log[from][p];
+    tidy();
+  }
   const save = () => {
     /* صفحةٌ لم يبدأ فيها شيء لا تُحفظ */
     for (const [k, v] of Object.entries(D.pages)) if (!sum(v.h) && !sum(v.i)) delete D.pages[k];
     if (!store.set(KEY, D)) UI.toast('تعذّر الحفظ على هذا الجهاز');
   };
-  const entry = () => D.pages[D.cur] || blank();
+  const entry = () => D.pages[D.cur] || { ...blank(), d: day() };
 
   /* ---------- المنهجية ---------- */
   const strip = (n, cls, label) => `<div class="iq-strip" role="img" aria-label="${label}">${Array.from({ length: n }, (_, k) => `<i class="${cls(k + 1)}">${toAr(k + 1)}</i>`).join('')}</div>`;
@@ -116,7 +171,7 @@ const Itqan = (() => {
     const list = Object.keys(D.pages).map(Number).sort((a, b) => D.pages[b].d.localeCompare(D.pages[a].d) || b - a);
     if (!list.length) return '';
     return `<div class="card iq-log"><h3>صفحاتك</h3><div>${list.map(p => {
-      const n = sum(D.pages[p].h) + sum(D.pages[p].i), full = n === 39;
+      const n = sum(D.pages[p].h) + sum(D.pages[p].i), full = n === ALL;
       return `<button type="button" data-open="${p}" class="${p === D.cur ? 'on' : ''}"${p === D.cur ? ' aria-current="true"' : ''}><b>${toAr(p)}</b><small>${full ? 'مكتملة' : `${toAr(n)} من ٣٩`}</small></button>`;
     }).join('')}</div></div>`;
   };
@@ -128,10 +183,10 @@ const Itqan = (() => {
         <button type="button" class="icon-btn" data-move="-1" aria-label="الصفحة السابقة" ${D.cur <= 1 ? 'disabled' : ''}>${ico('chev').replace('class="ico"', 'class="ico flipx"')}</button>
         <label>رقم الصفحة<input type="text" inputmode="numeric" enterkeyhint="go" class="input" id="iq-page" value="${toAr(D.cur)}"></label>
         <button type="button" class="icon-btn" data-move="1" aria-label="الصفحة التالية" ${D.cur >= PAGES ? 'disabled' : ''}>${ico('chev')}</button>
-        <label>التاريخ<input type="date" class="input" id="iq-date" value="${e.d}" ${D.pages[D.cur] ? '' : 'disabled'}></label>
+        <label>التاريخ<input type="date" class="input" id="iq-date" value="${e.d}" max="${today()}"></label>
       </div>
       <p class="iq-where">${surahWord(names)} ${names} · <a href="#/mushaf/${D.cur}">${ico('mushaf')}افتحها في المصحف</a></p>
-      <div class="iq-next${h + i === 39 ? ' done' : ''}" aria-live="polite">${nextStep(e)}</div>
+      <div class="iq-next${h + i === ALL ? ' done' : ''}" aria-live="polite">${nextStep(e)}</div>
       <h3>الحفظ <span>${toAr(h)} من ٩</span></h3>
       <div class="iq-groups">${HIFZ.map((s, g) => `<div class="${e.h[g] === PER.h ? 'full' : ''}"><b>${s.name}<small>${s.hint}</small></b>${dots('h', g, s.name, e.h[g])}</div>`).join('')}</div>
       <h3>الإتقان <span>${toAr(i)} من ٣٠</span></h3>
@@ -143,20 +198,66 @@ const Itqan = (() => {
     ${chips()}`;
   };
 
+  /* ---------- سجل المتابعة ---------- */
+  const STEP = 30;
+  let shown = STEP;
+  const at = d => { const [y, m, n] = d.split('-').map(Number); return new Date(y, m - 1, n, 12); };
+  const say = (d, o) => { try { return toAr(new Intl.DateTimeFormat('ar-SA-u-ca-' + o.cal, o.f).format(at(d))); } catch (e) { return toAr(d); } };
+  const greg = d => say(d, { cal: 'gregory', f: { weekday: 'long', day: 'numeric', month: 'long', ...(d.slice(0, 4) === today().slice(0, 4) ? {} : { year: 'numeric' }) } });
+  const hijri = d => say(d, { cal: 'islamic-umalqura', f: { day: 'numeric', month: 'long', year: 'numeric' } });
+  const before = () => { const x = at(today()); x.setDate(x.getDate() - 1); return [x.getFullYear(), x.getMonth() + 1, x.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+  /* ٣ تكرارات، ١١ تكرارًا، ١٠٠ تكرار */
+  const many = (n, one, two, few, acc) => { const r = n % 100; return n === 1 ? one : n === 2 ? two : `${toAr(n)} ${r >= 3 && r <= 10 ? few : r > 10 ? acc : one}`; };
+  const reps = n => many(n, 'تكرار', 'تكراران', 'تكرارات', 'تكرارًا');
+  const row = (d, p) => {
+    const r = D.log[d][p], names = Plan.surahsFor(p, p);
+    const part = (title, list, arr, per) => sum(arr) ? `<span class="iq-part"><b>${title}</b><span>${arr.every(n => n === per)
+      ? `<i class="full">${toAr(sum(arr))} من ${toAr(sum(arr))}</i>`
+      : arr.map((n, g) => (n ? `<i class="${n >= per ? 'full' : ''}">${list[g]} ${toAr(n)}</i>` : '')).join('')}</span></span>` : '';
+    return `<li class="${r.f ? 'full' : ''}">
+      <button type="button" class="iq-row" data-go="${p}" aria-label="افتح ورقة الصفحة ${toAr(p)}، ${surahWord(names)} ${names}">
+        <span class="iq-pg">${toAr(p)}</span>
+        <span class="iq-what"><b>${names}<em>${r.f ? `${ico('done')}اكتملت` : reps(total(r))}</em></b>
+          ${part('الحفظ', HIFZ.map(s => s.name), r.h, PER.h)}${part('الإتقان', SALAH, r.i, PER.i)}</span>
+      </button>
+      <button type="button" class="iq-del" data-drop="${d}:${p}" aria-label="حذف الصفحة ${toAr(p)} من سجل ${greg(d)}">${ico('trash')}</button>
+    </li>`;
+  };
+  const log = () => {
+    const days = Object.keys(D.log).sort().reverse();
+    if (!days.length) return `
+      <div class="card iq-empty">${ico('calendar')}<h2>سجل المتابعة فارغ</h2>
+        <p>كل تكرار تضع علامته في ورقة المتابعة يُكتب هنا في يومه: الصفحة، وما أنجزته من الحفظ والإتقان.</p>
+        <a class="btn primary" href="#/itqan/sheet">${ico('check')}افتح ورقة المتابعة</a></div>`;
+    const all = days.flatMap(d => Object.entries(D.log[d]));
+    const done = new Set(all.filter(([, r]) => r.f).map(([p]) => p)).size;
+    const fig = (n, t) => `<div><b>${toAr(n)}</b><span>${t}</span></div>`;
+    const now = today(), last = before();
+    return `
+      <div class="card iq-figs">${fig(days.length, 'الأيام')}${fig(done, 'صفحات اكتملت')}${fig(all.reduce((n, [, r]) => n + total(r), 0), 'التكرارات')}</div>
+      ${days.slice(0, shown).map(d => {
+        const ps = Object.keys(D.log[d]).map(Number).sort((a, b) => a - b);
+        return `<section class="card iq-day"><header><h2>${d === now ? 'اليوم، ' : d === last ? 'أمس، ' : ''}${greg(d)}</h2>
+          <small>${hijri(d)}</small><span>${reps(ps.reduce((n, p) => n + total(D.log[d][p]), 0))}</span></header>
+          <ul>${ps.map(p => row(d, p)).join('')}</ul></section>`;
+      }).join('')}
+      ${days.length > shown ? `<button type="button" class="btn outline iq-older" data-older>${ico('calendar')}عرض أيام أقدم</button>` : ''}`;
+  };
+
   /* ---------- الصفحة ---------- */
   let view = null, tab = 'method';
   const paint = () => {
-    const at = document.activeElement?.dataset?.dot || '';
+    const held = document.activeElement?.dataset?.dot || '';
     const box = view.querySelector('[data-box]');
-    box.innerHTML = tab === 'sheet' ? sheet() : method();
+    box.innerHTML = tab === 'sheet' ? sheet() : tab === 'log' ? log() : method();
     view.querySelectorAll('.subtabs a').forEach(a => {
       const on = a.dataset.sub === tab;
       a.classList.toggle('active', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (at) box.querySelector(`[data-dot="${at}"]`)?.focus({ preventScroll: true });
+    if (held) box.querySelector(`[data-dot="${held}"]`)?.focus({ preventScroll: true });
   };
-  const open = p => { D.cur = Math.max(1, Math.min(PAGES, p)); save(); paint(); };
+  const open = p => { pick = ''; D.cur = Math.max(1, Math.min(PAGES, p)); save(); paint(); };
 
   function build(el) {
     view = el;
@@ -170,6 +271,7 @@ const Itqan = (() => {
         <nav class="subtabs" aria-label="أقسام المنهجية">
           <a href="#/itqan" data-sub="method">${ico('plan')}المنهجية</a>
           <a href="#/itqan/sheet" data-sub="sheet">${ico('check')}ورقة المتابعة</a>
+          <a href="#/itqan/log" data-sub="log">${ico('calendar')}سجل المتابعة</a>
         </nav>
         <div data-box></div>
         <footer class="iq-src">
@@ -181,12 +283,16 @@ const Itqan = (() => {
       const dot = e.target.closest('[data-dot]');
       if (dot) {
         const [kind, g, k] = dot.dataset.dot.split(':').map((v, n) => n ? Number(v) : v);
-        const x = D.pages[D.cur] ||= blank(), was = sum(x.h) + sum(x.i);
+        const x = D.pages[D.cur] ||= { ...blank(), d: day() }, was = total(x), had = x[kind][g];
         /* لمس الدائرة يملأ ما قبلها، ولمس آخر ممتلئةٍ يفرغها */
         x[kind][g] = x[kind][g] === k + 1 ? k : k + 1;
-        const n = sum(x.h) + sum(x.i);
+        const n = total(x);
+        note(D.cur, kind, g, x[kind][g] - had);
+        /* الاكتمال يُكتب في يومه، ويُرفع إن أُفرغت دائرةٌ بعده */
+        if (n === ALL && was < ALL) { const r = D.log[day()]?.[D.cur]; if (r) r.f = 1; }
+        if (n < ALL && was === ALL) { const d = Object.keys(D.log).sort().reverse().find(k => D.log[k][D.cur]?.f); if (d) delete D.log[d][D.cur].f; }
         save(); paint();
-        if (n === 39 && was < 39) UI.toast('اكتملت الصفحة، ثبّتها الله في صدرك');
+        if (n === ALL && was < ALL) UI.toast('اكتملت الصفحة، ثبّتها الله في صدرك');
         return;
       }
       const mv = e.target.closest('[data-move]');
@@ -195,20 +301,36 @@ const Itqan = (() => {
       if (op) { open(Number(op.dataset.open)); view.querySelector('.iq-sheet').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (e.target.closest('[data-clear]')) {
         const p = D.cur;
-        UI.confirm({ title: 'مسح التكرارات', message: `ستُمسح تكرارات الصفحة ${toAr(p)} من الورقة. هل تريد المتابعة؟`, okLabel: 'مسح', danger: true,
+        UI.confirm({ title: 'مسح التكرارات', message: `ستُمسح تكرارات الصفحة ${toAr(p)} من الورقة، ويبقى ما كُتب منها في سجل المتابعة. هل تريد المتابعة؟`, okLabel: 'مسح', danger: true,
           onConfirm: () => { delete D.pages[p]; save(); paint(); } });
+        return;
       }
+      const go = e.target.closest('[data-go]');
+      if (go) { D.cur = Number(go.dataset.go); save(); location.hash = '#/itqan/sheet'; return; }
+      const drop = e.target.closest('[data-drop]');
+      if (drop) {
+        const [d, p] = drop.dataset.drop.split(':');
+        UI.confirm({ title: 'حذف من السجل', message: `ستُحذف الصفحة ${toAr(p)} من سجل ${greg(d)}، وتبقى دوائرها في ورقة المتابعة كما هي. هل تريد المتابعة؟`, okLabel: 'حذف', danger: true,
+          onConfirm: () => { if (D.log[d]) delete D.log[d][p]; tidy(); save(); paint(); } });
+        return;
+      }
+      if (e.target.closest('[data-older]')) { shown += STEP; paint(); }
     };
     el.onchange = e => {
       if (e.target.id === 'iq-page') { const p = okPage(e.target.value); if (p) open(p); else { e.target.value = toAr(D.cur); UI.toast(`رقم الصفحة من ١ إلى ${toAr(PAGES)}`); } }
-      if (e.target.id === 'iq-date' && D.pages[D.cur]) { if (e.target.value) { D.pages[D.cur].d = e.target.value; save(); } paint(); }
+      if (e.target.id === 'iq-date') {
+        const v = e.target.value, x = D.pages[D.cur];
+        if (v > today()) UI.toast('التاريخ لم يأتِ بعد');
+        else if (okDate(v)) { pick = v; if (x) { shift(D.cur, x.d, v); x.d = v; save(); } }
+        paint();
+      }
     };
     el.onkeydown = e => { if (e.key === 'Enter' && e.target.id === 'iq-page') e.target.blur(); };
   }
 
   function render(el, sub) {
-    D = read();
-    tab = sub === 'sheet' ? 'sheet' : 'method';
+    D = read(); pick = ''; shown = STEP;
+    tab = sub === 'sheet' || sub === 'log' ? sub : 'method';
     if (view !== el) build(el);
     paint();
   }

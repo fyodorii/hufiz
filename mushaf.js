@@ -107,7 +107,14 @@ const Mushaf = (() => {
   /* 'colour' وصل الملوّن · 'plain' وصل العادي وحده · false لم يصل شيء */
   async function fontReady(p) {
     const got = async fam => {
-      try { if ((await document.fonts.load(`32px ${fam}`, 'ﱁ')).length) return true; } catch (e) { /* لم يصل */ }
+      /* اتصالٌ معلّق لا يردّ ولا ينقطع: لا يبقى القارئ على «يُفتح الوجه» بلا نهاية. والخط يُكمل
+         وصوله، فتجده «إعادة المحاولة» حاضرًا */
+      const slow = new Promise(r => setTimeout(r, 10000, 'slow'));
+      try {
+        const x = await Promise.race([document.fonts.load(`32px ${fam}`, 'ﱁ'), slow]);
+        if (x === 'slow') return false;
+        if (x.length) return true;
+      } catch (e) { /* لم يصل */ }
       /* ما سقط لا يعيد المتصفّح طلبه بعنوانه، فيُرفع إعلانه ليُعلَن عند الفتح التالي برقم
          محاولةٍ بعد #، وهو لا يغيّر الملف ولا موضعه في الذاكرة (sw.js) */
       fails.set(fam, (fails.get(fam) || 0) + 1);

@@ -41,6 +41,9 @@ body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
 .t-card,.tk-chip,.today-foot,.timer-box{background:var(--card-2)}
 .today{border-radius:28px;box-shadow:var(--shadow-lg)}
 .tile:hover,.stat:hover,.page-item:hover{box-shadow:var(--shadow-lg);border-color:rgba(255,255,255,.75)}
+/* حدّ الوجه الملوّن في التكرار: الجاري أخضر والمُنجز ذهبي */
+.page-item,.page-item:hover{border-inline-start-color:var(--emerald)}
+.page-item.done,.page-item.done:hover{border-inline-start-color:var(--gold)}
 /* الجداول تبقى صلبة للقراءة */
 .plan-table-wrap,.table-scroll{background:rgba(255,255,255,.78)}
 .plan-table tbody tr:nth-child(odd),.data-table tbody tr:nth-child(odd){background:rgba(255,255,255,.55)}
@@ -192,6 +195,6 @@ p,li{line-height:1.9}
 .field select{-webkit-appearance:none;appearance:none;padding-inline-end:40px;background-repeat:no-repeat;background-position:left 14px center;background-size:16px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5f53' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 @media(max-width:620px){.page-head h2{white-space:nowrap}}
-@media(max-width:360px){.subtabs{justify-content:space-between;gap:2px}.iq .subtabs a{padding-inline:.7rem}}
+@media(max-width:360px){.subtabs{justify-content:space-between;gap:2px}}
 /* أهداف لمس أوسع على الجوال */
 @media(max-width:640px){.btn{min-height:48px}.btn.sm{min-height:42px}.subtabs a{padding:.55rem 1.1rem}}

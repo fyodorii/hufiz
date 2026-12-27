@@ -13,7 +13,7 @@
 // code drawn in another page's font shows another verse. check() refuses such a mix.
 //
 // The fonts themselves are not kept here: the app fetches the page's font when it shows it
-// (js/mushaf.js) and the browser keeps it, so only the pages the user reads are downloaded.
+// (mushaf.js) and the browser keeps it, so only the pages the user reads are downloaded.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 
