@@ -203,25 +203,23 @@ const Itqan = (() => {
   let shown = STEP;
   const at = d => { const [y, m, n] = d.split('-').map(Number); return new Date(y, m - 1, n, 12); };
   const say = (d, o) => { try { return toAr(new Intl.DateTimeFormat('ar-SA-u-ca-' + o.cal, o.f).format(at(d))); } catch (e) { return toAr(d); } };
-  const greg = d => say(d, { cal: 'gregory', f: { weekday: 'long', day: 'numeric', month: 'long', ...(d.slice(0, 4) === today().slice(0, 4) ? {} : { year: 'numeric' }) } });
+  const greg = (d, short) => say(d, { cal: 'gregory', f: { ...(short ? {} : { weekday: 'long' }), day: 'numeric', month: 'long', ...(d.slice(0, 4) === today().slice(0, 4) ? {} : { year: 'numeric' }) } });
   const hijri = d => say(d, { cal: 'islamic-umalqura', f: { day: 'numeric', month: 'long', year: 'numeric' } });
   const before = () => { const x = at(today()); x.setDate(x.getDate() - 1); return [x.getFullYear(), x.getMonth() + 1, x.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
-  /* ٣ تكرارات، ١١ تكرارًا، ١٠٠ تكرار */
-  const many = (n, one, two, few, acc) => { const r = n % 100; return n === 1 ? one : n === 2 ? two : `${toAr(n)} ${r >= 3 && r <= 10 ? few : r > 10 ? acc : one}`; };
-  const reps = n => many(n, 'تكرار', 'تكراران', 'تكرارات', 'تكرارًا');
+  /* سطرٌ لكل صفحة على أعمدة ثابتة: الصفحة، الحفظ، الإتقان. والتفصيل والحذف عند الضغط عليه */
   const row = (d, p) => {
-    const r = D.log[d][p], names = Plan.surahsFor(p, p);
-    const part = (title, list, arr, per) => sum(arr) ? `<span class="iq-part"><b>${title}</b><span>${arr.every(n => n === per)
-      ? `<i class="full">${toAr(sum(arr))} من ${toAr(sum(arr))}</i>`
-      : arr.map((n, g) => (n ? `<i class="${n >= per ? 'full' : ''}">${list[g]} ${toAr(n)}</i>` : '')).join('')}</span></span>` : '';
-    return `<li class="${r.f ? 'full' : ''}">
-      <button type="button" class="iq-row" data-go="${p}" aria-label="افتح ورقة الصفحة ${toAr(p)}، ${surahWord(names)} ${names}">
-        <span class="iq-pg">${toAr(p)}</span>
-        <span class="iq-what"><b>${names}<em>${r.f ? `${ico('done')}اكتملت` : reps(total(r))}</em></b>
-          ${part('الحفظ', HIFZ.map(s => s.name), r.h, PER.h)}${part('الإتقان', SALAH, r.i, PER.i)}</span>
+    const r = D.log[d][p], names = Plan.surahsFor(p, p), h = sum(r.h), i = sum(r.i);
+    const num = (n, max) => `<span class="iq-n${n >= max ? ' full' : n ? '' : ' none'}">${n ? toAr(n) : '—'}</span>`;
+    const part = (list, arr, per) => `<dl style="--n:${list.length}">${arr.map((n, g) => `<div><dt>${list[g]}</dt><dd>${num(n, per)}</dd></div>`).join('')}</dl>`;
+    return `<li>
+      <button type="button" class="iq-row" data-more aria-expanded="false" aria-label="الصفحة ${toAr(p)}، ${surahWord(names)} ${names}: الحفظ ${toAr(h)}، الإتقان ${toAr(i)}${r.f ? '، اكتملت' : ''}">
+        <span class="iq-pg"><b>${toAr(p)}</b><small>${names}</small>${r.f ? ico('done') : ''}</span>${num(h, 9)}${num(i, 30)}${ico('chev')}
       </button>
-      <button type="button" class="iq-del" data-drop="${d}:${p}" aria-label="حذف الصفحة ${toAr(p)} من سجل ${greg(d)}">${ico('trash')}</button>
-    </li>`;
+      <div class="iq-more" hidden>
+        ${part(HIFZ.map(x => x.name), r.h, PER.h)}${part(SALAH, r.i, PER.i)}
+        <p><button type="button" class="btn outline sm" data-go="${p}">${ico('check')}افتح ورقتها</button>
+          <button type="button" class="btn outline sm iq-del" data-drop="${d}:${p}">${ico('trash')}حذف من السجل</button></p>
+      </div></li>`;
   };
   const log = () => {
     const days = Object.keys(D.log).sort().reverse();
@@ -232,13 +230,15 @@ const Itqan = (() => {
     const all = days.flatMap(d => Object.entries(D.log[d]));
     const done = new Set(all.filter(([, r]) => r.f).map(([p]) => p)).size;
     const fig = (n, t) => `<div><b>${toAr(n)}</b><span>${t}</span></div>`;
+    /* «اليوم» و«أمس» بدل اسم اليوم، فيبقى التاريخ في سطر واحد */
     const now = today(), last = before();
+    const name = d => d === now || d === last ? `${d === now ? 'اليوم' : 'أمس'}، ${greg(d, true)}` : greg(d);
     return `
-      <div class="card iq-figs">${fig(days.length, 'الأيام')}${fig(done, 'صفحات اكتملت')}${fig(all.reduce((n, [, r]) => n + total(r), 0), 'التكرارات')}</div>
+      <div class="card iq-figs">${fig(days.length, 'الأيام')}${fig(done, 'المكتملة')}${fig(all.reduce((n, [, r]) => n + total(r), 0), 'التكرارات')}</div>
       ${days.slice(0, shown).map(d => {
         const ps = Object.keys(D.log[d]).map(Number).sort((a, b) => a - b);
-        return `<section class="card iq-day"><header><h2>${d === now ? 'اليوم، ' : d === last ? 'أمس، ' : ''}${greg(d)}</h2>
-          <small>${hijri(d)}</small><span>${reps(ps.reduce((n, p) => n + total(D.log[d][p]), 0))}</span></header>
+        return `<section class="card iq-day"><header><h2>${name(d)}</h2><small>${hijri(d)}</small></header>
+          <div class="iq-cols" aria-hidden="true"><span>الصفحة</span><span>الحفظ</span><span>الإتقان</span></div>
           <ul>${ps.map(p => row(d, p)).join('')}</ul></section>`;
       }).join('')}
       ${days.length > shown ? `<button type="button" class="btn outline iq-older" data-older>${ico('calendar')}عرض أيام أقدم</button>` : ''}`;
@@ -305,6 +305,8 @@ const Itqan = (() => {
           onConfirm: () => { delete D.pages[p]; save(); paint(); } });
         return;
       }
+      const more = e.target.closest('[data-more]');
+      if (more) { const x = more.nextElementSibling; x.hidden = !x.hidden; more.setAttribute('aria-expanded', String(!x.hidden)); return; }
       const go = e.target.closest('[data-go]');
       if (go) { D.cur = Number(go.dataset.go); save(); location.hash = '#/itqan/sheet'; return; }
       const drop = e.target.closest('[data-drop]');
