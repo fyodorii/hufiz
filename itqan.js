@@ -76,6 +76,7 @@ const Itqan = (() => {
           <li>كرّر من حفظك والمصحف مغلق. إذا أخطأت فانظر لتعرف الصواب، ثم أعد من بداية الصفحة لا من موضع الخطأ.</li>
         </ul>
         <div class="iq-five">${SALAH.map(s => `<div><span>${s}</span><b>٦</b></div>`).join('')}</div>
+        <p class="iq-tip"><b>نصيحة إضافية:</b> اذهب إلى المسجد مبكرًا وكرّر الصفحة بين الأذان والإقامة. هذا وقت جاهز كل يوم، فلا يقتطع من وقتك شيئًا، وتصل إلى المطلوب بأقل جهد. <small>(ليست من نص الملف)</small></p>
         <p class="iq-why">التكرار بعد الحفظ (التعلّم الزائد) يرفع بقاء المحفوظ أضعافًا، وتوزيعه على فترات (التكرار المتباعد) أقوى من تكديسه في جلسة واحدة، ويكشف المواضع الضعيفة من اليوم الأول.</p>
       </div>
     </section>
@@ -129,7 +130,7 @@ const Itqan = (() => {
         <button type="button" class="icon-btn" data-move="1" aria-label="الصفحة التالية" ${D.cur >= PAGES ? 'disabled' : ''}>${ico('chev')}</button>
         <label>التاريخ<input type="date" class="input" id="iq-date" value="${e.d}" ${D.pages[D.cur] ? '' : 'disabled'}></label>
       </div>
-      <p class="iq-where">${names.includes('،') ? 'سور' : 'سورة'} ${names} · <a href="#/mushaf/${D.cur}">${ico('mushaf')}افتحها في المصحف</a></p>
+      <p class="iq-where">${surahWord(names)} ${names} · <a href="#/mushaf/${D.cur}">${ico('mushaf')}افتحها في المصحف</a></p>
       <div class="iq-next${h + i === 39 ? ' done' : ''}" aria-live="polite">${nextStep(e)}</div>
       <h3>الحفظ <span>${toAr(h)} من ٩</span></h3>
       <div class="iq-groups">${HIFZ.map((s, g) => `<div class="${e.h[g] === PER.h ? 'full' : ''}"><b>${s.name}<small>${s.hint}</small></b>${dots('h', g, s.name, e.h[g])}</div>`).join('')}</div>

@@ -9,7 +9,7 @@
   --ink:#27332f;--muted:#66736e;
   --emerald:#3f7a6a;--emerald-dark:#2f5f53;--emerald-deep:#1f4239;--teal:#4f8f88;
   --mint:rgba(63,122,106,.09);--mint-b:rgba(63,122,106,.22);
-  --gold:#b0904f;--gold2:#d6bd86;--gold-soft:rgba(184,151,90,.14);--gold-ink:#7f6435;
+  --gold:#b0904f;--gold2:#d6bd86;--gold-soft:rgba(184,151,90,.14);--gold-ink:#735a2e;
   --danger:#b4554b;--danger-soft:rgba(180,85,75,.08);
   --border:rgba(39,64,56,.10);--border-2:rgba(39,64,56,.07);
   /* الزجاج */
@@ -55,7 +55,7 @@ body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
 .btn.outline,.btn.danger-o,.icon-btn,.gs-btns button,.set-actions button,.size-row .icon-btn{
   background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
   border-color:rgba(255,255,255,.65);box-shadow:var(--rim),0 4px 14px -8px rgba(30,55,48,.3)}
-.btn.primary,.gs-btns .gs-main{background:linear-gradient(180deg,#4a8676,#3a6f61);color:#fff;border-color:rgba(255,255,255,.18);
+.btn.primary,.gs-btns .gs-main{background:linear-gradient(180deg,#417a6b,#356659);color:#fff;border-color:rgba(255,255,255,.18);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px -10px rgba(47,95,83,.6)}
 .btn.gold{background:linear-gradient(180deg,#dcc596,#c3a467);color:#3a2e14;border-color:rgba(255,255,255,.3);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -10px rgba(140,110,50,.55)}
@@ -175,7 +175,8 @@ p,li{line-height:1.9}
 .tile p{font-size:.95rem}
 .phase p,.rule-card p{font-size:.92rem}
 .phase .ph-d,.flow-legend,.today-foot .khatma .row{font-size:.88rem}
-.ring small,.today-day small,.today-day i,.tk-tag,.t-card .t-count,.phase.now::after{font-size:.8rem}
+.ring small{font-size:.66rem}
+.today-day small,.today-day i,.tk-tag,.t-card .t-count,.phase.now::after{font-size:.8rem}
 .tk-chip .ct small,.stat .lbl,.savebar .status,.kbd-hint{font-size:.88rem}
 .dr-label{font-size:.82rem}
 .dr-nav .dt b{font-size:1.02rem}
@@ -187,5 +188,10 @@ p,li{line-height:1.9}
 .plan-table thead th{font-size:.88rem}
 .sec-title{margin-bottom:20px}
 .card{line-height:1.85}
+/* سهم القوائم المنسدلة داخل إطارها لا على حافته */
+.field select{-webkit-appearance:none;appearance:none;padding-inline-end:40px;background-repeat:no-repeat;background-position:left 14px center;background-size:16px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5f53' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+@media(max-width:620px){.page-head h2{white-space:nowrap}}
+@media(max-width:360px){.subtabs{justify-content:space-between;gap:2px}.iq .subtabs a{padding-inline:.7rem}}
 /* أهداف لمس أوسع على الجوال */
 @media(max-width:640px){.btn{min-height:48px}.btn.sm{min-height:42px}.subtabs a{padding:.55rem 1.1rem}}

@@ -145,7 +145,7 @@ const Shell = (() => {
     { id: 'plex',    name: 'بلكس',           fam: "'IBM Plex Sans Arabic'", note: 'عصري مضغوط' },
     { id: 'notosans',name: 'نوتو',           fam: "'Noto Sans Arabic'", note: 'متعدد الأوزان' }
   ];
-  const SAMPLE = 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ';
+  const SAMPLE = 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ';
   const UI_SAMPLE = 'خطة الحفظ — وِرد اليوم: وجهان';
   const K_TEXT = 'hufiz-font-text', K_UI = 'hufiz-font-ui', K_FS = 'wajhan-fs';
   const K_HS = 'hufiz-fs-head', K_SS = 'hufiz-fs-sub';
