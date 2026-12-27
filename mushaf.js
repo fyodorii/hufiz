@@ -229,7 +229,7 @@ const Mushaf = (() => {
   }).join('');
 
   /* ---------- الشاشة ---------- */
-  function render(view, arg) {
+  function render(view, arg, from) {
     prefs();
     const first = () => {
       const e = typeof Plan !== 'undefined' ? Plan.summary().entry : null;
@@ -315,7 +315,7 @@ const Mushaf = (() => {
     const at = p => ((p - 1) / (PAGES - 1)).toFixed(4);
     const bars = () => `
       <div class="mu-bar top">
-        <a class="mu-btn mu-back" href="#/plan/today" aria-label="رجوع إلى خطة اليوم">${ico('chev')}</a>
+        <a class="mu-btn mu-back" href="${from || '#/plan/today'}" aria-label="${from ? 'رجوع إلى ورقة المتابعة' : 'رجوع إلى خطة اليوم'}">${ico('chev')}</a>
         <span class="mu-name">الوجه ${toAr(page)}</span>
         <span class="mu-tools">
           <button class="mu-btn${S.tajweed ? ' on' : ''}" data-tj aria-pressed="${S.tajweed}" aria-label="ألوان التجويد">${ico('pen')}</button>

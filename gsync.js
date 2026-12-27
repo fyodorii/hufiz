@@ -46,7 +46,7 @@ const GSync = (() => {
     return data;
   }
   const snapStr = () => JSON.stringify(snapshot());
-  const hasLocalData = () => backupKeys().some(k => k === 'wajhan-plan-data-v3' || k === 'takrar_final_data_v1');
+  const hasLocalData = () => backupKeys().some(k => k === 'wajhan-plan-data-v3' || k === 'takrar_final_data_v1' || k === 'hufiz-itqan');
 
   /* ---------- الواجهة ---------- */
   const ui = (typeof UI !== 'undefined') ? UI : null;
@@ -331,11 +331,11 @@ const GSync = (() => {
   dsec.className = 'set-sec gs gs-danger';
   dsec.innerHTML = `
     <h4>${trashSvg} البدء من جديد</h4>
-    <p class="hint">يمسح خطة الحفظ وسجل الإنجاز وأوجه التكرار من هذا الجهاز. لا يمس نسختك في Google ولا ملفاتك.</p>
+    <p class="hint">يمسح خطة الحفظ وسجل الإنجاز وأوجه التكرار وورقة منهجية ٩-٣٠ من هذا الجهاز. لا يمس نسختك في Google ولا ملفاتك.</p>
     <button type="button" class="gs-wipe" id="bkWipe">${trashSvg} مسح بيانات الحفظ والتكرار</button>`;
   sec.after(fsec, dsec);
 
-  const DATA_KEYS = ['wajhan-plan-data-v3', 'qdone', 'takrar_final_data_v1'];
+  const DATA_KEYS = ['wajhan-plan-data-v3', 'qdone', 'takrar_final_data_v1', 'hufiz-itqan'];
   async function downloadFile() {
     const d = new Date(), stamp = d.toISOString().slice(0, 10);
     const name = `hufiz-backup-${stamp}.json`;
@@ -384,7 +384,7 @@ const GSync = (() => {
   };
   $('bkWipe').onclick = () => confirmBox({
     title: 'مسح البيانات', okLabel: 'مسح نهائيًّا', danger: true,
-    message: 'سيُمسح من هذا الجهاز: خطة الحفظ وسجل الإنجاز وأوجه التكرار. الإعدادات والخطوط تبقى. هل أنت متأكد؟',
+    message: 'سيُمسح من هذا الجهاز: خطة الحفظ وسجل الإنجاز وأوجه التكرار وورقة منهجية ٩-٣٠. الإعدادات والخطوط تبقى. هل أنت متأكد؟',
     onConfirm: () => { DATA_KEYS.forEach(k => ls.del(k)); if (meta.email) keep({ dirty: true }); location.reload(); }
   });
 
