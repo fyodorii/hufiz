@@ -238,7 +238,7 @@ const Mushaf = (() => {
     let page = Math.max(1, Math.min(PAGES, parseNum(arg) || first()));
     let rows = [], meta = {}, sel = [];
     /* turn: رقم آخر رسمٍ للوجه، فلا يكتب رسمٌ متأخّر فوق ما بعده؛ وdead: خرج القارئ من المصحف */
-    let turn = 0, dead = false;
+    let turn = 0, dead = false, slide = null;
     const el = s => view.querySelector(s);
     document.body.classList.add('mu-read', 'mu-hide');
 
@@ -366,8 +366,25 @@ const Mushaf = (() => {
       if (bg) { bg.querySelector('svg')?.remove(); bg.insertAdjacentHTML('afterbegin', badgeSvg(t)); }
     };
 
+    /* أثناء التلاوة يبقى الوجه وحده: تختفي الأدوات كلها بعد لحظاتٍ من آخر لمسة، ولمسةٌ تعيدها */
+    const REST = 2500;
+    let rest = 0;
+    const calm = again => {
+      if (again || !A.playing) { clearTimeout(rest); rest = 0; }
+      if (dead || rest || !A.playing || document.body.classList.contains('mu-hide')) return;
+      rest = setTimeout(() => {
+        rest = 0;
+        /* ورقةٌ مفتوحة أو سحبٌ جارٍ: لا يُنزع من يد القارئ، وتُعاد المهلة عند لمسته التالية */
+        if (dead || !A.playing || slide || [...view.querySelectorAll('.mu-pick')].some(n => !n.hidden)) return;
+        document.body.classList.add('mu-hide');
+      }, REST);
+    };
+
     let lit = '';
     const paint = () => {
+      /* تعذّرت التلاوة: تظهر الأدوات، فلا يُترك القارئ في صمتٍ لا يدري سببه */
+      if (A.err) document.body.classList.remove('mu-hide');
+      calm();
       /* جاوزت التلاوةُ الوجهَ (إلى آخر السورة مثلاً): يُقلَّب إلى وجه الآية المتلوّة */
       if (A.key && rows.length && !onPage(A.key)) {
         const p = pageOf(A.key);
@@ -617,7 +634,6 @@ const Mushaf = (() => {
 
     /* شريط الانتقال: يُسحب الزرّ أو يُلمس أيّ موضعٍ من الشريط، فيظهر اسم السورة ورقم الوجه،
        ولا يُفتح الوجه إلا عند رفع الإصبع. وأوّل المصحف عن اليمين. */
-    let slide = null;
     const THUMB = 18, INSET = 11; /* كما في mushaf.css */
     const slideTo = x => {
       const bar = el('[data-slide]');
@@ -665,7 +681,7 @@ const Mushaf = (() => {
     const onKey = e => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       const open = [...view.querySelectorAll('.mu-pick')].some(n => !n.hidden);
-      if (e.key === 'Escape') { if (open) shut(); return; }
+      if (e.key === 'Escape') { if (open) { shut(); calm(true); } return; }
       if (open || slide || e.target.closest?.('input, select, textarea, [role="dialog"]')) return;
       const on = e.target.matches?.('[data-slide]');
       const to = e.key === 'ArrowLeft' || (on && e.key === 'ArrowUp') ? page + 1
@@ -691,6 +707,15 @@ const Mushaf = (() => {
     watch = () => { if (!dead) paint(); };
 
     view.onclick = e => {
+      /* التلاوة جارية والأدوات مخفية: اللمسة تُظهرها ولا تختار آيةً أخرى */
+      if (A.playing && document.body.classList.contains('mu-hide') && !e.target.closest(TOOLS)) {
+        document.body.classList.remove('mu-hide');
+        return calm(true);
+      }
+      tap(e);
+      calm(true);
+    };
+    const tap = e => {
       if (e.target.closest('[data-tj]')) { S.tajweed = !S.tajweed; keep(); return draw(); }
       /* الورقتان: المظهر، والتلاوة والانتقال */
       if (e.target.closest('[data-tools]')) { el('[data-tools-sheet]').hidden = false; return; }
@@ -790,6 +815,7 @@ const Mushaf = (() => {
     return {
       destroy() {
         dead = true;
+        clearTimeout(rest);
         watch = null;
         stop();
         document.removeEventListener('keydown', onKey);
