@@ -118,7 +118,7 @@ html.latn .flow li::before{content:counter(f)}
 @media(max-width:620px){.form-grid{grid-template-columns:1fr}}
 
 /* ---------- عناصر عامة ---------- */
-.subtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px;box-shadow:var(--shadow);margin:0 auto 22px;width:fit-content;max-width:100%}
+.subtabs{scroll-margin-top:72px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px;box-shadow:var(--shadow);margin:0 auto 22px;width:fit-content;max-width:100%}
 .subtabs a{padding:.4rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:800;font-size:.93rem;color:var(--emerald-dark);white-space:nowrap;transition:.2s}
 .subtabs a:hover{background:var(--mint)}
 .subtabs a.active{background:var(--emerald-dark);color:#fff}
@@ -460,7 +460,8 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 .empty-state .e-ic{font-size:3rem;display:block}
 .rule-item{padding:14px 0;border-bottom:1px solid var(--border-2)}
 .rule-item:last-child{border-bottom:0}
-.rule-item h4{color:var(--emerald-dark);font-size:1.02rem}
+.rule-item h4{color:var(--emerald-dark);font-size:1.02rem;display:flex;align-items:flex-start;gap:8px}
+.rule-item h4 .ico{margin-top:.22em}
 .rule-item p{color:var(--muted);margin-top:4px}
 .tracker-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-bottom:16px}
 .tracker-top h3{font-family:var(--f-ar);font-size:1.6rem;color:var(--emerald-dark);line-height:1.3}
@@ -474,7 +475,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 .timer-box{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;background:var(--card-2);border:2px solid var(--border);border-radius:var(--r-sm);transition:.2s}
 .timer-box.limit{background:var(--danger-soft);border-color:var(--danger);box-shadow:0 0 0 5px rgba(220,38,38,.12)}
 .timer-box.limit .timer-time{color:var(--danger)}
-.timer-time{color:var(--emerald-dark);font-size:2.6rem;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.timer-time{font-family:var(--f-ar);color:var(--emerald-dark);font-size:2.8rem;font-weight:700;line-height:1.2;direction:ltr;font-variant-numeric:tabular-nums}
 .timer-ctrl{display:flex;gap:8px}
 .timer-ctrl button{width:48px;height:48px;border-radius:50%;border:0;background:#e3ebe6;font-size:1.1rem}
 .timer-ctrl button:hover{background:#d3dfd8}
@@ -485,7 +486,15 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 .history-row button{min-height:32px;padding:2px 10px;color:var(--danger);background:transparent;border:1px solid #f1c4c0;border-radius:8px}
 .tk-actions{display:flex;gap:10px;margin-top:18px}
 .tk-actions .grow{flex:1}
-@media(max-width:620px){.session-sel,.tk-actions{flex-direction:column}.timer-box{flex-direction:column}.tracker-top h3{font-size:1.3rem}}
+@media(max-width:620px){.tracker-top h3{font-size:1.3rem}
+  /* زر التسجيل يظهر مع العدّاد والمؤقت بلا تمرير: فهو يُضغط بعد كل تكرار */
+  .big-count{font-size:3.6rem}.session-sel{margin:14px 0 12px}.session-sel button{flex:1;padding:6px 8px}
+  .timer-box{padding:8px 16px}.tk-actions{margin-top:12px}.tk-actions .btn{padding-inline:14px}}
+@media(max-width:360px){.timer-box{padding:8px 12px;gap:8px}.timer-time{font-size:2.1rem}.timer-ctrl{gap:6px}.timer-ctrl button{width:44px;height:44px}.session-sel button{font-size:.86rem}}
+#v-takrar:has(#tk-tracker:not(.hidden)) .page-head{display:none}
+#v-takrar:has(#tk-tracker:not(.hidden)) .tracker-top{margin-top:18px}
+/* اختصارات لوحة المفاتيح لا معنى لها على شاشة اللمس */
+@media(hover:none){.kbd-hint{display:none}}
 .kbd-hint{font-size:.82rem;color:var(--muted);text-align:center;margin-top:10px}
 .kbd-hint kbd{background:#fff;border:1px solid var(--border);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-family:var(--f-ui)}
 
@@ -513,7 +522,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 .lightbox.open{display:flex;animation:fade .2s}
 .lb-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff}
 .lb-bar .lb-cap{flex:1;font-weight:800}
-.lb-bar .lb-cap small{color:#c4dad1;font-weight:600;margin-inline-start:8px}
+.lb-bar .lb-cap small{display:inline-block;color:#c4dad1;font-weight:600;margin-inline-start:8px}
 .lb-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;display:grid;place-items:center;text-decoration:none;transition:.2s}
 .lb-btn:hover{background:#fff;color:var(--emerald-deep)}
 .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px 16px}
@@ -661,7 +670,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
     <div class="panel" data-panel="steps">
       <div class="card">
         <h2 class="sec-title">الخطوات للإتقان</h2>
-        <p class="steps-ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</p>
+        <p class="steps-ayah">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾</p>
         <p class="small center">طريقة حفظ الوجهين كل يوم (الخطوات ١–٧)، ثم أمثلة الأيام الأولى وكيف يدخل «الربط» و«المراجعة» في الخطة.</p>
       </div>
       <article class="step"><span class="num">١</span><span class="tag t1"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-listen"/></svg>السماع</span>
@@ -808,8 +817,8 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
     <div id="tk-list">
       <div class="tk-head">
         <div class="tk-stats">
-          <span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sources"/></svg><strong id="tk-total">٠</strong> وجه</span>
-          <span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-done"/></svg><strong id="tk-done">٠</strong> مُنجز</span>
+          <span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sources"/></svg>الأوجه <strong id="tk-total">٠</strong></span>
+          <span><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-done"/></svg>المُنجز <strong id="tk-done">٠</strong></span>
         </div>
         <div class="row">
           <button class="btn outline sm" id="tk-sound" type="button" aria-pressed="true"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sound"/></svg>الصوت</button>
@@ -843,16 +852,16 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
           <button id="tk-s2" type="button" aria-pressed="false">الجلسة الثانية</button>
         </div>
         <div class="timer-box" id="tk-timerBox">
-          <span class="timer-time" id="tk-time" data-keep-digits aria-label="الوقت المنقضي">00:00</span>
+          <span class="timer-time" id="tk-time" aria-label="الوقت المنقضي">00:00</span>
           <div class="timer-ctrl">
             <button id="tk-timerToggle" type="button" title="بدء المؤقت" aria-label="بدء المؤقت">▶</button>
-            <button id="tk-timerReset" type="button" title="إعادة ضبط المؤقت" aria-label="إعادة ضبط المؤقت">⟳</button>
+            <button id="tk-timerReset" type="button" title="إعادة ضبط المؤقت" aria-label="إعادة ضبط المؤقت"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg></button>
           </div>
         </div>
         <p class="small" id="tk-limit" style="margin-top:6px"></p>
         <div class="tk-actions">
           <button class="btn primary grow" id="tk-record" type="button"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-note"/></svg>سجِّل تكرارًا</button>
-          <button class="btn outline" id="tk-resetPage" type="button">↺ إعادة الكل</button>
+          <button class="btn outline" id="tk-resetPage" type="button"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>إعادة الكل</button>
         </div>
         <p class="kbd-hint"><kbd>مسافة</kbd> تشغيل/إيقاف المؤقت · <kbd>Enter</kbd> تسجيل تكرار · <kbd>Esc</kbd> رجوع</p>
         <div class="callout gold"><strong><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>تذكير:</strong> <span id="tk-reminder"></span></div>
@@ -946,9 +955,9 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
     <button class="lb-btn" type="button" id="lb-close" title="إغلاق" aria-label="إغلاق"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
   </div>
   <div class="lb-stage">
-    <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="الصورة السابقة">›</button>
+    <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="الصورة السابقة"><svg class="ico flipx" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
     <img id="lb-img" alt="">
-    <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="الصورة التالية">‹</button>
+    <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="الصورة التالية"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -982,7 +991,7 @@ const store = {
    تفضيل واحد محفوظ يشترك فيه الموقع كله (index.html و niyyah.html).
    الأرقام المولّدة تمر عبر toAr، والنص الثابت يُحوَّل بالمرور على الصفحة،
    وفي الوضع اللاتيني يراقب MutationObserver ما يُعرض لاحقًا.
-   العناصر ذات data-keep-digits لا تُمسّ (مثل المؤقت 00:00).
+   العناصر ذات data-keep-digits لا تُمسّ (مثل زرّي اختيار نوع الأرقام).
    ===================================================================== */
 const Digits = (() => {
   const AR = '٠١٢٣٤٥٦٧٨٩', KEY = 'hufiz-digits', ATTRS = ['placeholder', 'title', 'aria-label'];
@@ -1366,7 +1375,6 @@ const Takrar = (() => {
   };
   /* Intl بلغة 'ar' يعطي أرقامًا لاتينية في المتصفحات الحديثة؛ نوحّدها بالأرقام العربية كبقية الموقع */
   const nf = toAr;
-  /* المؤقت الكبير يبقى بأرقام الساعة اللاتينية: الصفر العربي «٠» نقطةٌ لا تُقرأ في ٠٠:٠٠ */
   const fmtTime = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   const norm = (v, max = 80) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
@@ -1406,6 +1414,8 @@ const Takrar = (() => {
   const limitOf = p => CONFIG.limits[p.type] || CONFIG.limits.full;
   const getPage = (id = S.pageId) => S.data.pages.find(p => p.id === id) || null;
   const sessCount = (p, s) => p.repetitions.filter(r => r.session === s).length;
+  /* من كرّر في جلستين يلزمه ١٥ في كل جلسة: الجلسة التي لم تبلغها، أو صفر */
+  const shortSession = p => !sessCount(p, 2) ? 0 : [1, 2].find(s => sessCount(p, s) < 15) || 0;
   const isTrackerOpen = () => !$('tk-tracker').classList.contains('hidden');
 
   /* ---- الصوت ---- */
@@ -1570,16 +1580,22 @@ const Takrar = (() => {
   function record() {
     const p = getPage(); if (!p || p.status === 'completed') return;
     const lim = limitOf(p), goal = goalOf(p);
-    if (p.repetitions.length >= goal) { UI.alert('اكتمل العدد المطلوب لهذا الوجه. اضغط «إنهاء الوجه» لتأكيد الإنجاز.'); return; }
+    /* اكتمل العدد وجلسةٌ دون ١٥: يُكمل فيها ولو زاد المجموع، وإلا لم يستطع إنهاء الوجه */
+    if (p.repetitions.length >= goal && shortSession(p) !== p.session) {
+      UI.alert(shortSession(p) ? `بقيت الجلسة ${shortSession(p) === 1 ? 'الأولى' : 'الثانية'} دون ١٥ تكرارًا. انتقل إليها وأكملها.` : 'اكتمل العدد المطلوب لهذا الوجه. اضغط «إنهاء الوجه» لتأكيد الإنجاز.');
+      return;
+    }
     if (S.secs < lim.min) { UI.alert(`المدة أقل من الحد الأدنى. المطلوب ${lim.rangeLabel}.`); return; }
     if (S.secs > lim.max) { UI.alert(`المدة تجاوزت الحد الأعلى: ${lim.rangeLabel}.`); return; }
     p.repetitions.push({ duration: S.secs, timestamp: Date.now(), session: p.session });
     saveData();
     const n = p.repetitions.length;
     resetTimer(true); renderTracker();
-    sound(n >= goal ? 'complete' : 'success');
+    const left = shortSession(p), full = n >= goal && !left;
+    sound(full ? 'complete' : 'success');
     UI.fx($('tk-record'));
-    if (n >= goal) { UI.celebrate($('tk-record')); UI.alert('أكملت العدد المطلوب. اضغط «إنهاء الوجه» لتأكيد الإنجاز.'); }
+    if (n === goal && left) UI.alert(`اكتمل العدد، وبقي أن تبلغ الجلسة ${left === 1 ? 'الأولى' : 'الثانية'} ١٥ تكرارًا (فيها الآن ${nf(sessCount(p, left))}).`);
+    else if (full) { UI.celebrate($('tk-record')); UI.alert('أكملت العدد المطلوب. اضغط «إنهاء الوجه» لتأكيد الإنجاز.'); }
     else UI.announce('تم تسجيل التكرار بنجاح.');
   }
   function switchSession(t) {
@@ -1602,12 +1618,12 @@ const Takrar = (() => {
     const p = getPage(); if (!p) return;
     const goal = goalOf(p), count = p.repetitions.length;
     if (count < goal) { UI.alert(`لم يكتمل العدد المطلوب: ${nf(count)}/${nf(goal)}.`); return; }
-    if (p.maxSession === 2) {
+    if (shortSession(p)) {
       const a = sessCount(p, 1), b = sessCount(p, 2);
       if (a < 15 || b < 15) { UI.alert(`عند استخدام جلستين يجب أن تضم كل جلسة ١٥ تكرارًا على الأقل. الجلسة الأولى: ${nf(a)}، الجلسة الثانية: ${nf(b)}.`); return; }
     }
     UI.confirm({ title: 'إنهاء الوجه', message: 'سيُوضع الوجه ضمن الأوجه المُنجزة. هل تريد التأكيد؟', okLabel: 'إنهاء الوجه',
-      onConfirm: () => { p.status = 'completed'; saveData(); sound('complete'); UI.celebrate($('tk-finish')); closeTracker(); UI.toast('مبارك، تم إنجاز الوجه <svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>'); } });
+      onConfirm: () => { p.status = 'completed'; saveData(); sound('complete'); UI.celebrate($('tk-finish')); closeTracker(); UI.toast('مبارك، تم إنجاز الوجه'); } });
   }
   function deletePage() {
     const p = getPage(); if (!p) return;
@@ -1628,6 +1644,7 @@ const Takrar = (() => {
   function onKey(e) {
     if (!isTrackerOpen() || UI.isOpen()) return;
     const typing = ['INPUT', 'SELECT', 'BUTTON', 'TEXTAREA', 'A'].includes(e.target.tagName);
+    if (e.defaultPrevented) return; /* أغلقت لوحةَ القائمة أو الإعدادات */
     if (e.key === 'Escape') { closeTracker(); return; }
     if (typing) return;
     if (e.key === 'Enter') record();
@@ -1680,7 +1697,7 @@ const Sources = (() => {
     const b = list[idx];
     $('lb-img').src = b.dataset.src; $('lb-img').alt = b.dataset.cap;
     $('lb-open').href = b.dataset.src;
-    $('lb-cap').innerHTML = `${b.dataset.cap}<small>${toAr(idx + 1)} / ${toAr(list.length)}</small>`;
+    $('lb-cap').innerHTML = `${b.parentElement.dataset.title}<small>${toAr(idx + 1)} / ${toAr(list.length)}</small>`;
     $('lb-prev').disabled = $('lb-next').disabled = list.length < 2;
   }
   function close() { const lb = $('lightbox'); lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); list[idx]?.focus(); }
@@ -1778,6 +1795,7 @@ const Router = (() => {
     const changed = view !== cur;
     /* المصحف يرجع إلى ورقة المتابعة إن فُتح منها */
     if (view === 'mushaf' && changed) from = cur === 'itqan' ? '#/itqan/sheet' : '';
+    const was = cur;
     cur = view;
     VIEWS.forEach(v => $('v-' + v).classList.toggle('active', v === view));
     Shell.setActive(view);
@@ -1788,8 +1806,10 @@ const Router = (() => {
     if (view === 'itqan') Itqan.render($('v-itqan'), sub);
     const t = $('v-' + view).dataset.title;
     document.title = view === 'plan' ? t : t + ' · حفظ القرآن الكريم';
-    if (changed) scrollTo({ top: 0 });
-    else if (sub) document.querySelector('#v-' + view + ' .subtabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* من المصحف إلى «خطة اليوم» مثلًا: يُفتح على التبويب نفسه، لا على رأس الصفحة */
+    const tabs = sub && document.querySelector('#v-' + view + ' .subtabs');
+    if (changed && !(was && view === 'plan' && sub !== 'home')) scrollTo({ top: 0 });
+    else tabs?.scrollIntoView({ behavior: changed ? 'auto' : 'smooth', block: 'start' });
   }
   function init() {
     addEventListener('hashchange', go);

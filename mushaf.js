@@ -141,7 +141,8 @@ const Mushaf = (() => {
   function sound(go = true) {
     const [s, a] = A.key.split(':').map(Number);
     audio.src = srcs(s, a)[A.src] || srcs(s, a)[0];
-    audio.playbackRate = S.rate || 1;
+    /* Safari يعيد السرعة إلى الافتراضية مع كل ملف، فتُضبط الافتراضية أيضًا */
+    audio.playbackRate = audio.defaultPlaybackRate = S.rate || 1;
     if (go) audio.play().catch(() => {});
     tell();
   }
@@ -859,7 +860,7 @@ const Mushaf = (() => {
     view.onchange = e => {
       const t = e.target;
       if (t.matches('[data-reciter]')) { S.reciter = t.value; keep(); if (A.key) { Object.assign(A, { src: 0, tried: false }); sound(A.playing || A.err); } return; }
-      if (t.matches('[data-rate]')) { S.rate = Number(t.value); keep(); audio.playbackRate = S.rate; return; }
+      if (t.matches('[data-rate]')) { S.rate = Number(t.value); keep(); audio.playbackRate = audio.defaultPlaybackRate = S.rate; return; }
       if (t.matches('[data-rep]')) {
         S[t.dataset.rep] = Number(t.value); keep();
         if (A.list.length) A[t.dataset.rep] = S[t.dataset.rep];
