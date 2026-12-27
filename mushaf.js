@@ -54,9 +54,16 @@ const Mushaf = (() => {
   /* يُقرأ المحفوظ عند أول فتح، لا عند تحميل الملف (فهو يسبق السكربت الرئيسي) */
   const S = { tajweed: true, scale: 1, each: 3, rounds: 3, band: 'hafs', paper: 'cream',
     reciter: 'husary', scope: 'page', from: 1, to: 0, rate: 1 };
+  /* أصغر مقاسٍ للوجه أن يملأ الشاشة كاملاً (١)، فلا يصغر عنه؛ وما قاربه يُردّ إليه */
+  const SCALE_MAX = 2.5;
+  const sized = v => { const n = Math.round(Math.min(SCALE_MAX, Number(v) || 1) * 100) / 100; return n < 1.08 ? 1 : n; };
   let read = false;
   const prefs = () => {
-    if (!read) { Object.assign(S, store.get(KEY, {}) || {}); read = true; }
+    if (!read) {
+      Object.assign(S, store.get(KEY, {}) || {});
+      S.scale = sized(S.scale);
+      read = true;
+    }
     return S;
   };
   const keep = () => store.set(KEY, S);
@@ -72,21 +79,41 @@ const Mushaf = (() => {
     return loading;
   };
 
+  /* وجه الآية، ليسير الوجه مع التلاوة إذا جاوزته */
+  let where = null;
+  const pageOf = k => {
+    if (!pages) return 0;
+    if (!where) {
+      where = new Map();
+      for (let p = 1; p <= PAGES; p++)
+        for (const x of (pages[p]?.l || [])) if (x[0] === 't') for (const [a] of x[1]) if (!where.has(a)) where.set(a, p);
+    }
+    return where.get(k) || 0;
+  };
+
   /* ---------- خطوط الأوجه ---------- */
-  const declared = new Set();
+  const faces = new Map(); /* اسم الخط ← عنصر إعلانه */
+  const fails = new Map(); /* اسم الخط ← كم مرةً سقط */
   const family = p => (S.tajweed ? `qcf4-p${p}, qcf2-p${p}` : `qcf2-p${p}`);
   function declare(p) {
-    if (declared.has(p)) return;
-    declared.add(p);
-    const st = document.createElement('style');
-    st.textContent = `@font-face{font-family:qcf2-p${p};src:url(${FONT2(p)}) format('woff2');font-display:swap}
-@font-face{font-family:qcf4-p${p};src:url(${FONT4(p)}) format('woff2');font-display:swap}`;
-    document.head.append(st);
+    for (const [fam, url] of [[`qcf2-p${p}`, FONT2(p)], [`qcf4-p${p}`, FONT4(p)]]) {
+      if (faces.has(fam)) continue;
+      const st = document.createElement('style');
+      st.textContent = `@font-face{font-family:${fam};src:url(${url}${fails.has(fam) ? `#${fails.get(fam)}` : ''}) format('woff2');font-display:block}`;
+      document.head.append(st);
+      faces.set(fam, st);
+    }
   }
   /* 'colour' وصل الملوّن · 'plain' وصل العادي وحده · false لم يصل شيء */
   async function fontReady(p) {
     const got = async fam => {
-      try { return (await document.fonts.load(`32px ${fam}`, 'ﱁ')).length > 0; } catch (e) { return false; }
+      try { if ((await document.fonts.load(`32px ${fam}`, 'ﱁ')).length) return true; } catch (e) { /* لم يصل */ }
+      /* ما سقط لا يعيد المتصفّح طلبه بعنوانه، فيُرفع إعلانه ليُعلَن عند الفتح التالي برقم
+         محاولةٍ بعد #، وهو لا يغيّر الملف ولا موضعه في الذاكرة (sw.js) */
+      fails.set(fam, (fails.get(fam) || 0) + 1);
+      faces.get(fam)?.remove();
+      faces.delete(fam);
+      return false;
     };
     if (S.tajweed && (await got(`qcf4-p${p}`))) return 'colour';
     return (await got(`qcf2-p${p}`)) ? 'plain' : false;
@@ -95,26 +122,27 @@ const Mushaf = (() => {
   /* ---------- التلاوة ---------- */
   const audio = new Audio();
   audio.preload = 'auto';
-  const A = { list: [], i: 0, each: 1, rounds: 1, done: 0, key: '', playing: false, src: 0, err: false };
+  const A = { list: [], i: 0, each: 1, rounds: 1, done: 0, key: '', playing: false, src: 0, tried: false, err: false };
   let watch = null;
   const tell = () => watch?.();
 
-  function play(list, each = 1, rounds = 1) {
+  function play(list, each = 1, rounds = 1, i = 0) {
     if (!list.length) return;
-    Object.assign(A, { list, i: 0, each, rounds, done: 0, src: 0, err: false });
+    Object.assign(A, { list, i, each, rounds, done: 0, src: 0, err: false });
     current();
   }
   function current() {
     A.key = A.list[A.i] || '';
     A.done = 0;
+    A.tried = false;
     if (!A.key) return stop();
     sound();
   }
-  function sound() {
+  function sound(go = true) {
     const [s, a] = A.key.split(':').map(Number);
     audio.src = srcs(s, a)[A.src] || srcs(s, a)[0];
     audio.playbackRate = S.rate || 1;
-    audio.play().catch(() => {});
+    if (go) audio.play().catch(() => {});
     tell();
   }
   /* الإيقاف يقف عند موضع الآية فيتابع منه، والإلغاء وحده يرفع المقطع كلّه */
@@ -124,6 +152,8 @@ const Mushaf = (() => {
   }
   function resume() {
     if (!A.key) return false;
+    /* بعد التعذّر يُطلب الصوت من جديد، فالملف الذي سقط لا يُستأنف */
+    if (A.err) { Object.assign(A, { err: false, tried: false }); sound(); return true; }
     audio.play().catch(() => {});
     return true;
   }
@@ -140,7 +170,7 @@ const Mushaf = (() => {
   });
   /* إن سقط المصدران معًا فالتلاوة لم تصل؛ يُقال ذلك ولا تُترك اللوحة صامتة */
   audio.addEventListener('error', () => {
-    if (A.key && A.src < 1) { A.src++; return sound(); }
+    if (A.key && !A.tried) { A.tried = true; A.src = 1 - A.src; return sound(); }
     A.playing = false;
     A.err = !!A.key;
     tell();
@@ -190,8 +220,10 @@ const Mushaf = (() => {
     : `${toAr(n)} آية`;
   const ayahName = k => { const [s, a] = k.split(':'); return `${surahName(+s)} ${toAr(a)}`; };
 
-  const sheet = rows => rows.map(r => {
+  /* bs: وصل خط البسملة — وإلا كُتبت بخط التطبيق، فرموزُها بغير خطّها حروفٌ أخرى */
+  const sheet = (rows, bs) => rows.map(r => {
     if (r[0] === 's') return `<div class="mu-band"><span>سورة ${surahName(r[1])}</span></div>`;
+    if (r[0] === 'b' && !bs) return '<div class="mu-bsml plain">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>';
     if (r[0] === 'b') return `<div class="mu-bsml" style="font-family:${family(BSML_PAGE)}">${BSML}</div>`;
     return `<div class="mu-line">${r[1].map(([k, codes]) => `<span class="mu-ayah" data-a="${k}">${codes}</span>`).join(' ')}</div>`;
   }).join('');
@@ -205,10 +237,13 @@ const Mushaf = (() => {
     };
     let page = Math.max(1, Math.min(PAGES, parseNum(arg) || first()));
     let rows = [], meta = {}, sel = [];
+    /* turn: رقم آخر رسمٍ للوجه، فلا يكتب رسمٌ متأخّر فوق ما بعده؛ وdead: خرج القارئ من المصحف */
+    let turn = 0, dead = false;
     const el = s => view.querySelector(s);
     document.body.classList.add('mu-read', 'mu-hide');
 
     const order = k => ayat(rows).indexOf(k);
+    const onPage = k => order(k) >= 0;
     const inSel = k => {
       if (!sel.length) return false;
       if (!sel[1]) return k === sel[0];
@@ -276,6 +311,8 @@ const Mushaf = (() => {
         </div>
       </div>`;
 
+    /* موضع الوجه في شريط الانتقال: من صفرٍ في اليمين إلى واحدٍ في اليسار */
+    const at = p => ((p - 1) / (PAGES - 1)).toFixed(4);
     const bars = () => `
       <div class="mu-bar top">
         <a class="mu-btn mu-back" href="#/plan/today" aria-label="رجوع إلى خطة اليوم">${ico('chev')}</a>
@@ -286,8 +323,14 @@ const Mushaf = (() => {
           <button class="mu-btn mu-more" data-tools aria-label="أدوات الوجه">${ico('menu')}</button>
         </span>
       </div>
-      <div class="mu-bar bottom" hidden>
-        <div class="mu-sel" data-sel></div>
+      <div class="mu-dock">
+        <div class="mu-tip" data-tip hidden></div>
+        <div class="mu-slide" data-slide role="slider" tabindex="0" aria-label="الانتقال بين الأوجه"
+          aria-valuemin="1" aria-valuemax="${PAGES}" aria-valuenow="${page}" aria-valuetext="الوجه ${toAr(page)}"
+          style="--at:${at(page)}"><i class="mu-track"></i><i class="mu-thumb"></i></div>
+        <div class="mu-bar bottom" hidden>
+          <div class="mu-sel" data-sel></div>
+        </div>
       </div>
       <div class="mu-pick" data-tools-sheet hidden>
         <div class="mu-pick-box" role="dialog" aria-modal="true" aria-label="أدوات الوجه">
@@ -300,9 +343,9 @@ const Mushaf = (() => {
           </div>
           <p class="mu-pick-lbl">الانتقال</p>
           <div class="mu-row">
-            <button class="mu-btn mu-prev" data-go="-1" aria-label="الوجه السابق" ${page <= 1 ? 'disabled' : ''}>${ico('chev')}</button>
-            <form class="mu-jump" data-jump><input type="text" inputmode="numeric" value="${toAr(page)}" aria-label="رقم الوجه"></form>
-            <button class="mu-btn" data-go="1" aria-label="الوجه التالي" ${page >= PAGES ? 'disabled' : ''}>${ico('chev')}</button>
+            <form class="mu-jump" data-jump><label>رقم الوجه
+              <input type="text" inputmode="numeric" enterkeyhint="go" value="${toAr(page)}"></label>
+              <button class="mu-btn wide">انتقال</button></form>
           </div>
         </div>
       </div>
@@ -325,6 +368,15 @@ const Mushaf = (() => {
 
     let lit = '';
     const paint = () => {
+      /* جاوزت التلاوةُ الوجهَ (إلى آخر السورة مثلاً): يُقلَّب إلى وجه الآية المتلوّة */
+      if (A.key && rows.length && !onPage(A.key)) {
+        const p = pageOf(A.key);
+        if (p && p !== page) {
+          if (sel.length === 1) sel = [A.key];
+          turnTo(p);
+          return;
+        }
+      }
       view.querySelectorAll('.mu-ayah').forEach(n => {
         n.classList.toggle('now', n.dataset.a === A.key);
         n.classList.toggle('sel', inSel(n.dataset.a));
@@ -341,8 +393,6 @@ const Mushaf = (() => {
         }
       }
       if (!A.key) lit = '';
-      const b = el('[data-tools-sheet] [data-play]');
-      if (b) b.innerHTML = `${ico(A.playing ? 'pause' : 'play')}<span>${A.playing ? 'إيقاف' : sel[1] ? 'المقطع' : sel.length ? 'الآية' : 'استمع'}</span>`;
       /* لوحة الاستماع: الآية الجارية، وعدد ما تكرّر منها، وما بقي من المدى */
       const now = el('[data-now]');
       if (now) {
@@ -375,38 +425,57 @@ const Mushaf = (() => {
     };
 
     const draw = async () => {
+      const mine = ++turn, stale = () => dead || mine !== turn;
+      /* ما كان مفتوحاً من الأوراق يبقى مفتوحاً إذا قُلب الوجه مع التلاوة */
+      const open = ['[data-listen-sheet]', '[data-tools-sheet]'].filter(q => el(q) && !el(q).hidden);
+      const held = document.activeElement?.matches?.('[data-slide]');
+      /* الأدوات تُرسم مرةً واحدة، ثم يحلّ الوجه وحده محلّ «يُفتح»، فلا تنقطع لمسةٌ عليها */
+      const put = html => { const s = el('.mu-screen'); if (s) s.outerHTML = html; else view.insertAdjacentHTML('afterbegin', html); };
       view.innerHTML = `<div class="mu-screen"><div class="mu-page busy"><p>يُفتح الوجه…</p></div></div>${bars()}`;
+      open.forEach(q => { el(q).hidden = false; });
+      if (held) el('[data-slide]').focus({ preventScroll: true });
+      dress();
       declare(page);
       let data;
       try {
         data = await load();
       } catch (e) {
-        view.innerHTML = `<div class="mu-screen"><div class="mu-err">${ico('alert')}
+        if (stale()) return;
+        put(`<div class="mu-screen"><div class="mu-err">${ico('alert')}
           <p>تعذّر فتح نص المصحف. افتح التطبيق مرة وأنت متصل بالإنترنت ليُحفظ على جهازك، ثم يعمل بعدها دون اتصال.</p>
-          <button class="mu-btn" data-retry>إعادة المحاولة</button></div></div>${bars()}`;
+          <button class="mu-btn" data-retry>إعادة المحاولة</button></div></div>`);
+        dress();
         document.body.classList.remove('mu-hide');
         return;
       }
-      if (!view.isConnected) return;
+      if (stale()) return;
       meta = data[page] || {};
       rows = meta.l || [];
-      const ok = await fontReady(page);
-      if (!view.isConnected) return;
       /* البسملة بخط الوجه الأول: يُجلب معه إن كان في الوجه سورةٌ تبدأ */
-      if (rows.some(r => r[0] === 'b')) { declare(BSML_PAGE); fontReady(BSML_PAGE).then(refit); }
-      view.innerHTML = `
-        <div class="mu-screen" style="--mu-band-ink:${band().ink};--paper:${paper().bg};--mink:${paper().ink}">
+      const starts = rows.some(r => r[0] === 'b');
+      if (starts) declare(BSML_PAGE);
+      const [ok, bs] = await Promise.all([fontReady(page), starts ? fontReady(BSML_PAGE) : false]);
+      if (stale()) return;
+      /* رموز الوجه لا تُقرأ إلا بخطّه، فإن لم يصل لم تُعرض: تظهر بغيره حروفاً ليست من المصحف */
+      if (!ok) {
+        put(`<div class="mu-screen"><div class="mu-err">${ico('alert')}
+          <p>خط الوجه ${toAr(page)} لم يصل بعد؛ يحتاج اتصالاً مرة واحدة ثم يبقى على جهازك.</p>
+          <button class="mu-btn" data-retry>إعادة المحاولة</button></div></div>`);
+        dress();
+        document.body.classList.remove('mu-hide');
+        return paint();
+      }
+      put(`
+        <div class="mu-screen">
           <div class="mu-meta"><span>الحزب ${toAr(meta.h || '')}</span></div>
-          ${ok ? '' : `<p class="mu-note">${ico('alert')} خط هذا الوجه لم يصل بعد؛ يحتاج اتصالاً مرة واحدة ثم يبقى على جهازك.</p>`}
           ${ok === 'plain' && S.tajweed ? `<p class="mu-note">${ico('info')} ألوان التجويد لهذا الوجه لم تصل بعد؛ يُعرض بالخط العادي.</p>` : ''}
           <div class="mu-page" style="--mu-scale:1">
-            <div class="mu-sheet" style="font-family:${family(page)}">${sheet(rows)}</div>
+            <div class="mu-sheet${page <= 2 ? ' opening' : ''}" style="font-family:${family(page)}">${sheet(rows, bs)}</div>
           </div>
           <div class="mu-foot ${page % 2 ? 'right' : 'left'}">
             <div class="mu-badge">${badgeSvg(band())}<b>${toAr(page)}</b></div>
           </div>
-        </div>
-        ${bars()}`;
+        </div>`);
       dress();
       paint();
       /* يُقاس الوجه أولاً وهو بحجمه، ثم يُطبَّق التكبير المحفوظ عليه */
@@ -429,6 +498,13 @@ const Mushaf = (() => {
       box.style.setProperty('--mu-fit', 1);
       sh.style.width = 'max-content';
       const natural = sh.getBoundingClientRect().width;
+      /* السطر القصير في آخر السورة يُوسَّط كما طُبع، ولا تُباعَد كلماته ليملأ العرض */
+      sh.classList.add('measure');
+      const rg = document.createRange();
+      const lens = [...sh.querySelectorAll('.mu-line')].map(n => { rg.selectNodeContents(n); return [n, rg.getBoundingClientRect().width]; });
+      const usual = lens.map(x => x[1]).sort((x, y) => x - y)[lens.length >> 1];
+      sh.classList.remove('measure');
+      lens.forEach(([n, w]) => n.classList.toggle('short', w < usual * 0.8));
       const across = sh.parentElement.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) * 2;
       sh.style.width = '';
       let f = natural ? Math.min(FIT_MAX, across / natural) : 1;
@@ -464,34 +540,34 @@ const Mushaf = (() => {
         if (room && w > room) n.style.setProperty('--bs', (room / w).toFixed(3));
       });
     };
-    const refit = () => { if (view.isConnected) { fit(); bsfit(); } };
+    const refit = () => { if (!dead) { fit(); bsfit(); } };
     addEventListener('resize', refit);
     document.fonts?.addEventListener?.('loadingdone', refit);
 
     /* التكبير بالقرص بإصبعين (التطبيق يمنع تكبير المتصفح نفسه، فنكبّر نحن)،
        والسحب أفقياً يقلّب الأوجه */
-    const zoom = (v, tell) => {
-      const n = Math.round(Math.max(0.8, Math.min(2.5, v)) * 100) / 100;
-      const moved = n !== S.scale;
+    const zoom = v => {
+      const n = sized(v);
       S.scale = n;
       const box = view.querySelector('.mu-page');
       if (box) {
         box.style.setProperty('--mu-scale', n);
         /* مكبَّراً لا يتّسع الوجه للشاشة، فيُسحب بالإصبع في الجهتين بدل أن يُقَصّ */
         const was = box.classList.contains('zoomed');
-        box.classList.toggle('zoomed', n > 1.01);
+        box.classList.toggle('zoomed', n > 1);
         /* كبّر أو صغّر، يبدأ الوجه من أوله: لا يبقى القارئ في وسط ما كان يقرؤه */
         box.scrollTop = 0;
-        if (was && n <= 1.01) fit();
+        if (was && n === 1) fit();
         bsfit();
       }
-      if (tell && moved && typeof UI !== 'undefined') UI.toast(`حجم الوجه ${toAr(Math.round(n * 100))}٪`);
     };
+    const TOOLS = '.mu-bar, .mu-dock, .mu-pick';
     let pinch = null, swipe = null;
     const span = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     const onStart = e => {
-      if (e.touches.length === 2) { pinch = { from: span(e.touches), scale: S.scale }; swipe = null; return; }
-      if (e.touches.length === 1 && !e.target.closest('.mu-bar') && S.scale <= 1.01)
+      if (e.touches.length === 2 && !e.target.closest(TOOLS)) { pinch = { from: span(e.touches), scale: S.scale }; swipe = null; return; }
+      /* السحب على الأدوات وأوراقها لا يقلّب الوجه */
+      if (e.touches.length === 1 && !e.target.closest(TOOLS) && S.scale === 1)
         swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     };
     const onMove = e => {
@@ -501,13 +577,20 @@ const Mushaf = (() => {
       if (pinch.from > 10) zoom(pinch.scale * (now / pinch.from));
     };
     const onEnd = e => {
-      if (pinch) { pinch = null; keep(); zoom(S.scale, true); return; }
+      if (pinch) {
+        if (S.scale !== pinch.scale) {
+          keep();
+          if (typeof UI !== 'undefined') UI.toast(S.scale === 1 ? 'الوجه كاملاً' : `حجم الوجه ${toAr(Math.round(S.scale * 100))}٪`);
+        }
+        pinch = null;
+        return;
+      }
       if (!swipe || !e.changedTouches || !e.changedTouches.length) return;
       const dx = e.changedTouches[0].clientX - swipe.x;
       const dy = e.changedTouches[0].clientY - swipe.y;
       swipe = null;
-      /* الوجه التالي عن يسار القارئ، كما يُقلَّب المصحف */
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(page + (dx > 0 ? -1 : 1));
+      /* الوجه التالي عن يسار القارئ، كما يُقلَّب المصحف: يُسحب إليه من اليسار إلى اليمين */
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(page + (dx > 0 ? 1 : -1));
     };
     const onCancel = () => { pinch = null; swipe = null; };
     view.addEventListener('touchstart', onStart, { passive: true });
@@ -515,17 +598,97 @@ const Mushaf = (() => {
     view.addEventListener('touchend', onEnd);
     view.addEventListener('touchcancel', onCancel);
 
-    const go = n => {
-      const p = Math.max(1, Math.min(PAGES, n));
-      if (p === page) return;
+    const turnTo = p => {
       page = p;
-      sel = [];
-      stop();
+      rows = [];
       history.replaceState(null, '', `#/mushaf/${page}`);
       draw();
     };
+    const shut = () => view.querySelectorAll('.mu-pick').forEach(n => { n.hidden = true; });
+    const go = n => {
+      const p = Math.max(1, Math.min(PAGES, n));
+      shut();
+      if (p === page) return;
+      sel = [];
+      rows = [];
+      stop();
+      turnTo(p);
+    };
 
-    watch = () => { if (view.isConnected) paint(); };
+    /* شريط الانتقال: يُسحب الزرّ أو يُلمس أيّ موضعٍ من الشريط، فيظهر اسم السورة ورقم الوجه،
+       ولا يُفتح الوجه إلا عند رفع الإصبع. وأوّل المصحف عن اليمين. */
+    let slide = null;
+    const THUMB = 18, INSET = 11; /* كما في mushaf.css */
+    const slideTo = x => {
+      const bar = el('[data-slide]');
+      if (!bar) return;
+      const b = bar.getBoundingClientRect(), pad = INSET + THUMB / 2;
+      const f = Math.max(0, Math.min(1, (b.right - pad - (x - slide.grab)) / (b.width - pad * 2)));
+      slide.page = 1 + Math.round(f * (PAGES - 1));
+      showAt(slide.page, true);
+    };
+    const showAt = (p, tip) => {
+      const bar = el('[data-slide]'), t = el('[data-tip]');
+      if (!bar) return;
+      bar.style.setProperty('--at', at(p));
+      bar.setAttribute('aria-valuenow', p);
+      bar.setAttribute('aria-valuetext', `الوجه ${toAr(p)}`);
+      t.hidden = !tip;
+      const m = pages?.[p];
+      if (tip) t.innerHTML = `${m ? `<b>سورة ${surahName(m.s)}</b><span>الجزء ${toAr(m.j)}</span>` : ''}<span>الوجه ${toAr(p)}</span>`;
+    };
+    const slideOn = e => {
+      const bar = e.target.closest('[data-slide]');
+      if (!bar || slide || (e.pointerType === 'mouse' && e.button)) return;
+      const th = bar.querySelector('.mu-thumb').getBoundingClientRect(), mid = (th.left + th.right) / 2;
+      /* من أمسك الزرّ نفسه لا يقفز تحت إصبعه */
+      slide = { id: e.pointerId, page, grab: Math.abs(e.clientX - mid) <= 22 ? e.clientX - mid : 0 };
+      try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+      bar.classList.add('held');
+      slideTo(e.clientX);
+    };
+    const slideMove = e => { if (slide && e.pointerId === slide.id) slideTo(e.clientX); };
+    const slideOff = e => {
+      if (!slide || e.pointerId !== slide.id) return;
+      const p = slide.page;
+      slide = null;
+      el('[data-slide]')?.classList.remove('held');
+      if (e.type === 'pointercancel' || p === page) return showAt(page, false);
+      go(p);
+    };
+    view.addEventListener('pointerdown', slideOn);
+    view.addEventListener('pointermove', slideMove);
+    view.addEventListener('pointerup', slideOff);
+    view.addEventListener('pointercancel', slideOff);
+
+    /* لوحة المفاتيح: السهم الأيسر للوجه التالي والأيمن للسابق، وEsc يغلق الورقة المفتوحة */
+    const onKey = e => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const open = [...view.querySelectorAll('.mu-pick')].some(n => !n.hidden);
+      if (e.key === 'Escape') { if (open) shut(); return; }
+      if (open || slide || e.target.closest?.('input, select, textarea, [role="dialog"]')) return;
+      const on = e.target.matches?.('[data-slide]');
+      const to = e.key === 'ArrowLeft' || (on && e.key === 'ArrowUp') ? page + 1
+        : e.key === 'ArrowRight' || (on && e.key === 'ArrowDown') ? page - 1
+        : !on ? 0
+        : e.key === 'PageUp' ? page + 20 : e.key === 'PageDown' ? page - 20
+        : e.key === 'Home' ? 1 : e.key === 'End' ? PAGES : 0;
+      if (!to && !(on && /^(Arrow|Page)/.test(e.key))) return;
+      e.preventDefault();
+      go(to);
+    };
+    document.addEventListener('keydown', onKey);
+
+    /* تغيّر المدى والتلاوة قائمة: يسري على ما بقي منها، ولا يُستأنف المدى القديم */
+    const rescope = () => {
+      if (!A.key) return;
+      const list = chosen(), i = list.indexOf(A.key);
+      if (i >= 0) Object.assign(A, { list, i });
+      else if (A.playing) play(list, S.each, S.rounds);
+      else stop();
+    };
+
+    watch = () => { if (!dead) paint(); };
 
     view.onclick = e => {
       if (e.target.closest('[data-tj]')) { S.tajweed = !S.tajweed; keep(); return draw(); }
@@ -535,12 +698,12 @@ const Mushaf = (() => {
       const st = e.target.closest('[data-step]');
       if (st) {
         const d = Number(st.dataset.step);
-        if (!A.list.length) play(chosen(), S.each, sel[1] ? S.rounds : 1);
+        if (!A.list.length) play(chosen(), S.each, S.rounds);
         else { A.i = Math.max(0, Math.min(A.list.length - 1, A.i + d)); current(); }
         return;
       }
       if (e.target.closest('[data-pick-close]') || e.target.matches('.mu-pick')) {
-        view.querySelectorAll('.mu-pick').forEach(n => { n.hidden = true; });
+        shut();
         return;
       }
       const pr = e.target.closest('[data-paper]');
@@ -551,14 +714,12 @@ const Mushaf = (() => {
         view.querySelectorAll('[data-paper]').forEach(o => o.classList.toggle('on', o.dataset.paper === S.paper));
         return;
       }
-      const g = e.target.closest('[data-go]');
-      if (g) return go(page + Number(g.dataset.go));
       if (e.target.closest('[data-retry]')) return draw();
       if (e.target.closest('[data-clear]')) { sel = []; stop(); return paint(); }
       if (e.target.closest('[data-play]')) {
         if (A.playing) return pause();
         if (resume()) return;
-        return play(chosen(), S.each, sel[1] ? S.rounds : 1);
+        return play(chosen(), S.each, sel[1] || e.target.closest('[data-listen-sheet]') ? S.rounds : 1);
       }
       const a = e.target.closest('.mu-ayah');
       if (a) {
@@ -569,18 +730,23 @@ const Mushaf = (() => {
         /* اختيار آية يُظهر الأدوات، ففيها التلاوة والتكرار واسم المختار */
         document.body.classList.remove('mu-hide');
         paint();
-        if (sel.length === 1) play(chosen(), S.each, 1);
+        if (sel.length === 1) {
+          /* تبدأ التلاوة من الآية الملموسة، ولو كان المدى «من–إلى» يبدأ من غيرها */
+          const list = chosen(), i = list.indexOf(k);
+          if (i >= 0) play(list, S.each, 1, i);
+          else play(ayat(rows).slice(order(k)), S.each, 1);
+        }
         else if (sel.length === 2) play(chosen(), S.each, S.rounds);
         else stop();
         return;
       }
       /* لمسة على الوجه نفسه: تُظهر الأدوات أو تخفيها */
-      if (!e.target.closest('.mu-bar')) document.body.classList.toggle('mu-hide');
+      if (!e.target.closest(TOOLS)) document.body.classList.toggle('mu-hide');
     };
 
     view.onchange = e => {
       const t = e.target;
-      if (t.matches('[data-reciter]')) { S.reciter = t.value; keep(); if (A.key) sound(); return; }
+      if (t.matches('[data-reciter]')) { S.reciter = t.value; keep(); if (A.key) { Object.assign(A, { src: 0, tried: false }); sound(A.playing || A.err); } return; }
       if (t.matches('[data-rate]')) { S.rate = Number(t.value); keep(); audio.playbackRate = S.rate; return; }
       if (t.matches('[data-rep]')) {
         S[t.dataset.rep] = Number(t.value); keep();
@@ -590,14 +756,22 @@ const Mushaf = (() => {
       if (t.matches('[data-scope]')) {
         S.scope = t.value; keep();
         const r = el('[data-range]'); if (r) r.hidden = S.scope !== 'range';
+        rescope();
         return paint();
       }
       if (t.matches('[data-from]') || t.matches('[data-to]')) {
         const sr = surahHere(), max = AYAT[sr - 1] || 1;
         const v = Math.max(1, Math.min(max, parseNum(t.value) || 1));
-        S[t.matches('[data-from]') ? 'from' : 'to'] = v;
+        const isFrom = t.matches('[data-from]');
+        S[isFrom ? 'from' : 'to'] = v;
         t.value = toAr(v);
+        /* لا تسبق آخرُ المدى أوّلَه */
+        if (S.to && S.from > S.to) {
+          S[isFrom ? 'to' : 'from'] = v;
+          el(isFrom ? '[data-to]' : '[data-from]').value = toAr(v);
+        }
         keep();
+        rescope();
         return;
       }
     };
@@ -607,16 +781,22 @@ const Mushaf = (() => {
       if (!f) return;
       e.preventDefault();
       const v = parseNum(f.querySelector('input').value);
+      f.querySelector('input').blur();
       if (Number.isFinite(v)) go(v);
       else f.querySelector('input').value = toAr(page);
-      f.querySelector('input').blur();
     };
 
     draw();
     return {
       destroy() {
+        dead = true;
         watch = null;
         stop();
+        document.removeEventListener('keydown', onKey);
+        view.removeEventListener('pointerdown', slideOn);
+        view.removeEventListener('pointermove', slideMove);
+        view.removeEventListener('pointerup', slideOff);
+        view.removeEventListener('pointercancel', slideOff);
         document.body.classList.remove('mu-read', 'mu-hide');
         document.body.style.background = '';
         removeEventListener('resize', refit);
@@ -625,7 +805,7 @@ const Mushaf = (() => {
         view.removeEventListener('touchmove', onMove);
         view.removeEventListener('touchend', onEnd);
         view.removeEventListener('touchcancel', onCancel);
-        view.onclick = view.onsubmit = null;
+        view.onclick = view.onchange = view.onsubmit = null;
       },
     };
   }
