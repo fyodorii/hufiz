@@ -121,7 +121,7 @@ const Shell = (() => {
   const NAV = [
     { v: 'plan',    href: base + '#/home',    short: 'الرئيسية',   title: 'الرئيسية وخطة الحفظ', sub: 'وِردُ اليوم وخطة الـ٣٢٠ يومًا' },
     { v: 'takrar',  href: base + '#/takrar',  short: 'التكرار',    title: 'عدّاد التكرار',    sub: 'كرّر الوجه بعدّاد ومؤقّت' },
-    { v: 'itqan',   href: base + '#/itqan',   short: '٩-٣٠',       title: 'منهجية ٩-٣٠',     sub: 'الحفظ بـ٩ تكرارات والإتقان بـ٣٠' },
+    { v: 'itqan',   href: base + '#/itqan',   short: '٩-٣٠',       title: 'منهجية ٩-٣٠',     sub: 'احفظ بـ٩ وأتقن بـ٣٠' },
     { v: 'sources', href: base + '#/sources', short: 'المصادر',    title: 'المصادر الأصلية', sub: 'صور الخطوات وأسئلة التكرار' }
   ];
   /* النيّة صفحةٌ مستقلّة، تُفتح من شريط الأعلى */
@@ -211,7 +211,7 @@ const Shell = (() => {
   const fontOpts = (list, kind) => list.map(f => `
     <button type="button" class="opt" role="radio" data-kind="${kind}" data-id="${f.id}" aria-checked="false">
       <span class="on">${icon('check')}</span>
-      <span class="ot"><small>${f.name} · ${f.note}</small><span class="smp${kind === 'ui' ? ' ui' : ''}" style="font-family:${f.fam},${kind === 'ui' ? "'Tajawal'" : "'Amiri'"},serif">${kind === 'ui' ? UI_SAMPLE : SAMPLE}</span></span>
+      <span class="ot"><small>${f.name} · ${f.note}</small><span class="smp${kind === 'ui' ? ' ui' : ''}" data-fam="${f.fam},${kind === 'ui' ? "'Tajawal'" : "'Amiri'"},serif">${kind === 'ui' ? UI_SAMPLE : SAMPLE}</span></span>
     </button>`).join('');
 
   const html = sprite + `
@@ -221,6 +221,7 @@ const Shell = (() => {
     <nav class="mainnav" aria-label="التنقل الرئيسي">${topNav}</nav>
     <div class="tools">
       <a class="icon-btn" id="mindBtn" href="${MIND.href}" data-view="mind" title="${MIND.title}" aria-label="${MIND.title}">${icon('mind')}</a>
+      <button type="button" class="icon-btn" id="settingsBtn" title="الإعدادات" aria-label="الإعدادات" aria-haspopup="dialog" aria-controls="settingsPanel">${icon('settings')}</button>
       <button type="button" class="icon-btn" id="menuBtn" title="القائمة" aria-label="فتح القائمة" aria-haspopup="dialog" aria-controls="menuPanel" aria-expanded="false">${icon('menu')}</button>
     </div>
   </div>
@@ -345,19 +346,26 @@ const Shell = (() => {
     panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
     scrim.classList.add('open'); document.body.classList.add('lock');
     if (panel === menu) menuBtn.setAttribute('aria-expanded', 'true');
-    if (panel === sets) { syncFonts(); syncSize(); syncDigits(); }
-    setTimeout(() => panel.querySelector('[data-close]')?.focus(), 60);
+    if (panel === sets) {
+      /* نماذج الخطوط لا تأخذ خطوطها إلا عند أول فتح، فلا تُحمَّل كلها مع بداية التطبيق */
+      sets.querySelectorAll('[data-fam]').forEach(s => { s.style.fontFamily = s.dataset.fam; s.removeAttribute('data-fam'); });
+      syncFonts(); syncSize(); syncDigits();
+    }
+    setTimeout(() => { if (open === panel) panel.querySelector('[data-close]')?.focus(); }, 60);
   }
   function hide(restore = true) {
     if (!open) return;
-    open.classList.remove('open'); open.setAttribute('aria-hidden', 'true');
-    if (open === menu) menuBtn.setAttribute('aria-expanded', 'false');
-    open = null;
+    const panel = open; open = null;
+    /* يخرج التركيز من اللوحة قبل إخفائها عن قارئ الشاشة */
+    if (restore) returnTo?.focus?.({ preventScroll: true });
+    if (panel.contains(document.activeElement)) document.activeElement.blur();
+    panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true');
+    if (panel === menu) menuBtn.setAttribute('aria-expanded', 'false');
     scrim.classList.remove('open'); document.body.classList.remove('lock');
-    if (restore && returnTo && returnTo.focus) returnTo.focus();
   }
 
   menuBtn.onclick = () => show(menu, menuBtn);
+  $('settingsBtn').onclick = e => show(sets, e.currentTarget);
   $('drSettings').onclick = () => show(sets, menuBtn);
   $('printBtn').onclick = () => { hide(false); setTimeout(() => print(), 320); };
   scrim.onclick = () => hide();
@@ -386,6 +394,8 @@ const Shell = (() => {
     }, { passive: true });
   });
   addEventListener('resize', () => { if (open === menu && innerWidth > 860) hide(false); });
+  /* الرجوع في السجل واللوحة مفتوحة: تُغلق مع الصفحة التي فُتحت عليها */
+  addEventListener('hashchange', () => hide(false));
 
   /* ---------- عناصر الإعدادات ---------- */
   sets.querySelectorAll('.opt').forEach(b => b.onclick = () => {

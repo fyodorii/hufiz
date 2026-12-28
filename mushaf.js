@@ -104,6 +104,14 @@ const Mushaf = (() => {
       faces.set(fam, st);
     }
   }
+  /* خطوط ما ابتعد عن الوجه تُرفع: من قلّب مئة وجهٍ في جلسةٍ لا تمتلئ ذاكرة جهازه. وملفها محفوظ
+     (sw.js) فيعود من الجهاز نفسه إن رجع إليه */
+  function release(p) {
+    for (const [fam, st] of faces) {
+      const n = Number(fam.split('-p')[1]);
+      if (n !== BSML_PAGE && Math.abs(n - p) > 6) { st.remove(); faces.delete(fam); }
+    }
+  }
   /* 'colour' وصل الملوّن · 'plain' وصل العادي وحده · false لم يصل شيء */
   async function fontReady(p) {
     const got = async fam => {
@@ -187,12 +195,8 @@ const Mushaf = (() => {
   audio.addEventListener('pause', () => { A.playing = false; tell(); });
 
   /* ---------- الزخرفة ---------- */
-  /* إطار اسم السورة: رسمٌ واحد بألوان مطابع المصحف المعروفة، يختار القارئ منها */
-  const BANDS = [
-    { id: 'hafs', name: 'حفص', frame: '#1f6b4f', edge: '#14432f', leaf: '#2f8a66', flower: '#e9c6d2', gold: '#d8c79a', ink: '#14432f' },
-    { id: 'warsh', name: 'ورش', frame: '#c98ba4', edge: '#7d4257', leaf: '#dba8bc', flower: '#9ec6de', gold: '#f2dce6', ink: '#7d4257' },
-  ];
-  const band = () => BANDS[0];
+  /* ألوان لوحة رقم الوجه، وحبر اسم السورة */
+  const BAND = { frame: '#1f6b4f', edge: '#14432f', flower: '#e9c6d2', gold: '#d8c79a', ink: '#14432f' };
 
   /* لون ورق الوجه */
   const PAPERS = [
@@ -202,9 +206,6 @@ const Mushaf = (() => {
     { id: 'mint', name: 'أخضر فاتح', bg: '#e9f1ea', ink: '#13261c' },
   ];
   const paper = () => PAPERS.find(t => t.id === S.paper) || PAPERS[0];
-
-  /* بند اسم السورة: إطار بزهرات على طول البند ولوحة بيضاء في وسطه، كبنود المصحف.
-     المعرّف يختلف بين الرسم والمعاينة، فلا يرث أحدهما زخرفة الآخر. */
 
   /* رقم الوجه في لوحته، وإلى جانبها زخرفة تتجه إلى داخل الوجه (تُقلب للجهة الأخرى) */
   const badgeSvg = t => `<svg viewBox="0 0 140 44" aria-hidden="true">
@@ -385,7 +386,7 @@ const Mushaf = (() => {
 
     /* يُلبس الوجهُ الإطارَ المختار دون إعادة رسمه */
     const dress = () => {
-      const t = band(), w = paper();
+      const t = BAND, w = paper();
       const scr = view.querySelector('.mu-screen');
       if (scr) {
         scr.style.setProperty('--mu-band-ink', t.ink);
@@ -570,7 +571,7 @@ const Mushaf = (() => {
             <div class="mu-sheet${page <= 2 ? ' opening' : ''}" style="font-family:${family(page)}">${sheet(rows, bs, cover?.seen)}</div>
           </div>
           <div class="mu-foot ${page % 2 ? 'right' : 'left'}">
-            <div class="mu-badge">${badgeSvg(band())}<b>${toAr(page)}</b></div>
+            <div class="mu-badge">${badgeSvg(BAND)}<b>${toAr(page)}</b></div>
           </div>
         </div>`);
       dress();
@@ -580,6 +581,7 @@ const Mushaf = (() => {
       fit();
       zoom(S.scale);
       bsfit();
+      release(page);
       document.fonts?.ready?.then(refit);
       setTimeout(refit, 400);
     };
@@ -664,8 +666,9 @@ const Mushaf = (() => {
     const span = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     const onStart = e => {
       if (e.touches.length === 2 && !e.target.closest(TOOLS)) { pinch = { from: span(e.touches), scale: S.scale }; swipe = null; return; }
-      /* السحب على الأدوات وأوراقها لا يقلّب الوجه */
-      if (e.touches.length === 1 && !e.target.closest(TOOLS) && S.scale === 1)
+      /* السحب على الأدوات وأوراقها لا يقلّب الوجه. والمكبَّر تنعطف سطوره فلا يُسحب إلا طولًا،
+         فيُقلَّب بالسحب عرضًا كغيره */
+      if (e.touches.length === 1 && !e.target.closest(TOOLS))
         swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     };
     const onMove = e => {
@@ -931,5 +934,7 @@ const Mushaf = (() => {
     };
   }
 
-  return { render, stop, PAGES };
+  /* في تلاوةٍ أو تسميع: لا تُحدَّث الصفحة تحته (index.html) */
+  const busy = () => A.playing || document.body.classList.contains('mu-covered');
+  return { render, stop, busy, PAGES };
 })();

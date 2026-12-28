@@ -63,6 +63,9 @@ const Itqan = (() => {
   /* يومٌ اختاره صاحبه لهذه الصفحة في خانة التاريخ: تُسجَّل فيه تكراراتها ما دامت الورقة مفتوحة عليها */
   let pick = '';
   const day = () => pick || today();
+  /* السجل كما كان قبل تصحيح التاريخ: عجلة الآيفون تمرّ بكل يومٍ في طريقها إلى اليوم المقصود،
+     فيُنقل ما سُجّل من موضعه الأول كل مرة، ولا يختلط بسجل يومٍ مرّت به */
+  let moved = null;
   /* زيادةٌ تُسجَّل في يومها، ونقصٌ يُطرح من آخر يومٍ فيه هذه المرحلة */
   function note(p, kind, g, diff) {
     if (diff > 0) {
@@ -167,14 +170,19 @@ const Itqan = (() => {
     if (g >= 0) return `<b>التالي: بعد صلاة ${SALAH[g]}، المرة ${toAr(e.i[g] + 1)} من ٦</b><p>كرّر من حفظك والمصحف مغلق.</p>`;
     return `<b>اكتملت الصفحة</b><p>أضفها إلى مراجعتك اليومية، وابدأ صفحة جديدة في الغد.</p>`;
   };
+  /* أحدث الصفحات ومعها المفتوحة، والباقي عند الطلب: من أتمّ مئة صفحةٍ لا يمرّ عليها كلها */
+  const FEW = 12;
+  let every = false;
   const chips = () => {
     const list = Object.keys(D.pages).map(Number).sort((a, b) => D.pages[b].d.localeCompare(D.pages[a].d) || b - a);
     if (!list.length) return '';
-    return `<div class="card iq-log"><h3>صفحاتك</h3><div>${list.map(p => {
+    const some = every ? list : list.filter((p, k) => k < FEW || p === D.cur);
+    return `<div class="card iq-log"><h3>صفحاتك</h3><div>${some.map(p => {
       const n = sum(D.pages[p].h) + sum(D.pages[p].i), full = n === ALL;
       return `<button type="button" data-open="${p}" class="${p === D.cur ? 'on' : ''}"${p === D.cur ? ' aria-current="true"' : ''}><b>${toAr(p)}</b><small>${full ? 'مكتملة' : `${toAr(n)} من ٣٩`}</small></button>`;
-    }).join('')}</div></div>`;
+    }).join('')}</div>${some.length < list.length ? `<button type="button" class="btn outline sm" data-all>${ico('list')}عرض كل الصفحات</button>` : ''}</div>`;
   };
+  const rechip = () => { view.querySelector('[data-chips]').innerHTML = chips(); };
   const sheet = () => {
     const e = entry(), h = sum(e.h), i = sum(e.i), names = Plan.surahsFor(D.cur, D.cur);
     return `
@@ -195,7 +203,7 @@ const Itqan = (() => {
       <p class="iq-rule"><b>عند الخطأ:</b> انظر لتعرف الصواب، ثم أعد من بداية الصفحة.</p>
       ${h + i ? `<button type="button" class="btn danger-o sm" data-clear>${ico('reset')}مسح تكرارات هذه الصفحة</button>` : ''}
     </div>
-    ${chips()}`;
+    <div data-chips>${chips()}</div>`;
   };
 
   /* ---------- سجل المتابعة ---------- */
@@ -247,7 +255,10 @@ const Itqan = (() => {
   /* ---------- الصفحة ---------- */
   let view = null, tab = 'method';
   const paint = () => {
-    const held = document.activeElement?.dataset?.dot || '';
+    moved = null;
+    /* يبقى التركيز على الدائرة أو السهم نفسه بعد إعادة الرسم */
+    const on = document.activeElement?.dataset || {}, key = ['dot', 'move'].find(k => on[k]);
+    const held = key ? `[data-${key}="${on[key]}"]` : '';
     const box = view.querySelector('[data-box]');
     box.innerHTML = tab === 'sheet' ? sheet() : tab === 'log' ? log() : method();
     view.querySelectorAll('.subtabs a').forEach(a => {
@@ -255,7 +266,7 @@ const Itqan = (() => {
       a.classList.toggle('active', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (held) box.querySelector(`[data-dot="${held}"]`)?.focus({ preventScroll: true });
+    if (held) box.querySelector(held)?.focus({ preventScroll: true });
   };
   const open = p => { pick = ''; D.cur = Math.max(1, Math.min(PAGES, p)); save(); paint(); };
 
@@ -298,7 +309,8 @@ const Itqan = (() => {
       const mv = e.target.closest('[data-move]');
       if (mv) return open(D.cur + Number(mv.dataset.move));
       const op = e.target.closest('[data-open]');
-      if (op) { open(Number(op.dataset.open)); view.querySelector('.iq-sheet').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      if (op) { open(Number(op.dataset.open)); view.querySelector('.iq-sheet').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (e.target.closest('[data-all]')) { every = true; rechip(); view.querySelectorAll('[data-open]')[FEW]?.focus({ preventScroll: true }); return; }
       if (e.target.closest('[data-clear]')) {
         const p = D.cur;
         UI.confirm({ title: 'مسح التكرارات', message: `ستُمسح تكرارات الصفحة ${toAr(p)} من الورقة، ويبقى ما كُتب منها في سجل المتابعة. هل تريد المتابعة؟`, okLabel: 'مسح', danger: true,
@@ -323,15 +335,23 @@ const Itqan = (() => {
       if (e.target.id === 'iq-date') {
         const v = e.target.value, x = D.pages[D.cur];
         if (v > today()) UI.toast('التاريخ لم يأتِ بعد');
-        else if (okDate(v)) { pick = v; if (x) { shift(D.cur, x.d, v); x.d = v; save(); } }
-        paint();
+        /* مُسح أو لم يأتِ بعد: تعود الخانة إلى تاريخها */
+        if (!okDate(v) || v > today()) { e.target.value = entry().d; return; }
+        pick = v;
+        if (x) {
+          if (moved) D.log = JSON.parse(moved.log); else moved = { from: x.d, log: JSON.stringify(D.log) };
+          shift(D.cur, moved.from, v); x.d = v; save();
+        }
+        /* الخانة نفسها لا يُعاد رسمها: منتقي التاريخ في الآيفون يبقى مفتوحًا عليها */
+        rechip();
       }
     };
+    el.addEventListener('focusout', e => { if (e.target.id === 'iq-date') moved = null; });
     el.onkeydown = e => { if (e.key === 'Enter' && e.target.id === 'iq-page') e.target.blur(); };
   }
 
   function render(el, sub) {
-    D = read(); pick = ''; shown = STEP;
+    D = read(); pick = ''; shown = STEP; every = false;
     tab = sub === 'sheet' || sub === 'log' ? sub : 'method';
     if (view !== el) build(el);
     paint();

@@ -6,7 +6,7 @@
    - كل ما يحتاجه التطبيق يُخزَّن عند التثبيت، فيعمل كاملًا دون إنترنت.
    عند تغيير ملفات الموقع ارفع رقم VERSION ليُستبدل التخزين القديم.
    ===================================================================== */
-const VERSION = 'hufiz-v39';
+const VERSION = 'hufiz-v40';
 const SHELL = [
   './',
   'index.html',
@@ -100,6 +100,10 @@ async function cachedPage(url) {
 const QCF_HOST = 'verses.quran.foundation';
 const QCF_CACHE = 'hufiz-qcf-fonts';
 
+/* تُحفظ نسخة الجواب في الذاكرة، ويُنتظر اكتمال الحفظ (waitUntil) فلا يوقف النظام العامل في وسطه.
+   يُستدعى قبل إرجاع الجواب، فيُنسخ قبل أن تقرأه الصفحة */
+const keep = (cache, req, net) => net.then(res => res.ok ? cache.put(req, res.clone()) : null).catch(() => {});
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -109,9 +113,9 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(QCF_CACHE);
       const saved = await cache.match(req, { ignoreVary: true });
       if (saved) return saved;
-      const res = await fetch(req);
-      if (res.ok) cache.put(req, res.clone());
-      return res;
+      const net = fetch(req);
+      event.waitUntil(keep(cache, req, net));
+      return net;
     })());
     return;
   }
@@ -143,11 +147,9 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const hit = await cache.match(req, MATCH) || await cache.match(req, { ignoreSearch: true, ignoreVary: true });
-    const net = fetch(req).then(res => {
-      if (res.ok) cache.put(req, res.clone());
-      return res;
-    });
-    if (hit) { event.waitUntil(net.catch(() => {})); return hit; }
+    const net = fetch(req);
+    event.waitUntil(keep(cache, req, net));
+    if (hit) return hit;
     try { return await net; }
     catch (e) { return new Response('', { status: 504, statusText: 'offline' }); }
   })());

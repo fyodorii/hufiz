@@ -23,7 +23,7 @@ const GSync = (() => {
   const PREFIXES = ['wajhan', 'takrar', 'hufiz-'];
   const META = 'hufiz-gsync';                 /* كل ما يبدأ بهذا لا يُنسخ */
   const STATE = 'hufiz-gsync-state', RETURN = 'hufiz-gsync-return';
-  const AUTO_DELAY = 4000;
+  const AUTO_DELAY = 4000, RETRY = 60000;
 
   const ls = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -102,8 +102,9 @@ const GSync = (() => {
     ['gsSave', 'gsRestore'].forEach(id => { $(id).hidden = !linked; $(id).disabled = busy; });
     $('gsAutoRow').hidden = !linked; $('gsAuto').checked = meta.auto !== false;
     $('gsOut').hidden = !linked;
-    const btn = document.getElementById('menuBtn');
-    if (btn) btn.classList.toggle('gs-dirty', linked && (!!meta.hold || (meta.auto !== false && !!meta.dirty)));
+    /* زر القائمة على الجوال وزر الإعدادات على الكمبيوتر، و«الإعدادات» داخل القائمة */
+    const left = linked && (!!meta.hold || (meta.auto !== false && !!meta.dirty));
+    ['menuBtn', 'settingsBtn', 'drSettings'].forEach(id => $(id)?.classList.toggle('gs-dirty', left));
   }
 
   /* ---------- الخادم الذي يُبقي الدخول (خادم تطبيق الأذكار) ---------- */
@@ -343,16 +344,21 @@ const GSync = (() => {
     timer = setTimeout(autoSave, AUTO_DELAY);
   }
   async function autoSave() {
-    if (!meta.email || meta.auto === false || !meta.dirty || meta.hold || busy || navigator.onLine === false) return;
+    clearTimeout(timer);
+    if (!meta.email || meta.auto === false || !meta.dirty || meta.hold || navigator.onLine === false) return;
+    /* عمليةٌ أخرى جارية: يُحاول بعدها، وإلا بقي التغيير بلا رفع */
+    if (busy) { timer = setTimeout(autoSave, AUTO_DELAY); return; }
     busy = true;
-    try { if (await ensureToken()) await saveNow(true); } catch (e) { /* تبقى «dirty» وتُحاول لاحقًا */ }
+    try { if (await ensureToken()) await saveNow(true); }
+    catch (e) { timer = setTimeout(autoSave, RETRY); }   /* انقطع: تبقى «dirty»، ويُعاد بعد دقيقة */
     finally { busy = false; render(); }
   }
   /* لا يطلق localStorage حدثًا في الصفحة نفسها، فنقارن بلقطة دورية رخيصة */
   setInterval(check, 3000);
   addEventListener('storage', check);
   addEventListener('online', autoSave);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { check(); autoSave(); } });
+  /* عند مغادرة التطبيق، وعند الرجوع إليه إن لم يكتمل الحفظ وقت المغادرة */
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') check(); autoSave(); });
 
   /* ---------- الأزرار ---------- */
   $('gsConnect').onclick = () => needToken('connect', () => afterConnect(!meta.email));
@@ -402,15 +408,15 @@ const GSync = (() => {
     const name = `hufiz-backup-${stamp}.json`;
     const body = JSON.stringify({ app: 'hufiz', version: 1, savedAt: d.toISOString(), data: snapshot() }, null, 2);
     const file = new File([body], name, { type: 'application/json' });
-    /* الجوال (ولا سيما الآيفون): لوحة المشاركة تتيح «حفظ في الملفات» */
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    /* الجوال (ولا سيما الآيفون): لوحة المشاركة تتيح «حفظ في الملفات». والكمبيوتر يُنزّل الملف مباشرة */
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) {
       try { await navigator.share({ files: [file], title: 'نسخة احتياطية — حفظ القرآن' }); toast('جاهزة للحفظ'); return; }
       catch (e) { if (e.name === 'AbortError') return; }
     }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(file); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000); /* قد يسأل المتصفح عن المكان أولًا */
     toast('نُزّلت النسخة الاحتياطية');
   }
   /* يحوّل أي ملف نسخة نعرفه إلى { data: {مفتاح: نص} } */
