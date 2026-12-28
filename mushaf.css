@@ -57,10 +57,9 @@ body.mu-read .view { padding-bottom: 0; }
 .mu-ayah.now { text-decoration: underline; text-decoration-color: rgba(31, 107, 79, .55);
   text-decoration-thickness: 1.5px; text-underline-offset: .35em; text-decoration-skip-ink: none; }
 
-/* بند السورة: إطار مزخرف كما في المصحف */
 /* اسم السورة بلا إطار: سطرٌ في وسط الوجه كما في بعض المصاحف المطبوعة */
 .mu-band { margin: .35em auto .25em; width: 100%; display: grid; place-items: center; }
-.mu-band span { font-family: var(--f-ar); font-size: 1.05em; font-weight: 700; letter-spacing: .02em;
+.mu-band span { font-family: var(--f-ar); font-size: 1.05em; font-weight: 700;
   color: var(--mu-band-ink, #14432f); line-height: 1.6; }
 /* البسملة برسم المجمع كسطور الوجه (خطها من الوجه الأول — mushaf.js) */
 .mu-bsml { text-align: center; font-size: calc(1.08em * var(--bs, 1)); line-height: 2.75; color: var(--mink); font-weight: 400;
@@ -183,7 +182,7 @@ body.mu-covered .mu-slide { margin-bottom: 4px; }
   .mu-screen { background: #fff; min-height: 0; }
 }
 
-/* ---------- اختيار إطار اسم السورة ---------- */
+/* ---------- الأوراق: الاستماع والإعدادات والانتقال ---------- */
 .mu-pick { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center;
   background: rgba(20, 30, 20, .35); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .mu-pick[hidden] { display: none; }

@@ -115,7 +115,6 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .field textarea{min-height:90px;resize:vertical}
 /* آيفون يكبّر الصفحة عند الكتابة في حقل خطه أصغر من 16px */
 .field input,.field select,.field textarea,.input{font-size:max(16px,1rem)}
-/* داخل التطبيق المثبّت: لا حاجة لزر الطباعة */
 .input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(63,122,106,.12)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:620px){.form-grid{grid-template-columns:1fr}}
@@ -150,13 +149,14 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(16,24,40,.55);backdrop-filter:blur(4px)}
 .modal.open{display:flex}
 body:has(.modal.open){overflow:hidden}
-.modal-box{width:min(100%,540px);max-height:90vh;overflow-y:auto;background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.25);animation:modalIn .2s ease-out}
+.modal-box{width:min(100%,540px);max-height:90vh;max-height:90dvh;overflow-y:auto;background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.25);animation:modalIn .2s ease-out}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .modal-box h3{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);margin-bottom:8px}
 .modal-box p.msg{color:var(--muted);margin-bottom:20px}
-.modal-actions{display:flex;gap:10px}
-.modal-actions .btn{flex:1}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);z-index:300;background:var(--emerald-deep);color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.3s}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px}
+.modal-actions .btn{flex:1 1 auto}
+@media(max-width:620px){.modal-box{padding:22px}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);z-index:300;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.6;background:var(--emerald-deep);color:#fff;padding:10px 22px;border-radius:24px;font-weight:700;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;z-index:400;width:9px;height:14px;border-radius:2px;pointer-events:none;opacity:0;background:var(--c);transform:translate(-50%,-50%)}
 .confetti.go{animation:burst 1.1s cubic-bezier(.14,.7,.24,1) forwards}
@@ -180,8 +180,10 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .prose h3.sec-title{margin:0 0 20px}
 .num-steps{counter-reset:s;list-style:none;padding:0!important}
 .num-steps li{counter-increment:s;position:relative;padding:12px 56px 12px 14px;background:var(--card-2);border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
-.num-steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2e14;font-weight:800;font-size:.9rem}
+.num-steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:12px;top:12px;width:max(32px,1.45rem);height:max(32px,1.45rem);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2e14;font-weight:800;font-size:.9rem;line-height:1}
 html.latn .num-steps li::before{content:counter(s)}
+/* على الجوال: الرقم في أول السطر والنص حوله، فلا يضيع عمودٌ كامل من العرض */
+@media(max-width:620px){.num-steps li{padding-inline-start:14px}.num-steps li::before{position:static;float:right;margin-inline-end:10px}.num-steps li>.example,.num-steps li>.callout{clear:both}}
 .example{background:var(--mint);border-inline-start:4px solid var(--emerald);padding:8px 14px;border-radius:10px;margin-top:8px;color:var(--emerald-dark);font-family:var(--f-ar);font-size:1.12rem}
 .forbidden{display:inline-block;background:#f6e4e1;color:#8f4a42;padding:1px 10px;border-radius:6px;margin:3px;text-decoration:line-through;font-weight:800}
 .tpl{font-family:var(--f-ar);font-size:1.25rem;line-height:2.3;background:var(--card-2);border:1px dashed var(--gold);border-radius:14px;padding:16px 20px}
@@ -260,11 +262,10 @@ html.latn .num-steps li::before{content:counter(s)}
 
 <footer class="site"><a href="index.html">↩ العودة إلى منصة حفظ القرآن</a></footer>
 
-<div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-hidden="true">
+<div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-msg" aria-hidden="true">
   <div class="modal-box">
     <h3 id="dlg-title">تنبيه</h3>
     <p class="msg" id="dlg-msg"></p>
-    <div id="dlg-body"></div>
     <div class="modal-actions" id="dlg-actions">
       <button class="btn outline" id="dlg-cancel" type="button">إلغاء</button>
       <button class="btn primary" id="dlg-ok" type="button">حسنًا</button>
@@ -327,10 +328,6 @@ const Digits = (() => {
   });
   function label() {
     document.documentElement.classList.toggle('latn', latn);
-    const b = $('digitsBtn'); if (!b) return;
-    b.textContent = latn ? '١٢٣' : '123';
-    const l = latn ? 'عرض الأرقام العربية ١٢٣' : 'عرض الأرقام 123';
-    b.title = l; b.setAttribute('aria-label', l); b.setAttribute('aria-pressed', String(latn));
   }
   function toggle() {
     latn = !latn; store.setRaw(KEY, latn ? 'latn' : 'arab');
@@ -340,7 +337,6 @@ const Digits = (() => {
     label();
     if (latn) tree(document.body);
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-    const b = $('digitsBtn'); if (b) b.onclick = toggle;
   }
   /* تُستدعى من الإعدادات */
   function set(v) { if (!!v !== latn) toggle(); }
@@ -349,15 +345,18 @@ const Digits = (() => {
 
 const UI = (() => {
   const dlg = $('dlg');
-  let onOk = null, lastFocus = null;
+  let onOk = null;
+  const opener = new Map(); /* ما كان عليه التركيز قبل كل نافذة */
   function open(modal, focusSel) {
-    lastFocus = document.activeElement;
+    /* رسالةٌ حلّت محلّ سؤالٍ في النافذة نفسها: يبقى الزر الذي فُتحت منه أول مرة */
+    if (!modal.classList.contains('open')) opener.set(modal, document.activeElement);
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
     setTimeout(() => modal.querySelector(focusSel)?.focus(), 30);
   }
   function close(modal) {
+    /* يخرج التركيز منها قبل إخفائها عن قارئ الشاشة، ولا تتحرك الصفحة */
+    opener.get(modal)?.focus?.({ preventScroll: true }); opener.delete(modal);
     modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
-    lastFocus?.focus?.();
   }
   function confirm({ title = 'تأكيد', message = '', okLabel = 'تأكيد', cancelLabel = 'إلغاء', danger = false, onConfirm = null }) {
     onOk = onConfirm;
@@ -503,8 +502,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (!served) { served = true; return; }
     if (reloading) return;
     reloading = true;
-    /* لا يُقطع دخول Google أو حفظٌ جارٍ: يُنتظر حتى يكتمل */
-    const go = () => (typeof GSync !== 'undefined' && GSync.busy?.() ? setTimeout(go, 800) : location.reload());
+    /* لا تُحدَّث الصفحة وصاحبها في عمل: دخول Google أو حفظ، أو نافذةٌ أو لوحةٌ مفتوحة، أو نيةٌ يكتبها */
+    const inUse = () => (typeof GSync !== 'undefined' && GSync.busy?.()) || UI.isOpen() || document.body.classList.contains('lock')
+      || ['m-goal', 'm-time', 'm-custom', 'm-reason'].some(id => $(id).value.trim());
+    const go = () => inUse() ? setTimeout(go, 800) : location.reload();
     go();
   });
   addEventListener('load', () => {

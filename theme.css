@@ -112,7 +112,7 @@ body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
 .btn .ico.ie,.chip .ico.ie,.pill .ico.ie,.tk-tag .ico,.subtabs .ico.ie,.src-nav .ico.ie,.seg .ico{margin:0}
 .btn .ico,.tk-tag .ico,#tk-status .ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em}
 .tk-tag{display:inline-flex;align-items:center;gap:4px}
-.t-ic .ico,.e-ic .ico{width:1.4em;height:1.4em;color:var(--emerald)}
+.t-ic .ico,.e-ic .ico{width:1.4em;height:1.4em;margin:0;color:var(--emerald)}
 .e-ic .ico{width:1.2em;height:1.2em;margin:0 auto}
 .src-head .si{color:#fff}
 .src-head .si .ico{width:26px;height:26px;margin:0}
@@ -145,29 +145,30 @@ body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
 /* =====================================================================
    حجم العناوين والعناوين الفرعية — يُضبط من الإعدادات (shell.js):
    --hs للعناوين و--ss للعناوين الفرعية، نسبةً إلى الحجم الأصلي (١ = الافتراضي)
+   والحدّ بعرض الشاشة (vw) لمن كبّر النص والعناوين معًا على جوال: لا تخرج الكلمة من البطاقة
    ===================================================================== */
-.hero h1{font-size:calc(clamp(2.3rem,6vw,3.6rem) * var(--hs,1))}
-.hero.sm h1{font-size:calc(clamp(1.9rem,5vw,2.7rem) * var(--hs,1))}
-.page-head h2{font-size:calc(clamp(1.7rem,4vw,2.2rem) * var(--hs,1))}
-.sec-title{font-size:calc(1.6rem * var(--hs,1))}
-.today-info h2{font-size:calc(clamp(1.4rem,3.4vw,2rem) * var(--hs,1))}
-.day-meta h3{font-size:calc(1.7rem * var(--hs,1))}
-.tracker-top h3{font-size:calc(1.6rem * var(--hs,1))}
-.src-head h3,.modal-box h3{font-size:calc(1.5rem * var(--hs,1))}
-@media(max-width:620px){.tracker-top h3{font-size:calc(1.3rem * var(--hs,1))}}
+.hero h1{font-size:min(calc(clamp(2.3rem,6vw,3.6rem) * var(--hs,1)),18vw)}
+.hero.sm h1{font-size:min(calc(clamp(1.9rem,5vw,2.7rem) * var(--hs,1)),18vw)}
+.page-head h2{font-size:min(calc(clamp(1.7rem,4vw,2.2rem) * var(--hs,1)),14vw)}
+.sec-title{font-size:min(calc(1.6rem * var(--hs,1)),12vw)}
+.today-info h2{font-size:min(calc(clamp(1.4rem,3.4vw,2rem) * var(--hs,1)),11vw)}
+.day-meta h3{font-size:min(calc(1.7rem * var(--hs,1)),13vw)}
+.tracker-top h3{font-size:min(calc(1.6rem * var(--hs,1)),11vw)}
+.src-head h3,.modal-box h3{font-size:min(calc(1.5rem * var(--hs,1)),11vw)}
+@media(max-width:620px){.tracker-top h3{font-size:min(calc(1.3rem * var(--hs,1)),11vw)}}
 
-.tile h3{font-size:calc(1.25rem * var(--ss,1))}
-.phase h3{font-size:calc(1.2rem * var(--ss,1))}
-.flow b{font-size:calc(1.12rem * var(--ss,1))}
-.prose h3{font-size:calc(1.4rem * var(--ss,1))}
-.page-name{font-size:calc(1.25rem * var(--ss,1))}
-.rule-item h4{font-size:calc(1.02rem * var(--ss,1))}
-.rule-card b{font-size:calc(.97rem * var(--ss,1))}
-.set-sec h4{font-size:calc(1rem * var(--ss,1))}
-.hero p{font-size:calc(1.1rem * var(--ss,1))}
-.page-head p{font-size:calc(1.02rem * var(--ss,1))}
-.h-sec .lead{font-size:calc(1rem * var(--ss,1))}
-.src-head p{font-size:calc(.95rem * var(--ss,1))}
+.tile h3{font-size:min(calc(1.25rem * var(--ss,1)),9.5vw)}
+.phase h3{font-size:min(calc(1.2rem * var(--ss,1)),9.5vw)}
+.flow b{font-size:min(calc(1.12rem * var(--ss,1)),9.5vw)}
+.prose h3{font-size:min(calc(1.4rem * var(--ss,1)),11vw)}
+.page-name{font-size:min(calc(1.25rem * var(--ss,1)),10vw)}
+.rule-item h4{font-size:min(calc(1.02rem * var(--ss,1)),8.5vw)}
+.rule-card b{font-size:min(calc(.97rem * var(--ss,1)),8.5vw)}
+.set-sec h4{font-size:min(calc(1rem * var(--ss,1)),8.5vw)}
+.hero p{font-size:min(calc(1.1rem * var(--ss,1)),8.5vw)}
+.page-head p{font-size:min(calc(1.02rem * var(--ss,1)),8.5vw)}
+.h-sec .lead{font-size:min(calc(1rem * var(--ss,1)),8.5vw)}
+.src-head p{font-size:min(calc(.95rem * var(--ss,1)),8.5vw)}
 
 /* =====================================================================
    سهولة القراءة: نص ثانوي أغمق، وحد أدنى لأحجام الخطوط الصغيرة، ومسافات أوسع
@@ -194,7 +195,8 @@ p,li{line-height:1.9}
 /* سهم القوائم المنسدلة داخل إطارها لا على حافته */
 .field select{-webkit-appearance:none;appearance:none;padding-inline-end:40px;background-repeat:no-repeat;background-position:left 14px center;background-size:16px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5f53' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-@media(max-width:620px){.page-head h2{white-space:nowrap}}
+/* إن ضاق السطر انكمش الخطّان الزخرفيان قبل أن ينكسر العنوان */
+.page-head h2::before,.page-head h2::after{flex:0 99999 110px}
 @media(max-width:360px){.subtabs{justify-content:space-between;gap:2px}}
 /* أهداف لمس أوسع على الجوال */
 @media(max-width:640px){.btn{min-height:48px}.btn.sm{min-height:42px}.subtabs a{padding:.55rem 1.1rem}}
