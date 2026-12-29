@@ -67,6 +67,7 @@ html.latn .iq-steps li::before{content:counter(s)}
 .iq-top .icon-btn:disabled{opacity:.35}
 .iq-where{text-align:center;margin-top:12px;color:var(--muted)}
 .iq-where a,.iq-src a{color:var(--emerald-dark);font-weight:700}
+.iq-where a,.iq-src p:not(.iq-links) a{padding-block:13px} /* رابطٌ في سطر: تتّسع مساحة لمسه ولا يتحرّك السطر */
 .iq-where .ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-inline-end:4px}
 .iq-next{margin:16px 0 6px;padding:14px 18px;border-radius:14px;background:var(--mint);border:1px solid var(--mint-b);min-height:112px}
 .iq-next b{color:var(--emerald-dark)}
