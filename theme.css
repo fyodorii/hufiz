@@ -12,6 +12,7 @@
   --gold:#b0904f;--gold2:#d6bd86;--gold-soft:rgba(184,151,90,.14);--gold-ink:#735a2e;
   --danger:#b4554b;--danger-soft:rgba(180,85,75,.08);
   --border:rgba(39,64,56,.10);--border-2:rgba(39,64,56,.07);
+  --field:#7a8a83; /* حدّ ما يُكتب فيه أو يُعلَّم: يُميَّز عن خلفيته (٣ إلى ١ فأكثر) */
   /* الزجاج */
   --card:rgba(255,255,255,.58);--card-2:rgba(255,255,255,.42);--solid:#fbfbf8;
   --glass-filter:blur(22px) saturate(1.7);
@@ -53,6 +54,7 @@ body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
 /* الحقول والأزرار الثانوية: زجاج فاتح */
 .input,.field input,.field select,.field textarea,.day-input,.checks label,.tk-chip .ci,.opt,.seg{
   background:rgba(255,255,255,.66);border-color:rgba(39,64,56,.12)}
+.input,.field input,.field select,.field textarea,.day-input,.checks input:not(:checked){border-color:var(--field)}
 .checks label:hover{background:rgba(255,255,255,.85)}
 .btn{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.6);box-shadow:var(--rim)}
 .btn.outline,.btn.danger-o,.icon-btn,.gs-btns button,.set-actions button,.size-row .icon-btn{
@@ -84,7 +86,8 @@ body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
 .scrim{background:rgba(20,35,30,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .drawer{background:rgba(244,246,242,.78);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
   box-shadow:inset -1px 0 0 rgba(255,255,255,.6),16px 0 50px -10px rgba(20,40,34,.3)}
-.dr-head{background:linear-gradient(160deg,#2d5a4f,#3f7a6a 60%,#5a8f80)}
+/* تدرّج أعلى الصفحة نفسه، وأفتحُه يُقرأ عليه النص الصغير */
+.dr-head{background:linear-gradient(165deg,#24463d,#2f5f53 55%,#3d7566)}
 .dr-head::after{opacity:.6}
 .dr-nav .di{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.8);box-shadow:var(--rim)}
 .dr-nav a:hover,.dr-nav button:hover{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7)}
@@ -149,20 +152,20 @@ body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
    ===================================================================== */
 .hero h1{font-size:min(calc(clamp(2.3rem,6vw,3.6rem) * var(--hs,1)),18vw)}
 .hero.sm h1{font-size:min(calc(clamp(1.9rem,5vw,2.7rem) * var(--hs,1)),18vw)}
-.page-head h2{font-size:min(calc(clamp(1.7rem,4vw,2.2rem) * var(--hs,1)),14vw)}
+.page-head h1{font-size:min(calc(clamp(1.7rem,4vw,2.2rem) * var(--hs,1)),14vw)}
 .sec-title{font-size:min(calc(1.6rem * var(--hs,1)),12vw)}
 .today-info h2{font-size:min(calc(clamp(1.4rem,3.4vw,2rem) * var(--hs,1)),11vw)}
 .day-meta h3{font-size:min(calc(1.7rem * var(--hs,1)),13vw)}
-.tracker-top h3{font-size:min(calc(1.6rem * var(--hs,1)),11vw)}
-.src-head h3,.modal-box h3{font-size:min(calc(1.5rem * var(--hs,1)),11vw)}
-@media(max-width:620px){.tracker-top h3{font-size:min(calc(1.3rem * var(--hs,1)),11vw)}}
+.tracker-top h1{font-size:min(calc(1.6rem * var(--hs,1)),11vw)}
+.src-head h2,.modal-box h2{font-size:min(calc(1.5rem * var(--hs,1)),11vw)}
+@media(max-width:620px){.tracker-top h1{font-size:min(calc(1.3rem * var(--hs,1)),11vw)}}
 
 .tile h3{font-size:min(calc(1.25rem * var(--ss,1)),9.5vw)}
 .phase h3{font-size:min(calc(1.2rem * var(--ss,1)),9.5vw)}
 .flow b{font-size:min(calc(1.12rem * var(--ss,1)),9.5vw)}
-.prose h3{font-size:min(calc(1.4rem * var(--ss,1)),11vw)}
+.prose h2{font-size:min(calc(1.4rem * var(--ss,1)),11vw)}
 .page-name{font-size:min(calc(1.25rem * var(--ss,1)),10vw)}
-.rule-item h4{font-size:min(calc(1.02rem * var(--ss,1)),8.5vw)}
+.rule-item h3{font-size:min(calc(1.02rem * var(--ss,1)),8.5vw)}
 .rule-card b{font-size:min(calc(.97rem * var(--ss,1)),8.5vw)}
 .set-sec h4{font-size:min(calc(1rem * var(--ss,1)),8.5vw)}
 .hero p{font-size:min(calc(1.1rem * var(--ss,1)),8.5vw)}
@@ -196,7 +199,7 @@ p,li{line-height:1.9}
 .field select{-webkit-appearance:none;appearance:none;padding-inline-end:40px;background-repeat:no-repeat;background-position:left 14px center;background-size:16px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5f53' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 /* إن ضاق السطر انكمش الخطّان الزخرفيان قبل أن ينكسر العنوان */
-.page-head h2::before,.page-head h2::after{flex:0 99999 110px}
+.page-head h1::before,.page-head h1::after{flex:0 99999 110px}
 @media(max-width:360px){.subtabs{justify-content:space-between;gap:2px}}
 /* أهداف لمس أوسع على الجوال */
 @media(max-width:640px){.btn{min-height:48px}.btn.sm{min-height:42px}.subtabs a{padding:.55rem 1.1rem}}

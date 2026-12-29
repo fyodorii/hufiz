@@ -215,6 +215,7 @@ const Shell = (() => {
     </button>`).join('');
 
   const html = sprite + `
+<button type="button" class="skip" id="skipBtn">تخطَّ إلى المحتوى</button>
 <header class="appbar">
   <div class="wrap">
     ${brand}
@@ -229,7 +230,7 @@ const Shell = (() => {
 <nav class="tabbar" aria-label="الأقسام">${tabNav}</nav>
 <div class="scrim" id="shellScrim" aria-hidden="true"></div>
 
-<aside class="drawer" id="menuPanel" role="dialog" aria-modal="true" aria-label="القائمة" aria-hidden="true">
+<div class="drawer" id="menuPanel" role="dialog" aria-modal="true" aria-label="القائمة" aria-hidden="true">
   <div class="dr-head">
     <img src="icons/favicon.svg" alt="" width="48" height="48">
     <div class="t"><b>حفظ القرآن الكريم</b><small>منهاج الوجهين · التكرار · النية</small></div>
@@ -245,9 +246,9 @@ const Shell = (() => {
     </div>
   </div>
   <div class="dr-foot">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾</div>
-</aside>
+</div>
 
-<aside class="drawer wide" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="setTitle" aria-hidden="true">
+<div class="drawer wide" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="setTitle" aria-hidden="true">
   <div class="dr-head">
     <span class="dr-close" style="pointer-events:none;border:0;background:rgba(255,255,255,.12)">${icon('settings')}</span>
     <div class="t"><b id="setTitle">الإعدادات</b><small>تُحفظ تلقائيًّا على هذا الجهاز</small></div>
@@ -301,7 +302,7 @@ const Shell = (() => {
       <button type="button" id="setReset">${icon('reset')} استعادة الخطوط والعرض الافتراضية</button>
     </div>
   </div>
-</aside>`;
+</div>`;
   if (me) me.insertAdjacentHTML('beforebegin', html);
   else document.body.insertAdjacentHTML('afterbegin', html);
 
@@ -324,8 +325,8 @@ const Shell = (() => {
   }
   function syncFonts() {
     sets.querySelectorAll('.opt').forEach(b => {
-      const cur = b.dataset.kind === 'ui' ? uiFont : textFont;
-      b.setAttribute('aria-checked', String(b.dataset.id === cur.id));
+      const cur = b.dataset.kind === 'ui' ? uiFont : textFont, on = b.dataset.id === cur.id;
+      b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
     });
   }
   function syncDigits() {
@@ -351,7 +352,7 @@ const Shell = (() => {
       sets.querySelectorAll('[data-fam]').forEach(s => { s.style.fontFamily = s.dataset.fam; s.removeAttribute('data-fam'); });
       syncFonts(); syncSize(); syncDigits();
     }
-    setTimeout(() => { if (open === panel) panel.querySelector('[data-close]')?.focus(); }, 60);
+    setTimeout(() => { if (open === panel) panel.querySelector('[data-close]')?.focus({ preventScroll: true }); }, 60);
   }
   function hide(restore = true) {
     if (!open) return;
@@ -364,6 +365,8 @@ const Shell = (() => {
     scrim.classList.remove('open'); document.body.classList.remove('lock');
   }
 
+  /* لمن يتنقّل بلوحة المفاتيح: إلى الصفحة نفسها فوق الشريط وأقسامه */
+  $('skipBtn').onclick = () => { const m = document.querySelector('main'); if (m) { m.tabIndex = -1; m.focus({ preventScroll: true }); } };
   menuBtn.onclick = () => show(menu, menuBtn);
   $('settingsBtn').onclick = e => show(sets, e.currentTarget);
   $('drSettings').onclick = () => show(sets, menuBtn);
@@ -403,6 +406,12 @@ const Shell = (() => {
     else { textFont = find(TEXT_FONTS, b.dataset.id); ls.set(K_TEXT, textFont.id); }
     applyFonts(); syncFonts();
   });
+  /* كأزرار الاختيار المعروفة: يُوقف بـ Tab على الخط المختار وحده، والأسهم تنقل الاختيار */
+  sets.querySelectorAll('.opts').forEach(g => g.addEventListener('keydown', e => {
+    const d = { ArrowDown: 1, ArrowLeft: 1, ArrowUp: -1, ArrowRight: -1 }[e.key]; if (!d) return;
+    const all = [...g.children], to = all[(all.indexOf(document.activeElement) + d + all.length) % all.length];
+    e.preventDefault(); to.click(); to.focus();
+  }));
   $('fsRange').oninput = e => setFs(+e.target.value);
   $('fsPlus').onclick = () => setFs(curFs() + 1);
   $('fsMinus').onclick = () => setFs(curFs() - 1);

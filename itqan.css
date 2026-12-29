@@ -3,7 +3,7 @@
    ===================================================================== */
 .iq{max-width:860px;padding-bottom:30px}
 .iq-hero{padding-bottom:64px}
-.iq-hero .iq-by{font-size:.92rem;color:#e8d6a4;margin-top:4px}
+.iq-hero .iq-by{font-size:.92rem;color:#f8f0dc;margin-top:4px}
 .iq>.subtabs{margin-top:-28px;position:relative;z-index:2;background:var(--solid)}
 .iq p{text-wrap:pretty}
 .iq .card{margin-bottom:16px}
@@ -73,8 +73,8 @@ html.latn .iq-steps li::before{content:counter(s)}
 .iq-next.done{background:var(--gold-soft);border-color:rgba(184,151,90,.35)}
 .iq-next.done b{color:var(--gold-ink)}
 .iq-sheet{scroll-margin-top:calc(72px + env(safe-area-inset-top))}
-.iq-sheet h3{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 8px;font-family:var(--f-ar);font-size:min(calc(1.35rem * var(--ss,1)),11vw);color:var(--emerald-dark)}
-.iq-sheet h3 span{font-family:var(--f-ui);font-size:.92rem;font-weight:700;color:var(--muted)}
+.iq-sheet h2{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 8px;font-family:var(--f-ar);font-size:min(calc(1.35rem * var(--ss,1)),11vw);color:var(--emerald-dark)}
+.iq-sheet h2 span{font-family:var(--f-ui);font-size:.92rem;font-weight:700;color:var(--muted)}
 .iq-sub{color:var(--muted);font-size:.92rem;margin:-6px 0 10px}
 .iq-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .iq-groups.five{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -87,10 +87,10 @@ html.latn .iq-steps li::before{content:counter(s)}
 .iq-dots button::before{content:"";width:28px;height:28px;border-radius:50%;border:2px solid var(--emerald);background:rgba(255,255,255,.7);transition:background .15s,transform .15s}
 .iq-dots button.on::before{background:var(--emerald)}
 .iq-dots button:active::before{transform:scale(.88)}
-.iq-dots button:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.iq-dots button:focus-visible{outline:3px solid var(--gold-ink);outline-offset:-3px}
 .iq-rule{margin:16px 0 4px}
 .iq-sheet>[data-clear]{margin-top:12px}
-.iq-log h3{font-family:var(--f-ar);font-size:min(calc(1.25rem * var(--ss,1)),11vw);color:var(--emerald-dark);margin-bottom:10px}
+.iq-log h2{font-family:var(--f-ar);font-size:min(calc(1.25rem * var(--ss,1)),11vw);color:var(--emerald-dark);margin-bottom:10px}
 .iq-log>div{display:flex;flex-wrap:wrap;gap:8px}
 .iq-log>[data-all]{margin-top:12px}
 .iq-log>div button{min-width:84px;padding:8px 12px;border-radius:14px;border:1px solid var(--border);background:var(--card-2);font:inherit;color:var(--ink);cursor:pointer;line-height:1.4}

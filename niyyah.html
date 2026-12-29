@@ -42,7 +42,7 @@ a{color:var(--emerald-dark)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
-:focus-visible{outline:3px solid rgba(184,151,90,.6);outline-offset:2px}
+:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
 .ar{font-family:var(--f-ar)}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
@@ -79,12 +79,12 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .hero.sm{padding:40px 20px 76px}
 .hero.sm h1{font-size:clamp(1.9rem,5vw,2.7rem);margin-top:10px}
 @media(max-width:640px){html{font-size:18px}.hero{padding:40px 16px 78px}.hero .ayah{font-size:1.05rem;padding:4px 14px}.hero .halo{width:340px;height:340px}.card{padding:18px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
 
 .page-head{text-align:center;margin:30px 0 22px}
-.page-head h2{font-family:var(--f-ar);color:var(--emerald-dark);font-size:clamp(1.7rem,4vw,2.2rem);display:flex;align-items:center;justify-content:center;gap:16px;line-height:1.5}
-.page-head h2::before,.page-head h2::after{content:"";height:2px;flex:0 1 110px;background:linear-gradient(90deg,transparent,var(--gold))}
-.page-head h2::after{transform:scaleX(-1)}
+.page-head h1{font-family:var(--f-ar);color:var(--emerald-dark);font-size:clamp(1.7rem,4vw,2.2rem);display:flex;align-items:center;justify-content:center;gap:16px;line-height:1.5}
+.page-head h1::before,.page-head h1::after{content:"";height:2px;flex:0 1 110px;background:linear-gradient(90deg,transparent,var(--gold))}
+.page-head h1::after{transform:scaleX(-1)}
 .page-head p{color:var(--muted);font-size:1.02rem;max-width:720px;margin:4px auto 0}
 
 .sec-title{font-family:var(--f-ar);font-size:1.6rem;color:var(--emerald-dark);font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold-soft);display:flex;align-items:center;gap:12px;line-height:1.5}
@@ -115,7 +115,7 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 .field textarea{min-height:90px;resize:vertical}
 /* آيفون يكبّر الصفحة عند الكتابة في حقل خطه أصغر من 16px */
 .field input,.field select,.field textarea,.input{font-size:max(16px,1rem)}
-.input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(63,122,106,.12)}
+.input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 1.5px var(--emerald),0 0 0 5px rgba(63,122,106,.16)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:620px){.form-grid{grid-template-columns:1fr}}
 
@@ -151,7 +151,7 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0}
 body:has(.modal.open){overflow:hidden}
 .modal-box{width:min(100%,540px);max-height:90vh;max-height:90dvh;overflow-y:auto;background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.25);animation:modalIn .2s ease-out}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.modal-box h3{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);margin-bottom:8px}
+.modal-box h2{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);margin-bottom:8px}
 .modal-box p.msg{color:var(--muted);margin-bottom:20px}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px}
 .modal-actions .btn{flex:1 1 auto}
@@ -176,8 +176,8 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .prose{font-size:1.04rem}
 .prose ul,.prose ol{padding-inline-start:22px}
 .prose li{margin-bottom:8px}
-.prose h3{font-family:var(--f-ar);color:var(--emerald-dark);font-size:1.4rem;margin:22px 0 10px}
-.prose h3.sec-title{margin:0 0 20px}
+.prose h2{font-family:var(--f-ar);color:var(--emerald-dark);font-size:1.4rem;margin:22px 0 10px}
+.prose h2.sec-title{margin:0 0 20px}
 .num-steps{counter-reset:s;list-style:none;padding:0!important}
 .num-steps li{counter-increment:s;position:relative;padding:12px 56px 12px 14px;background:var(--card-2);border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
 .num-steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:12px;top:12px;width:max(32px,1.45rem);height:max(32px,1.45rem);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2e14;font-weight:800;font-size:.9rem;line-height:1}
@@ -199,9 +199,9 @@ html.latn .num-steps li::before{content:counter(s)}
 <main>
 <section class="view active" id="v-mind">
   <div class="wrap" style="max-width:900px">
-    <div class="page-head"><h2>برمجة العقل اللاوعي</h2><p>صُغ نيّتك برسالة واضحة إيجابية حاضرة، ثم كرّرها بثبات حتى ترسخ.</p></div>
+    <div class="page-head"><h1>برمجة العقل اللاوعي</h1><p>صُغ نيّتك برسالة واضحة إيجابية حاضرة، ثم كرّرها بثبات حتى ترسخ.</p></div>
     <div class="card prose">
-      <h3 class="sec-title">الشروط الخمسة</h3>
+      <h2 class="sec-title">الشروط الخمسة</h2>
       <ol class="num-steps">
         <li><strong>واضحة ومحددة:</strong> تذكر الفعل والزمن بدقة، بلا غموض.
           <div class="example">مثال: قررت ونويت أن أحفظ سورة الواقعة اليوم.</div></li>
@@ -217,11 +217,11 @@ html.latn .num-steps li::before{content:counter(s)}
       </ol>
     </div>
     <div class="card">
-      <h3 class="sec-title">القالب العام</h3>
+      <h2 class="sec-title">القالب العام</h2>
       <p class="tpl">قررت ونويت أن ________ (الفعل) ________ (الزمن/المدة).<br>أنا الآن ________ (فعل مضارع مدموج مع «الآن» في جملة واحدة).<br>وأشعر بـ ________ (الإحساس) لأن ________ (السبب).<br>وكلي يقين بأن ________.</p>
     </div>
     <div class="card">
-      <h3 class="sec-title">جرّب: حوّل هدفك إلى رسالة</h3>
+      <h2 class="sec-title">جرّب: حوّل هدفك إلى رسالة</h2>
       <div class="field"><label for="m-goal">هدفك بكلماتك</label><input id="m-goal" type="text" placeholder="مثال: أحفظ سورة الفاتحة، أستيقظ ٣:٥٥ فجرًا، أنجح في الاختبار..."></div>
       <div class="form-grid">
         <div class="field"><label for="m-time">الزمن أو المدة (اختياري)</label><input id="m-time" type="text" placeholder="اليوم، الليلة، خلال ٣ أيام..."></div>
@@ -244,7 +244,7 @@ html.latn .num-steps li::before{content:counter(s)}
       <button class="btn gold block hidden" id="m-copy" style="margin-top:10px"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>نسخ الرسالة</button>
     </div>
     <div class="card">
-      <h3 class="sec-title">خطة التكرار اليومية</h3>
+      <h2 class="sec-title">خطة التكرار اليومية</h2>
       <div class="table-scroll">
         <table class="data-table">
           <thead><tr><th>الوقت</th><th>عدد المرات</th><th>الحالة الذهنية المطلوبة</th></tr></thead>
@@ -264,7 +264,7 @@ html.latn .num-steps li::before{content:counter(s)}
 
 <div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-msg" aria-hidden="true">
   <div class="modal-box">
-    <h3 id="dlg-title">تنبيه</h3>
+    <h2 id="dlg-title">تنبيه</h2>
     <p class="msg" id="dlg-msg"></p>
     <div class="modal-actions" id="dlg-actions">
       <button class="btn outline" id="dlg-cancel" type="button">إلغاء</button>
@@ -446,7 +446,7 @@ const Mind = (() => {
     const bad = findBad(goal) || findBad(reason) || findBad(feeling) || findBad(time);
     if (bad) {
       alertBox.textContent = `تنبيه: رسالتك تحتوي على صيغة ممنوعة («${bad}») تدل على تأجيل الفعل إلى المستقبل أو الشك. أعد صياغة هدفك بصيغة حاضرة ومؤكدة، ثم أعد المحاولة.`;
-      alertBox.classList.remove('hidden'); return;
+      alertBox.classList.remove('hidden'); UI.announce(alertBox.textContent); return;
     }
     goal = goal.replace(/^\s*أن\s+/, '').replace(/[\s.،]+$/, '');
     let msg = `قررت ونويت أن ${goal}`;
@@ -457,6 +457,7 @@ const Mind = (() => {
     msg += '. وكلي يقين بأن الله معي ويوفقني.';
     result.textContent = msg;
     result.classList.remove('hidden'); copy.classList.remove('hidden');
+    UI.announce('رسالتك: ' + msg);
   }
   function init() {
     $('m-feeling').addEventListener('change', e => $('m-customWrap').classList.toggle('hidden', e.target.value !== '__custom__'));

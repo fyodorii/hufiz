@@ -29,7 +29,16 @@
 .icon-btn{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--border);background:#fff;color:var(--emerald-dark);border-radius:12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .icon-btn .ico{width:22px;height:22px}
 .icon-btn:hover{background:var(--emerald-dark);border-color:var(--emerald-dark);color:#fff}
-.icon-btn:focus-visible,.drawer a:focus-visible,.drawer button:focus-visible,.opt:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.icon-btn:focus-visible,.drawer a:focus-visible,.drawer button:focus-visible,.opt:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
+.dr-head :focus-visible{outline-color:#fff!important}
+/* «تخطَّ إلى المحتوى»: لا يُرى إلا والتركيز عليه */
+.skip{position:fixed;z-index:300;top:calc(8px + env(safe-area-inset-top));inset-inline-start:50%;transform:translateX(50%);padding:10px 20px;border:0;border-radius:14px;background:#fff;color:var(--emerald-dark);font:inherit;font-weight:800;box-shadow:0 8px 24px rgba(30,55,48,.3)}
+.skip:not(:focus-visible){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+body.mu-read .skip{display:none}
+main:focus{outline:none}
+/* نصّ الحقل الفارغ: لون Safari الافتراضي أفتح من أن يُقرأ */
+::placeholder{color:var(--muted);opacity:1}
+:placeholder-shown{text-overflow:ellipsis}
 /* الإعدادات في الشريط على الشاشة العريضة، وعلى الجوال من القائمة */
 #menuBtn{display:none}
 
@@ -48,14 +57,15 @@
 .scrim{position:fixed;inset:0;z-index:400;background:rgba(6,30,22,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .scrim.open{opacity:1;visibility:visible}
 .drawer{position:fixed;top:0;bottom:0;left:0;z-index:410;width:min(330px,86vw);display:flex;flex-direction:column;background:var(--bg);box-shadow:12px 0 40px rgba(6,30,22,.25);transform:translateX(-105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;padding-bottom:env(safe-area-inset-bottom)}
-.drawer.open{transform:none;visibility:visible}
+/* تظهر فورًا ثم تنزلق، فلا تدخل visibility في الحركة: إن تأخّر ظهورها لم يقف التركيز على زر إغلاقها */
+.drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .drawer.wide{width:min(440px,100vw)}
 .dr-head{position:relative;display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 18px 18px;color:#fff;background:radial-gradient(420px 200px at 20% -40%,#3d7566,var(--emerald-deep))}
 .dr-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
 .dr-head img{width:48px;height:48px;border-radius:14px;box-shadow:0 0 0 2px rgba(214,189,134,.55)}
 .dr-head .t{flex:1;min-width:0;line-height:1.35}
 .dr-head .t b{display:block;font-family:var(--f-ar);font-size:1.3rem}
-.dr-head .t small{display:block;color:#c4dad1;font-size:.78rem;font-weight:700}
+.dr-head .t small{display:block;color:#dcebe4;font-size:.78rem;font-weight:700}
 .dr-close{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
 .dr-close .ico{width:20px;height:20px}
 .dr-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 20px}
@@ -84,7 +94,7 @@
 .opt{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:14px;border:1.5px solid var(--border);background:var(--card-2);text-align:start;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--mint-b)}
 .opt[aria-checked="true"]{border-color:var(--emerald);background:var(--mint)}
-.opt .on{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;background:#fff}
+.opt .on{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--field);display:grid;place-items:center;background:#fff}
 .opt[aria-checked="true"] .on{border-color:var(--emerald);background:var(--emerald);color:#fff}
 .opt .on .ico{width:14px;height:14px;opacity:0}
 .opt[aria-checked="true"] .on .ico{opacity:1}
@@ -125,7 +135,7 @@ body.lock{overflow:hidden}
   .tabbar a .ico{width:26px;height:26px}
   .tabbar a.active{color:var(--emerald-dark);background:rgba(63,122,106,.1)}
   .tabbar a.active .ico{color:var(--emerald)}
-  .tabbar a:focus-visible{outline:3px solid var(--gold2);outline-offset:-2px}
+  .tabbar a:focus-visible{outline:3px solid var(--gold-ink);outline-offset:-2px}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   body .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
@@ -157,7 +167,7 @@ body .toast{z-index:460}
 .gs [hidden]{display:none!important}
 .gs-danger{border-color:#e3b7b0}
 .gs-danger h4,.gs-danger h4 .ico{color:var(--danger)}
-.gs-wipe{width:100%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid #d9a49c;background:var(--danger-soft,#f9efed);color:var(--danger);font-weight:800;cursor:pointer}
+.gs-wipe{width:100%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid #d9a49c;background:var(--danger-soft,#f9efed);color:#96463d;font-weight:800;cursor:pointer}
 .gs-wipe .ico{width:19px;height:19px}
 .gs-wipe:hover{background:var(--danger);border-color:var(--danger);color:#fff}
 .set-actions{margin-bottom:14px}
