@@ -42,7 +42,7 @@ a{color:var(--emerald-dark)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
-:focus-visible{outline:3px solid rgba(184,151,90,.6);outline-offset:2px}
+:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
 .ar{font-family:var(--f-ar)}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
@@ -79,9 +79,9 @@ html.latn .flow li::before{content:counter(f)}
 @media(max-width:640px){.hero{padding:40px 16px 78px}.hero .ayah{font-size:1.05rem;padding:4px 14px}.hero .halo{width:340px;height:340px}}
 
 .page-head{text-align:center;margin:30px 0 22px}
-.page-head h2{font-family:var(--f-ar);color:var(--emerald-dark);font-size:clamp(1.7rem,4vw,2.2rem);display:flex;align-items:center;justify-content:center;gap:16px;line-height:1.5}
-.page-head h2::before,.page-head h2::after{content:"";height:2px;flex:0 1 110px;background:linear-gradient(90deg,transparent,var(--gold))}
-.page-head h2::after{transform:scaleX(-1)}
+.page-head h1{font-family:var(--f-ar);color:var(--emerald-dark);font-size:clamp(1.7rem,4vw,2.2rem);display:flex;align-items:center;justify-content:center;gap:16px;line-height:1.5}
+.page-head h1::before,.page-head h1::after{content:"";height:2px;flex:0 1 110px;background:linear-gradient(90deg,transparent,var(--gold))}
+.page-head h1::after{transform:scaleX(-1)}
 .page-head p{color:var(--muted);font-size:1.02rem;max-width:720px;margin:4px auto 0}
 
 .sec-title{font-family:var(--f-ar);font-size:1.6rem;color:var(--emerald-dark);font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold-soft);display:flex;align-items:center;gap:12px;line-height:1.5}
@@ -112,7 +112,7 @@ html.latn .flow li::before{content:counter(f)}
 .field textarea{min-height:90px;resize:vertical}
 /* آيفون يكبّر الصفحة عند الكتابة في حقل خطه أصغر من 16px */
 .field input,.field select,.field textarea,.input{font-size:max(16px,1rem)}
-.input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(63,122,106,.12)}
+.input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 1.5px var(--emerald),0 0 0 5px rgba(63,122,106,.16)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:620px){.form-grid{grid-template-columns:1fr}}
 
@@ -131,7 +131,7 @@ html.latn .flow li::before{content:counter(f)}
 .callout.gold{background:#f8f3e8;border-color:var(--gold);color:#5e4b13}
 .callout.green{background:var(--mint);border-color:var(--emerald);color:var(--emerald-dark)}
 .callout.red{background:var(--danger-soft);border-color:var(--danger);color:#8f4a42}
-.banner{text-align:center;background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;border-radius:16px;padding:16px 20px;font-size:1.08rem;font-weight:800;margin:22px 0;box-shadow:var(--shadow-lg)}
+.banner{text-align:center;background:linear-gradient(135deg,var(--emerald-dark),var(--emerald));color:#fff;border-radius:16px;padding:16px 20px;font-size:1.08rem;font-weight:800;margin:22px 0;box-shadow:var(--shadow-lg)}
 .banner .hl{color:#e8d6a4}
 .deep-box{text-align:center;background:radial-gradient(700px 240px at 50% -40%,#3d7566,var(--emerald-deep));color:var(--gold-soft);border-radius:var(--r);padding:30px 26px;border:3px double var(--gold2);box-shadow:var(--shadow-lg);font-family:var(--f-ar);font-size:1.35rem;line-height:2.1}
 .deep-box small{display:block;font-family:var(--f-ui);font-size:.95rem;color:#dcebe4;margin-top:6px}
@@ -149,7 +149,7 @@ html.latn .flow li::before{content:counter(f)}
 .modal.open{display:flex}
 .modal-box{width:min(100%,540px);max-height:90vh;max-height:90dvh;overflow-y:auto;background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.25);animation:modalIn .2s ease-out}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.modal-box h3{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);margin-bottom:8px}
+.modal-box h2{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);margin-bottom:8px}
 .modal-box p.msg{color:var(--muted);margin-bottom:20px}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px}
 .modal-actions .btn{flex:1 1 auto}
@@ -217,11 +217,11 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 /* ورد اليوم */
 .today{position:relative;z-index:2;margin-top:-80px;background:var(--card);border:1px solid var(--border);border-radius:26px;box-shadow:0 18px 48px rgba(47,95,83,.16);overflow:hidden}
 .today-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px 26px;background:linear-gradient(135deg,#eef4f1,#fff 55%,#faf6ee)}
-.today-day{min-width:104px;min-height:104px;padding:6px 8px;border-radius:24px;display:grid;place-content:center;text-align:center;color:#fff;background:linear-gradient(150deg,var(--emerald-deep),var(--emerald) 60%,var(--teal));box-shadow:0 10px 24px rgba(63,122,106,.3)}
+.today-day{min-width:104px;min-height:104px;padding:6px 8px;border-radius:24px;display:grid;place-content:center;text-align:center;color:#fff;background:linear-gradient(150deg,var(--emerald-deep),var(--emerald));box-shadow:0 10px 24px rgba(63,122,106,.3)}
 .today-day small,.today-day i{line-height:1.35}
 .today-day small{font-size:.75rem;font-weight:800;color:#c4dad1}
 .today-day b{font-family:var(--f-ar);font-size:2.3rem;line-height:1.15}
-.today-day i{font-style:normal;font-size:.72rem;color:#dcebe4;font-weight:700}
+.today-day i{font-style:normal;font-size:.72rem;color:#fff;font-weight:700}
 .today-info{min-width:0}
 .today-info .kicker{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .today-info h2{font-family:var(--f-ar);font-size:clamp(1.4rem,3.4vw,2rem);color:var(--emerald-dark);line-height:1.35}
@@ -264,20 +264,21 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 @media(max-width:400px){.today-tasks{grid-template-columns:1fr}}
 
 /* خطوات الورد */
-.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;counter-reset:f;padding:0}
+/* سبعةٌ في صف، ثم أربعة؛ وإذا كُبِّر الخط قلّ ما في الصف، فلا تخرج البطاقة عن الشاشة */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.4rem * var(--ss,1)),1fr));gap:18px 10px;counter-reset:f;padding:0}
 .flow li{list-style:none;counter-increment:f;position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px 10px 14px;text-align:center;box-shadow:var(--shadow)}
 .flow li::before{content:counter(f,arabic-indic);position:absolute;top:0;right:50%;transform:translate(50%,-50%);width:max(24px,1.2rem);height:max(24px,1.2rem);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2e14;font-size:.75rem;font-weight:900;line-height:1}
 .flow .fi{width:46px;height:46px;margin:4px auto 6px;border-radius:14px;display:grid;place-items:center;background:var(--mint);border:1px solid var(--mint-b);color:var(--emerald)}
 .flow .fi .ico{width:24px;height:24px}
 .flow li.old .fi{background:var(--gold-soft);border-color:#ddcb9c;color:var(--gold-ink)}
 .flow b{display:block;font-family:var(--f-ar);font-size:1.12rem;color:var(--emerald-dark);line-height:1.5}
-.flow .x{display:inline-block;margin:2px 0 4px;padding:0 10px;border-radius:999px;font-weight:900;font-size:.85rem;background:var(--mint);color:var(--emerald)}
+.flow .x{display:inline-block;margin:2px 0 4px;padding:0 10px;border-radius:999px;font-weight:900;font-size:.85rem;background:var(--mint);color:var(--emerald-dark)}
 .flow li.old .x{background:var(--gold-soft);color:var(--gold-ink)}
 .flow p{font-size:.8rem;color:var(--muted);line-height:1.55}
 .flow-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.85rem;color:var(--muted);font-weight:700}
 .flow-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-inline-end:6px;background:var(--mint-b)}
 .flow-legend i.o{background:#ddcb9c}
-@media(max-width:1000px){.flow{grid-template-columns:repeat(4,1fr);row-gap:18px}}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(25% - 7.5px,6.4rem * var(--ss,1))),1fr))}}
 @media(max-width:560px){.flow{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))}}
 
 /* مراحل الخطة */
@@ -422,7 +423,8 @@ footer.site{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16
 .flipx{transform:scaleX(-1)}
 td.su{white-space:normal!important;min-width:150px;max-width:230px}
 td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:1.08rem}
-.tick{display:inline-block;background:#dcebe4;color:#3f7a6a;border-radius:8px;padding:2px 12px;font-weight:900;font-size:.88rem}
+.dnum button{width:100%;min-height:24px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;scroll-margin-block:56px}
+.tick{display:inline-block;background:#dcebe4;color:var(--emerald-dark);border-radius:8px;padding:2px 12px;font-weight:900;font-size:.88rem}
 .empty{text-align:center;color:var(--muted);padding:34px 0;font-size:1.05rem}
 
 .steps-ayah{text-align:center;color:var(--emerald);font-family:var(--f-ar);font-size:1.35rem;font-weight:700}
@@ -458,8 +460,8 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 .page-list{display:grid;gap:11px;margin-bottom:18px}
 .page-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;width:100%;padding:16px 19px;text-align:right;background:var(--card);border:1px solid var(--border);border-inline-start:5px solid var(--emerald);border-radius:var(--r-sm);transition:.18s}
 .page-item:hover{background:#f0f8f3;transform:translateY(-2px);box-shadow:var(--shadow-lg)}
-.page-item.done{border-inline-start-color:var(--gold);opacity:.85}
-.page-name{display:block;font-family:var(--f-ar);font-size:1.25rem;font-weight:700;line-height:1.35}
+.page-item.done{border-inline-start-color:var(--gold)}
+.page-name{display:block;font-family:var(--f-ar);font-size:1.25rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .tk-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
 .tk-tag{padding:2px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
 .tk-new{color:#2f5f53;background:#dcebe4}.tk-mastery{color:#4a6380;background:#e3eaf0}.tk-full{color:#7d5a2f;background:#f3ead6}.tk-half{color:#96463d;background:#f6e4e1}
@@ -472,11 +474,12 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 .rule-item{padding:14px 0;border-bottom:1px solid var(--border-2)}
 .rule-item:last-child{border-bottom:0}
 #tk-rules{scroll-margin-top:calc(84px + env(safe-area-inset-top))}
-.rule-item h4{color:var(--emerald-dark);font-size:1.02rem;display:flex;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
-.rule-item h4 .ico{margin-top:.22em}
+.rule-item h3{color:var(--emerald-dark);font-size:1.02rem;display:flex;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+.rule-item h3 .ico{margin-top:.22em}
 .rule-item p{color:var(--muted);margin-top:4px}
 .tracker-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-bottom:16px}
-.tracker-top h3{font-family:var(--f-ar);font-size:1.6rem;color:var(--emerald-dark);line-height:1.3}
+.tracker-top h1{font-family:var(--f-ar);font-size:1.6rem;color:var(--emerald-dark);line-height:1.3;overflow-wrap:anywhere}
+#dlg-msg{overflow-wrap:anywhere}
 .back-btn{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--emerald);color:#fff}
 .back-btn .ico{width:26px;height:26px}
 .session-badge{padding:4px 14px;border-radius:999px;background:var(--mint);color:var(--emerald-dark);font-weight:800;border:1px solid var(--mint-b)}
@@ -500,7 +503,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 /* الزر الأهم أعرض، وإن ضاق السطر صار كل زرٍّ في سطر */
 .tk-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .tk-actions .btn{flex:1 1 auto}.tk-actions .grow{flex-grow:99}
-@media(max-width:620px){.tracker-top h3{font-size:1.3rem}
+@media(max-width:620px){.tracker-top h1{font-size:1.3rem}
   /* زر التسجيل يظهر مع العدّاد والمؤقت بلا تمرير: فهو يُضغط بعد كل تكرار */
   .big-count{font-size:3.6rem}.session-sel{margin:14px 0 12px}.session-sel button{flex:1;padding:6px 8px}
   .timer-box{padding:8px 16px}.tk-actions{margin-top:12px}.tk-actions .btn{padding-inline:14px}}
@@ -525,7 +528,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 .src-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px}
 .src-head>div{flex:1 1 6.5rem;min-width:0}
 .src-head .si{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(145deg,var(--emerald-deep),var(--teal));box-shadow:0 8px 18px rgba(63,122,106,.25)}
-.src-head h3{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);line-height:1.3}
+.src-head h2{font-family:var(--f-ar);font-size:1.5rem;color:var(--emerald-dark);line-height:1.3}
 .src-head p{color:var(--muted);font-size:.9rem}
 .src-head .count{margin-inline-start:auto;flex:none;background:var(--gold-soft);color:var(--gold-ink);border:1px solid #ddcb9c;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.82rem}
 .gallery{display:flex;flex-direction:column;gap:18px}
@@ -537,6 +540,7 @@ td.dnum{font-family:var(--f-ar);font-weight:700;color:var(--gold-ink);font-size:
 /* العارض */
 .lightbox{position:fixed;inset:0;z-index:250;display:none;flex-direction:column;background:rgba(8,20,16,.94);backdrop-filter:blur(6px)}
 .lightbox.open{display:flex;animation:fade .2s}
+.lightbox :focus-visible{outline-color:#fff}
 .lb-bar{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));color:#fff}
 .lb-bar .lb-cap{flex:1;font-weight:800}
 .lb-bar .lb-cap small{display:inline-block;color:#c4dad1;font-weight:600;margin-inline-start:8px}
@@ -561,7 +565,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
   body{background:#fff}body::before{display:none}
   .plan-table-wrap{max-height:none;overflow:visible}.card,.step{box-shadow:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="mushaf.css">
@@ -811,7 +815,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
         <p class="small" style="margin-bottom:12px">يعرض تاريخ إنجازك الفعلي لكل مهمة بحسب تفاعلك اليومي، لا الخطة النظرية.</p>
         <div class="row no-print" style="margin-bottom:14px"><button class="btn outline sm" id="p-csv"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fileDown"/></svg>تصدير CSV</button></div>
         <span class="table-hint">اسحب الجدول يمينًا ويسارًا لرؤية بقية الأعمدة.</span>
-        <div class="plan-table-wrap">
+        <div class="plan-table-wrap" tabindex="0" role="region" aria-label="سجل الإنجاز الفعلي">
           <table class="plan-table" style="min-width:760px">
             <thead><tr>
               <th class="c-date">اليوم</th><th class="c-surah">السورة</th><th class="c-listen">السماع</th>
@@ -834,7 +838,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
      ===================================================================== -->
 <section class="view" id="v-takrar" data-title="برنامج التكرار">
   <div class="wrap tk-layout">
-    <div class="page-head"><h2>برنامج التكرار</h2><p>عدّاد تكرار الوجه بمؤقّت يضبط زمن القراءة، وجلستين، وسجلٍّ لكل تكرار.</p></div>
+    <div class="page-head"><h1>برنامج التكرار</h1><p>عدّاد تكرار الوجه بمؤقّت يضبط زمن القراءة، وجلستين، وسجلٍّ لكل تكرار.</p></div>
 
     <div id="tk-list">
       <div class="tk-head">
@@ -851,7 +855,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
       <div class="page-list" id="tk-pages"></div>
 
       <div class="card hidden" id="tk-rules">
-        <h3 class="sec-title">القواعد والفوائد</h3>
+        <h2 class="sec-title">القواعد والفوائد</h2>
         <div id="tk-rulesBody"></div>
       </div>
 
@@ -860,7 +864,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
     <div id="tk-tracker" class="hidden">
       <div class="tracker-top">
         <button class="back-btn" id="tk-back" type="button" aria-label="العودة إلى قائمة الأوجه"><svg class="ico flipx" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
-        <h3 id="tk-name">الوجه</h3>
+        <h1 id="tk-name">الوجه</h1>
         <span class="session-badge" id="tk-status">جلسة ١</span>
       </div>
       <div class="card">
@@ -874,7 +878,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
           <button id="tk-s2" type="button" aria-pressed="false">الجلسة الثانية</button>
         </div>
         <div class="timer-box" id="tk-timerBox">
-          <span class="timer-time" id="tk-time" aria-label="الوقت المنقضي">00:00</span>
+          <span class="timer-time" id="tk-time" role="timer" aria-label="الوقت المنقضي">00:00</span>
           <div class="timer-ctrl">
             <button id="tk-timerToggle" type="button" title="بدء المؤقت" aria-label="بدء المؤقت">▶</button>
             <button id="tk-timerReset" type="button" title="إعادة ضبط المؤقت" aria-label="إعادة ضبط المؤقت"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg></button>
@@ -911,7 +915,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
      ===================================================================== -->
 <section class="view" id="v-sources" data-title="المصادر">
   <div class="wrap">
-    <div class="page-head"><h2>المصادر</h2><p>الصور الأصلية التي بُنيت عليها البرامج — اضغط أي صورة لعرضها، ثم اضغطها لتكبيرها.</p></div>
+    <div class="page-head"><h1>المصادر</h1><p>الصور الأصلية التي بُنيت عليها البرامج — اضغط أي صورة لعرضها، ثم اضغطها لتكبيرها.</p></div>
     <nav class="src-nav" aria-label="أقسام المصادر">
       <a href="#src-step"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"/></svg>خطوات الحفظ <b>٨</b></a>
       <a href="#src-ifq"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-question"/></svg>أسئلة التكرار <b>١١</b></a>
@@ -919,17 +923,17 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
     </nav>
 
     <section class="src-sec" id="src-step">
-      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"/></svg></span><div><h3>خطوات الحفظ</h3><p>مصدر «منهاج الحفظ»</p></div><span class="count">٨ صور</span></div>
+      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"/></svg></span><div><h2>خطوات الحفظ</h2><p>مصدر «منهاج الحفظ»</p></div><span class="count">٨ صور</span></div>
       <div class="gallery" data-gallery="step" data-title="خطوات الحفظ" data-files="1,2,3,4,5,6,7,8"></div>
     </section>
 
     <section class="src-sec" id="src-ifq">
-      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-question"/></svg></span><div><h3>أسئلة وأجوبة التكرار</h3><p>مصدر «برنامج التكرار»</p></div><span class="count">١١ صورة</span></div>
+      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-question"/></svg></span><div><h2>أسئلة وأجوبة التكرار</h2><p>مصدر «برنامج التكرار»</p></div><span class="count">١١ صورة</span></div>
       <div class="gallery" data-gallery="ifq" data-title="أسئلة التكرار" data-files="1,2-1,2-2,3,4-1,4-2,5,6,7,8-1,8-2"></div>
     </section>
 
     <section class="src-sec" id="src-five">
-      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></span><div><h3>الخطوات الخمس للحفظ السريع</h3><p>صورة مرجعية</p></div><span class="count">صورة واحدة</span></div>
+      <div class="src-head"><span class="si"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></span><div><h2>الخطوات الخمس للحفظ السريع</h2><p>صورة مرجعية</p></div><span class="count">صورة واحدة</span></div>
       <div class="gallery" data-gallery="." data-title="الحفظ السريع" data-files="1"></div>
     </section>
   </div>
@@ -942,7 +946,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
 <!-- ===== نوافذ مشتركة ===== -->
 <div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-msg" aria-hidden="true">
   <div class="modal-box">
-    <h3 id="dlg-title">تنبيه</h3>
+    <h2 id="dlg-title">تنبيه</h2>
     <p class="msg" id="dlg-msg"></p>
     <div class="modal-actions" id="dlg-actions">
       <button class="btn outline" id="dlg-cancel" type="button">إلغاء</button>
@@ -953,7 +957,7 @@ body:has(.modal.open,.lightbox.open){overflow:hidden}
 
 <div class="modal" id="tk-addModal" role="dialog" aria-modal="true" aria-labelledby="tk-addTitle" aria-hidden="true">
   <div class="modal-box">
-    <h3 id="tk-addTitle"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>إضافة وجه جديد</h3>
+    <h2 id="tk-addTitle"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>إضافة وجه جديد</h2>
     <form id="tk-addForm" style="margin-top:10px">
       <div class="field"><label for="tk-pName">اسم الوجه</label><input id="tk-pName" type="text" maxlength="80" autocomplete="off" placeholder="مثال: البقرة ١–٥" required></div>
       <div class="form-grid">
@@ -1216,6 +1220,8 @@ const Plan = (() => {
   function save() {
     if (!store.set(KEY, state)) UI.alert('تعذّر الحفظ محليًّا. تحقق من مساحة التخزين في المتصفح.');
   }
+  /* حفظت نافذةٌ أخرى للتطبيق: يُؤخذ ما حفظته، ولا يُكتب شيء */
+  function reread() { state = sanitize(store.get(KEY, null)); render(); updateCurrentRow(); }
 
   /* رقم غير صالح لا يُرجع المستخدم إلى اليوم الأول؛ نُبقي يومه الحالي كما هو */
   /* يقبل الرقم عربيًّا كان أو لاتينيًّا، فحقل اليوم يُكتب بالأرقام العربية */
@@ -1229,17 +1235,20 @@ const Plan = (() => {
   }
   /* الأوجه المحفوظة قبل ورد اليوم: نهاية حفظ الأمس، وبعد انتهاء الحفظ ٦٠٤ */
   const memorized = d => d <= 1 ? 0 : (PLAN[d - 2].wajhTo || 604);
-  function toggleCheck(key) {
-    const cur = state.checks[key];
-    state.checks[key] = (cur && cur.done) ? { done: false, date: null } : { done: true, date: new Date().toISOString() };
+  function toggleCheck(key, on) {
+    state.checks[key] = on ? { done: true, date: new Date().toISOString() } : { done: false, date: null };
     save(); render();
     /* أُعيد رسم القائمة: يبقى التركيز على المهمة نفسها لمن يتنقّل بلوحة المفاتيح أو VoiceOver */
     $('p-checks').querySelector(`[data-key="${key}"]`)?.focus({ preventScroll: true });
+    if (on && $('p-complete').firstChild) UI.announce($('p-complete').textContent);
   }
+  /* منسّقا التاريخ والوقت يُصنعان مرة واحدة: صنعهما لكل مهمةٍ أُنجزت كان أبطأ ما في الصفحة */
+  let F = null;
   function fmtDate(iso) {
     const d = new Date(iso ?? NaN);
     if (Number.isNaN(+d)) return '';
-    return toAr(d.toLocaleDateString('ar-SA') + ' ' + d.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }));
+    F ||= [{}, { hour: '2-digit', minute: '2-digit' }].map(o => new Intl.DateTimeFormat('ar-SA', o));
+    return toAr(F.map(f => f.format(d)).join(' '));
   }
   function chk(key, text) {
     const done = state.checks[key] && state.checks[key].done;
@@ -1314,12 +1323,19 @@ const Plan = (() => {
     $('p-complete').innerHTML = all ? `<div class="day-complete"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg>ما شاء الله! أتممتَ ورد اليوم ${toAr(d)} كاملًا — تقبّل الله منك.</div>` : '';
   }
   function buildLog() {
-    $('p-logBody').innerHTML = PLAN.map(d => `<tr id="p-row-${d.day}" data-d="${d.day}"><td class="dnum">${toAr(d.day)}</td><td>${fmtA(d.repeatYesterday)}</td><td class="su">${d.surah}</td><td>${fmtA(d.wajhFrom)}</td><td>${fmtA(d.wajhTo)}</td><td>${fmtA(d.listen)}</td><td>${fmtA(d.tafsir)}</td><td>${fmtA(d.record)}</td><td>${fmtA(d.repeat)}</td><td>${fmtA(d.linkFrom)}</td><td>${fmtA(d.linkTo)}</td><td>${fmtA(d.reviewFrom)}</td><td>${fmtA(d.reviewTo)}</td><td>${fmtA(d.roundNum)}</td></tr>`).join('');
+    $('p-logBody').innerHTML = PLAN.map(d => `<tr id="p-row-${d.day}" data-d="${d.day}"><td class="dnum"><button type="button" tabindex="-1"><span class="sr-only">اليوم </span>${toAr(d.day)}</button></td><td>${fmtA(d.repeatYesterday)}</td><td class="su">${d.surah}</td><td>${fmtA(d.wajhFrom)}</td><td>${fmtA(d.wajhTo)}</td><td>${fmtA(d.listen)}</td><td>${fmtA(d.tafsir)}</td><td>${fmtA(d.record)}</td><td>${fmtA(d.repeat)}</td><td>${fmtA(d.linkFrom)}</td><td>${fmtA(d.linkTo)}</td><td>${fmtA(d.reviewFrom)}</td><td>${fmtA(d.reviewTo)}</td><td>${fmtA(d.roundNum)}</td></tr>`).join('');
     updateCurrentRow();
   }
+  /* يُوقف بـ Tab على سطر اليوم الحالي وحده لا على ٣٢٠ سطرًا، والسهمان ينقلان بين الأسطر */
   function updateCurrentRow() {
-    $$('#p-logBody tr.current').forEach(r => r.classList.remove('current'));
-    $('p-row-' + state.currentDay)?.classList.add('current');
+    const mark = (r, on) => {
+      const b = r.querySelector('button');
+      r.classList.toggle('current', on); b.tabIndex = on ? 0 : -1;
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    };
+    $$('#p-logBody tr.current').forEach(r => mark(r, false));
+    const now = $('p-row-' + state.currentDay);
+    if (now) mark(now, true);
   }
   function renderProgress() {
     const byDay = {};
@@ -1327,16 +1343,15 @@ const Plan = (() => {
       const c = state.checks[key]; if (!c || !c.done) return;
       const m = key.match(/^d(\d+)-(.+)$/); if (!m) return;
       const dn = parseInt(m[1]), e = PLAN[dn - 1]; if (!e) return;
-      if (!byDay[dn]) byDay[dn] = { dn, surah: e.surah, tasks: {}, dates: [] };
-      byDay[dn].tasks[m[2]] = true;
-      if (fmtDate(c.date)) byDay[dn].dates.push(c.date);
+      const day = byDay[dn] ||= { dn, surah: e.surah, tasks: {}, at: null };
+      day.tasks[m[2]] = true;
+      const at = +new Date(c.date ?? NaN);
+      if (!Number.isNaN(at) && (day.at === null || at > day.at)) day.at = at;
     });
-    const rows = Object.values(byDay);
-    rows.forEach(r => r.dates.sort((a, b) => new Date(b) - new Date(a)));
-    rows.sort((a, b) => new Date(b.dates[0] || 0) - new Date(a.dates[0] || 0));
+    const rows = Object.values(byDay).sort((a, b) => (b.at ?? 0) - (a.at ?? 0));
     $('p-progEmpty').classList.toggle('hidden', rows.length > 0);
     const T = '<span class="tick">✓</span>', t = (r, k) => `<td>${r.tasks[k] ? T : ''}</td>`;
-    $('p-progBody').innerHTML = rows.map(r => `<tr style="cursor:default"><td class="dnum">${toAr(r.dn)}</td><td class="su">${r.surah}</td>${['listen', 'tafsir', 'record', 'repeat', 'yesterday', 'link', 'review'].map(k => t(r, k)).join('')}<td>${r.dates[0] ? fmtDate(r.dates[0]) : '—'}</td></tr>`).join('');
+    $('p-progBody').innerHTML = rows.map(r => `<tr style="cursor:default"><td class="dnum">${toAr(r.dn)}</td><td class="su">${r.surah}</td>${['listen', 'tafsir', 'record', 'repeat', 'yesterday', 'link', 'review'].map(k => t(r, k)).join('')}<td>${fmtDate(r.at) || '—'}</td></tr>`).join('');
   }
   function exportCSV() {
     const L = { listen: 'السماع', tafsir: 'التفسير', record: 'التسجيل', repeat: 'التكرار', yesterday: 'تكرار الأمس', link: 'الربط', review: 'المراجعة' };
@@ -1351,11 +1366,16 @@ const Plan = (() => {
     /* \ufeff في أوله: يفتحه Excel بالحروف العربية */
     download('progress-log.csv', '\ufeffاليوم,السورة,المهمة,تاريخ الإنجاز\n' + rows.map(([d, , ...rest]) => [d, ...rest].join(',') + '\n').join(''), 'text/csv');
   }
-  function render() { renderStats(); renderToday(); renderProgress(); }
+  /* سجل الإنجاز يكبر كل يوم: لا يُرسم إلا وتبويبه مفتوح، وإلا أبطأ كل ضغطةٍ في «خطة اليوم» */
+  let shown = 'home';
+  function render() { renderStats(); renderToday(); if (shown === 'progress') renderProgress(); }
 
   /* يفتح التبويب، ويردّ اسمه: ما لا يُعرف يفتح الرئيسية */
   function tab(sub) {
     if (!$$('#v-plan .panel').some(p => p.dataset.panel === sub)) sub = 'home';
+    shown = sub;
+    if (sub === 'progress') renderProgress();
+    if (sub === 'log' && !$('p-logBody').firstChild) buildLog();
     $$('#v-plan .panel').forEach(p => p.classList.toggle('active', p.dataset.panel === sub));
     $$('#p-tabs a').forEach(a => {
       const on = a.dataset.sub === sub;
@@ -1374,14 +1394,24 @@ const Plan = (() => {
     $('p-prev').onclick = () => setDay(state.currentDay - 1);
     $('p-next').onclick = () => setDay(state.currentDay + 1);
     $('p-dayInput').addEventListener('change', e => setDay(e.target.value));
-    $('p-checks').addEventListener('change', e => { const k = e.target.dataset.key; if (k) toggleCheck(k); });
-    $('p-goCurrent').onclick = () => $('p-row-' + state.currentDay)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('p-checks').addEventListener('change', e => { const k = e.target.dataset.key; if (k) toggleCheck(k, e.target.checked); });
+    $('p-goCurrent').onclick = () => {
+      const r = $('p-row-' + state.currentDay);
+      r.scrollIntoView({ behavior: 'smooth', block: 'center' }); r.querySelector('button').focus({ preventScroll: true });
+    };
     $('p-logBody').addEventListener('click', e => {
       const tr = e.target.closest('tr[data-d]'); if (!tr) return;
+      const was = state.currentDay;
       setDay(tr.dataset.d); location.hash = '#/plan/today';
+      /* ضغطةٌ غير مقصودة تغيّر يومه: يُذكر ما كان عليه ليرجع إليه */
+      if (state.currentDay !== was) UI.toast(`صار يومك ${toAr(state.currentDay)}، وكان ${toAr(was)}`);
+    });
+    $('p-logBody').addEventListener('keydown', e => {
+      const to = { ArrowDown: 'nextElementSibling', ArrowUp: 'previousElementSibling' }[e.key]; if (!to) return;
+      e.preventDefault(); e.target.closest('tr')[to]?.querySelector('button').focus();
     });
     $('p-csv').onclick = exportCSV;
-    buildLog(); render();
+    render();
   }
   const summary = () => {
     const d = state.currentDay, e = PLAN[d - 1];
@@ -1390,7 +1420,7 @@ const Plan = (() => {
   };
   /* اسم السورة برقمها — يستعمله المصحف في بند السورة */
   const surahName = n => (SURAHS[n - 1] || [])[2] || '';
-  return { init, tab, summary, surahName, surahsFor };
+  return { init, tab, reread, summary, surahName, surahsFor };
 })();
 
 /* =====================================================================
@@ -1451,6 +1481,15 @@ const Takrar = (() => {
   function saveData() {
     if (!store.set(CONFIG.storageKey, S.data)) UI.alert('تعذر حفظ البيانات محليًا. تحقق من مساحة التخزين في المتصفح.');
   }
+  /* حفظت نافذةٌ أخرى للتطبيق: يُؤخذ ما حفظته، ولا يُكتب شيء. والوجه المفتوح إن حُذف هناك يُغلق هنا */
+  function reread() {
+    S.data = normalizeData(store.get(CONFIG.storageKey, {}));
+    const p = getPage();
+    if (!p || p.status === 'completed') stopTimer(true);
+    if (p) renderTracker();
+    else { S.pageId = null; $('tk-tracker').classList.add('hidden'); $('tk-list').classList.remove('hidden'); }
+    renderList();
+  }
   const goalOf = p => CONFIG.goals[p.path] || CONFIG.goals.new;
   const limitOf = p => CONFIG.limits[p.type] || CONFIG.limits.full;
   const getPage = (id = S.pageId) => S.data.pages.find(p => p.id === id) || null;
@@ -1497,14 +1536,13 @@ const Takrar = (() => {
     $('tk-done').textContent = nf(S.data.pages.filter(p => p.status === 'completed').length);
     const box = $('tk-pages'); box.replaceChildren();
     if (!S.data.pages.length) {
-      box.innerHTML = '<div class="card empty-state"><span class="e-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg></span><h3 class="ar" style="font-size:1.35rem">لا توجد أوجه بعد</h3><p class="muted">أضف وجهًا جديدًا لتبدأ برنامج التكرار.</p></div>';
+      box.innerHTML = '<div class="card empty-state"><span class="e-ic"><svg class="ico ie" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg></span><h2 class="ar" style="font-size:1.35rem">لا توجد أوجه بعد</h2><p class="muted">أضف وجهًا جديدًا لتبدأ برنامج التكرار.</p></div>';
       return;
     }
     S.data.pages.forEach(p => {
       const goal = goalOf(p), count = p.repetitions.length;
       const item = document.createElement('button');
       item.type = 'button'; item.className = 'page-item' + (p.status === 'completed' ? ' done' : '');
-      item.setAttribute('aria-label', 'فتح ' + p.name);
       const info = document.createElement('span');
       const name = document.createElement('strong'); name.className = 'page-name'; name.textContent = p.name;
       const tags = document.createElement('span'); tags.className = 'tk-tags';
@@ -1522,7 +1560,7 @@ const Takrar = (() => {
     $('tk-rulesBody').innerHTML = '';
     CONFIG.rules.forEach(([q, a]) => {
       const it = document.createElement('article'); it.className = 'rule-item';
-      const h = document.createElement('h4'); h.textContent = q; h.insertAdjacentHTML('afterbegin', Shell.icon('question'));
+      const h = document.createElement('h3'); h.textContent = q; h.insertAdjacentHTML('afterbegin', Shell.icon('question'));
       const p = document.createElement('p'); p.textContent = a;
       it.append(h, p); $('tk-rulesBody').append(it);
     });
@@ -1722,7 +1760,7 @@ const Takrar = (() => {
     document.addEventListener('keydown', e => { if (Router.current() === 'takrar') onKey(e); });
   }
   const summary = () => ({ total: S.data.pages.length, done: S.data.pages.filter(p => p.status === 'completed').length });
-  return { init, summary, onLeave: () => stopTimer(true), busy: () => Router.current() === 'takrar' && isTrackerOpen() };
+  return { init, summary, reread, onLeave: () => stopTimer(true), busy: () => Router.current() === 'takrar' && isTrackerOpen() };
 })();
 
 /* =====================================================================
@@ -1883,6 +1921,7 @@ const Router = (() => {
     if (view === 'itqan') Itqan.render($('v-itqan'), sub);
     const t = $('v-' + view).dataset.title;
     document.title = view === 'plan' ? t : t + ' · حفظ القرآن الكريم';
+    if (changed && was) UI.announce(t); /* تغيّرت الصفحة ولم يُحمَّل غيرها، فلا ينطقها قارئ الشاشة من نفسه */
     /* من المصحف إلى «خطة اليوم» أو إلى ورقة المتابعة: يُفتح على التبويب نفسه، لا على رأس الصفحة */
     const tabs = document.querySelector('#v-' + view + ' .subtabs');
     if (changed && !(was && tabs && sub && sub !== 'home')) scrollTo({ top: 0, behavior: 'instant' });
@@ -1916,6 +1955,25 @@ Plan.init();
 Takrar.init();
 Sources.init();
 Router.init();
+
+/* التطبيق مفتوحٌ في نافذتين: ما تحفظه إحداهما تأخذه الأخرى فورًا، وإلا كتبت نسختها القديمة فوقه
+   عند أول ضغطة. وكذلك صفحةٌ أعادها زر الرجوع كما كانت (persisted): لم يصلها ما حُفظ في غيابها */
+(() => {
+  const OWNER = { 'wajhan-plan-data-v3': Plan, 'takrar_final_data_v1': Takrar, 'hufiz-itqan': Itqan };
+  function reread(key) {
+    const list = key === null ? Object.values(OWNER) : OWNER[key] ? [OWNER[key]] : [];
+    if (!list.length) return;
+    UI.dropQuestion(); /* سؤالٌ مفتوح عن بياناتٍ تغيّرت */
+    list.forEach(m => m.reread?.());
+    if (Router.current() === 'plan') Home.render();
+  }
+  addEventListener('storage', e => reread(e.key));
+  addEventListener('pageshow', e => { if (e.persisted) reread(null); });
+})();
+
+/* التقدّم كله على هذا الجهاز: يُطلب من النظام ألا يمسحه إذا ضاقت المساحة. للتطبيق المثبّت وحده،
+   فبعض المتصفحات يسأل الزائر عنه */
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) navigator.storage?.persist?.().catch(() => {});
 
 /* العمل دون اتصال: يُفعَّل على الموقع المنشور (https) وعلى الخادم المحلي فقط */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

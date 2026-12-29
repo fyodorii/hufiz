@@ -152,7 +152,7 @@ const GSync = (() => {
   /* hour: دخولٌ لساعة لا يمرّ بالخادم، إن تعذّر الدخول الدائم */
   async function signIn(after, hour = false) {
     const lasting = !hour && await lastingReady();
-    const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    const nonce = [...crypto.getRandomValues(new Uint8Array(16))].map(n => n.toString(16).padStart(2, '0')).join('');
     const file = location.pathname.split('/').pop();
     ls.set(STATE, JSON.stringify({ nonce, file: file === 'niyyah.html' ? file : '', hash: location.hash, after, first: !meta.email }));
     const q = new URLSearchParams({
@@ -293,11 +293,18 @@ const GSync = (() => {
     lastSnap = snap; keep({ lastSave: new Date().toISOString(), dirty: snapStr() !== snap, hold: false });
     if (!silent) toast('حُفظت نسختك في Google Drive');
   }
+  /* ما في النسخة من بيانات التطبيق، أو لا شيء إن لم تكن نسخةً صالحة */
+  const usable = b => Object.entries(b?.data && typeof b.data === 'object' ? b.data : {})
+    .filter(([k, v]) => typeof v === 'string' && !k.startsWith(META) && PREFIXES.some(p => k.startsWith(p)));
+  const BAD = 'النسخة المحفوظة فارغة أو غير صالحة، فلم يتغيّر شيء على جهازك.';
+  const FULL = 'لم تكتمل الاستعادة: مساحة التخزين في المتصفح لا تكفي. بياناتك على هذا الجهاز كما كانت.';
   function applyBackup(b, fromFile = false) {
-    const data = b && b.data;
-    if (!data || typeof data !== 'object') throw new Error('bad');
-    backupKeys().forEach(k => ls.del(k));
-    Object.entries(data).forEach(([k, v]) => { if (!k.startsWith(META) && PREFIXES.some(p => k.startsWith(p)) && typeof v === 'string') ls.set(k, v); });
+    const data = usable(b), old = Object.entries(snapshot());
+    if (!data.length) throw new Error(BAD);   /* وإلا مُسح ما على الجهاز ولم يحلّ محلّه شيء */
+    const clear = () => backupKeys().forEach(k => ls.del(k));
+    clear();
+    try { data.forEach(([k, v]) => localStorage.setItem(k, v)); }
+    catch (e) { clear(); old.forEach(([k, v]) => ls.set(k, v)); throw new Error(FULL); }   /* امتلأت المساحة في وسطها: يعود ما كان */
     /* من ملف: تختلف البيانات عن نسخة Google، فتُرفع عند الاتصال التالي */
     if (fromFile) { if (meta.email) keep({ dirty: true }); }
     else keep({ lastSave: b.savedAt || meta.lastSave, remoteTime: b.time || '', dirty: false, hold: false });
@@ -309,12 +316,13 @@ const GSync = (() => {
     confirmBox({
       title: 'استعادة من Google', okLabel: 'استعادة', danger: true,
       message: fmt(`ستُستبدل بيانات هذا الجهاز بالنسخة المحفوظة${when ? ' بتاريخ ' + when : ''}. هل تريد المتابعة؟`),
-      onConfirm: () => { try { applyBackup(b); } catch (e) { alertBox('النسخة المحفوظة غير صالحة.', 'Google Drive'); } }
+      onConfirm: () => { try { applyBackup(b); } catch (e) { alertBox(e.message, 'Google Drive'); } }
     });
   }
   async function restoreAsk() {
     const b = await download();
     if (!b) { alertBox('لا توجد نسخة محفوظة في حسابك بعد.', 'Google Drive'); return; }
+    if (!usable(b).length) { alertBox(BAD, 'Google Drive'); return; }
     askRestore(b);
   }
   async function afterConnect(first) {
@@ -324,7 +332,7 @@ const GSync = (() => {
       confirmBox({
         title: 'توجد نسخة سابقة', okLabel: 'استعادة النسخة',
         message: 'في حسابك نسخة محفوظة من قبل، وعلى هذا الجهاز بيانات أيضًا. استعد النسخة المحفوظة، أو اختر «إلغاء» ثم «حفظ الآن» لتحلّ بيانات هذا الجهاز محلها.',
-        onConfirm: () => { try { applyBackup(b); } catch (e) {} }
+        onConfirm: () => { try { applyBackup(b); } catch (e) { alertBox(e.message, 'Google Drive'); } }
       });
       return;
     }
@@ -355,7 +363,11 @@ const GSync = (() => {
   }
   /* لا يطلق localStorage حدثًا في الصفحة نفسها، فنقارن بلقطة دورية رخيصة */
   setInterval(check, 3000);
-  addEventListener('storage', check);
+  /* نافذةٌ أخرى للتطبيق: دخلت أو خرجت أو جدّدت الإذن، فتأخذه هذه، وإلا أعادت ما محته تلك */
+  addEventListener('storage', e => {
+    if (e.key === META) { Object.keys(meta).forEach(k => delete meta[k]); Object.assign(meta, readJson(META)); render(); }
+    check();
+  });
   addEventListener('online', autoSave);
   /* عند مغادرة التطبيق، وعند الرجوع إليه إن لم يكتمل الحفظ وقت المغادرة */
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') check(); autoSave(); });
@@ -438,12 +450,12 @@ const GSync = (() => {
     r.onload = () => {
       let b = null;
       try { b = readBackup(JSON.parse(String(r.result))); } catch (err) { b = null; }
-      if (!b) { alertBox('هذا الملف ليس نسخة احتياطية صالحة لهذا التطبيق.', 'استرجاع'); return; }
+      if (!usable(b).length) { alertBox('هذا الملف ليس نسخة احتياطية صالحة لهذا التطبيق، فلم يتغيّر شيء على جهازك.', 'استرجاع'); return; }
       confirmBox({
         title: 'استرجاع من ملف', okLabel: 'استرجاع', danger: true,
         message: b.label ? `سيُستبدل «${b.label}» على هذا الجهاز بما في الملف. هل تريد المتابعة؟`
                          : 'ستُستبدل بيانات هذا الجهاز كلها بما في الملف. هل تريد المتابعة؟',
-        onConfirm: () => { try { applyBackup(b, true); } catch (err) { alertBox('تعذّر الاسترجاع.', 'استرجاع'); } }
+        onConfirm: () => { try { applyBackup(b, true); } catch (err) { alertBox(err.message, 'استرجاع'); } }
       });
     };
     r.onerror = () => alertBox('تعذّرت قراءة الملف.', 'استرجاع');

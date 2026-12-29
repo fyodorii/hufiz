@@ -6,7 +6,11 @@
    - كل ما يحتاجه التطبيق يُخزَّن عند التثبيت، فيعمل كاملًا دون إنترنت.
    عند تغيير ملفات الموقع ارفع رقم VERSION ليُستبدل التخزين القديم.
    ===================================================================== */
-const VERSION = 'hufiz-v40';
+const VERSION = 'hufiz-v41';
+/* الخطوط وصور المصادر ثقيلة (٨ ميجابايت) ولا تكاد تتغيّر: لها ذاكرةٌ وحدها تبقى مع كل إصدار،
+   فلا يُنزَّل مع التعديل إلا ملفات التطبيق. وإن بدّلتَ ملفًا منها بالاسم نفسه فارفع رقم ASSETS */
+const ASSETS = 'hufiz-assets-1';
+const isAsset = url => /\/(fonts|step|ifq)\/|\/1\.png$/.test(url.pathname);
 const SHELL = [
   './',
   'index.html',
@@ -58,6 +62,13 @@ async function put(cache, url) {
   return false;
 }
 
+/* خطٌّ أو صورة: ما كان على الجهاز (هنا، أو في ذاكرة الإصدار السابق) لا يُنزَّل من جديد */
+async function stock(cache, url) {
+  if (await cache.match(url, MATCH)) return;
+  const old = await caches.match(url, MATCH);
+  if (old) await cache.put(url, old); else await put(cache, url);
+}
+
 /* ملفات الخطوط تُقرأ من fonts.css نفسه، فلا حاجة لتحديث قائمة هنا عند إضافة خط */
 const fontFiles = cache => cache.match('fonts.css', MATCH)
   .then(res => res ? res.text() : '')
@@ -69,8 +80,8 @@ async function precache() {
   const ok = await Promise.all(SHELL.map(u => put(cache, u)));
   if (ok.includes(false)) throw new Error('shell'); /* تبقى النسخة السابقة كاملة، ويُعاد التثبيت لاحقًا */
   /* الخطوط ثم الصور، على دفعات صغيرة كي لا تختنق الشبكة على الجوال */
-  const rest = [...await fontFiles(cache), ...IMAGES];
-  for (let i = 0; i < rest.length; i += 8) await Promise.all(rest.slice(i, i + 8).map(u => put(cache, u)));
+  const assets = await caches.open(ASSETS), rest = [...await fontFiles(cache), ...IMAGES];
+  for (let i = 0; i < rest.length; i += 8) await Promise.all(rest.slice(i, i + 8).map(u => stock(assets, u)));
 }
 
 self.addEventListener('install', event => {
@@ -80,7 +91,8 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== QCF_CACHE).map(k => caches.delete(k))))
+      /* ما بدأ بـ hufiz- وحده: الذاكرة مشتركةٌ بين تطبيقات العنوان نفسه، وفيها ملفات تطبيق الأذكار */
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('hufiz-') && ![VERSION, ASSETS, QCF_CACHE].includes(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -145,7 +157,7 @@ self.addEventListener('fetch', event => {
 
   /* الباقي: من الذاكرة فورًا مع تحديث في الخلفية */
   event.respondWith((async () => {
-    const cache = await caches.open(VERSION);
+    const cache = await caches.open(isAsset(url) ? ASSETS : VERSION);
     const hit = await cache.match(req, MATCH) || await cache.match(req, { ignoreSearch: true, ignoreVary: true });
     const net = fetch(req);
     event.waitUntil(keep(cache, req, net));

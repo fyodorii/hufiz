@@ -177,7 +177,7 @@ const Itqan = (() => {
     const list = Object.keys(D.pages).map(Number).sort((a, b) => D.pages[b].d.localeCompare(D.pages[a].d) || b - a);
     if (!list.length) return '';
     const some = every ? list : list.filter((p, k) => k < FEW || p === D.cur);
-    return `<div class="card iq-log"><h3>صفحاتك</h3><div>${some.map(p => {
+    return `<div class="card iq-log"><h2>صفحاتك</h2><div>${some.map(p => {
       const n = sum(D.pages[p].h) + sum(D.pages[p].i), full = n === ALL;
       return `<button type="button" data-open="${p}" class="${p === D.cur ? 'on' : ''}"${p === D.cur ? ' aria-current="true"' : ''}><b>${toAr(p)}</b><small>${full ? 'مكتملة' : `${toAr(n)} من ٣٩`}</small></button>`;
     }).join('')}</div>${some.length < list.length ? `<button type="button" class="btn outline sm" data-all>${ico('list')}عرض كل الصفحات</button>` : ''}</div>`;
@@ -194,10 +194,10 @@ const Itqan = (() => {
         <label>التاريخ<input type="date" class="input" id="iq-date" value="${e.d}" max="${today()}"></label>
       </div>
       <p class="iq-where">${surahWord(names)} ${names} · <a href="#/mushaf/${D.cur}">${ico('mushaf')}افتحها في المصحف</a></p>
-      <div class="iq-next${h + i === ALL ? ' done' : ''}" aria-live="polite">${nextStep(e)}</div>
-      <h3>الحفظ <span>${toAr(h)} من ٩</span></h3>
+      <div class="iq-next${h + i === ALL ? ' done' : ''}">${nextStep(e)}</div>
+      <h2>الحفظ <span>${toAr(h)} من ٩</span></h2>
       <div class="iq-groups">${HIFZ.map((s, g) => `<div class="${e.h[g] === PER.h ? 'full' : ''}"><b>${s.name}<small>${s.hint}</small></b>${dots('h', g, s.name, e.h[g])}</div>`).join('')}</div>
-      <h3>الإتقان <span>${toAr(i)} من ٣٠</span></h3>
+      <h2>الإتقان <span>${toAr(i)} من ٣٠</span></h2>
       <p class="iq-sub">٦ بعد كل صلاة، والمصحف مغلق</p>
       <div class="iq-groups five">${SALAH.map((s, g) => `<div class="${e.i[g] === PER.i ? 'full' : ''}"><b>${s}</b>${dots('i', g, s, e.i[g])}</div>`).join('')}</div>
       <p class="iq-rule"><b>عند الخطأ:</b> انظر لتعرف الصواب، ثم أعد من بداية الصفحة.</p>
@@ -217,11 +217,12 @@ const Itqan = (() => {
   /* سطرٌ لكل صفحة على أعمدة ثابتة: الصفحة، الحفظ، الإتقان. والتفصيل والحذف عند الضغط عليه */
   const row = (d, p) => {
     const r = D.log[d][p], names = Plan.surahsFor(p, p), h = sum(r.h), i = sum(r.i);
-    const num = (n, max) => `<span class="iq-n${n >= max ? ' full' : n ? '' : ' none'}">${n ? toAr(n) : '—'}</span>`;
+    /* of: اسم العمود، يُنطق ولا يُرى */
+    const num = (n, max, of = '') => `<span class="iq-n${n >= max ? ' full' : n ? '' : ' none'}">${of ? `<span class="sr-only">${of} </span>` : ''}${n ? toAr(n) : '—'}</span>`;
     const part = (list, arr, per) => `<dl style="--n:${list.length}">${arr.map((n, g) => `<div><dt>${list[g]}</dt><dd>${num(n, per)}</dd></div>`).join('')}</dl>`;
     return `<li>
-      <button type="button" class="iq-row" data-more aria-expanded="false" aria-label="الصفحة ${toAr(p)}، ${surahWord(names)} ${names}: الحفظ ${toAr(h)}، الإتقان ${toAr(i)}${r.f ? '، اكتملت' : ''}">
-        <span class="iq-pg"><b>${toAr(p)}</b><small>${names}</small>${r.f ? ico('done') : ''}</span>${num(h, 9)}${num(i, 30)}${ico('chev')}
+      <button type="button" class="iq-row" data-more aria-expanded="false">
+        <span class="iq-pg"><span class="sr-only">الصفحة </span><b>${toAr(p)}</b><small>${names}</small>${r.f ? `${ico('done')}<span class="sr-only">اكتملت</span>` : ''}</span>${num(h, 9, 'الحفظ')}${num(i, 30, 'الإتقان')}${ico('chev')}
       </button>
       <div class="iq-more" hidden>
         ${part(HIFZ.map(x => x.name), r.h, PER.h)}${part(SALAH, r.i, PER.i)}
@@ -304,6 +305,7 @@ const Itqan = (() => {
         if (n < ALL && was === ALL) { const d = Object.keys(D.log).sort().reverse().find(k => D.log[k][D.cur]?.f); if (d) delete D.log[d][D.cur].f; }
         save(); paint();
         if (n === ALL && was < ALL) UI.toast('اكتملت الصفحة، ثبّتها الله في صدرك');
+        else UI.announce(view.querySelector('.iq-next b').textContent); /* الورقة يُعاد رسمها، فلا ينطق قارئ الشاشة ما تغيّر فيها */
         return;
       }
       const mv = e.target.closest('[data-move]');
@@ -356,5 +358,11 @@ const Itqan = (() => {
     if (view !== el) build(el);
     paint();
   }
-  return { render };
+  /* حفظت نافذةٌ أخرى للتطبيق: يُؤخذ ما حفظته، وتبقى هذه على صفحتها */
+  function reread() {
+    if (!view?.classList.contains('active')) return; /* تُقرأ من جديد عند فتحها */
+    const { cur } = D;
+    D = read(); D.cur = cur; paint();
+  }
+  return { render, reread };
 })();
