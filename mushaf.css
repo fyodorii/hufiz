@@ -159,6 +159,9 @@ body.mu-covered .mu-slide { margin-bottom: 4px; }
 .mu-btn.on { background: #1f6b4f; color: #fdf6e3; }
 .mu-btn.wide { width: auto; padding: 0 14px; gap: 7px; display: inline-flex; align-items: center; }
 .mu-btn:disabled { opacity: .35; }
+/* مساحة اللمس ٤٤ والشكل ٣٨: بين الأدوات ٦، فيمتدّ كلُّ زرٍّ إلى نصفها */
+.mu-bar .mu-btn, .mu-cover .mu-btn, .mu-pick-head .mu-btn, .mu-x { position: relative; }
+.mu-bar .mu-btn::after, .mu-cover .mu-btn::after, .mu-pick-head .mu-btn::after, .mu-x::after { content: ''; position: absolute; inset: -3px; }
 .mu-btn .ico { width: 19px; height: 19px; }
 .mu-back .ico { transform: scaleX(-1); }
 .mu-jump { display: flex; gap: 10px; align-items: center; justify-content: space-between; width: 100%; color: #6b5a33; }

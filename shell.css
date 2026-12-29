@@ -106,7 +106,7 @@ main:focus{outline:none}
 .seg button{min-height:42px;border:0;border-radius:11px;background:none;font-weight:800;cursor:pointer;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--emerald-dark);box-shadow:0 2px 8px rgba(47,95,83,.12)}
 .size-row{display:flex;align-items:center;gap:10px}
-.size-row input[type=range]{flex:1;accent-color:var(--emerald);height:30px}
+.size-row input[type=range]{flex:1;accent-color:var(--emerald);height:40px}
 .size-row .icon-btn{width:40px;height:40px;font-weight:900}
 .size-val{min-width:44px;text-align:center;font-weight:900;color:var(--emerald-dark)}
 .size-lb{font-weight:800;font-size:.9rem;color:var(--emerald-dark);margin:10px 2px 2px}
@@ -158,7 +158,7 @@ body .toast{z-index:460}
 .gs-btns .gs-main{flex-basis:100%;background:var(--emerald);border-color:var(--emerald);color:#fff}
 .gs-btns .gs-main:hover:not(:disabled){background:var(--emerald-dark)}
 .gs-btns button:disabled{opacity:.55;cursor:not-allowed}
-.gs-auto{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;font-size:.92rem;cursor:pointer}
+.gs-auto{display:flex;align-items:center;gap:10px;margin-top:2px;padding-top:10px;font-weight:700;font-size:.92rem;cursor:pointer}
 .gs-auto input{width:20px;height:20px;accent-color:var(--emerald)}
 .gs-link{min-height:44px;border:0;background:none;color:var(--danger);font-weight:700;font-size:.85rem;cursor:pointer;padding:4px 0}
 /* نقطةٌ على الزر الظاهر منهما: تغييرات لم تُرفع بعد، ومثلها على «الإعدادات» داخل القائمة */
